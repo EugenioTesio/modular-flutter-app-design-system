@@ -7,11 +7,16 @@ import 'use_case_frame.dart';
 /// Use cases of the molecules: DsCard, DsListTile, DsInlineMessage, and
 /// DsEmptyState.
 abstract final class MoleculeUseCases {
-  /// Use cases of [DsCard].
+  /// Use cases of [DsCard]: static, tappable with a label, and tappable
+  /// without one, where the card's text is the spoken label.
   static List<WidgetbookUseCase> get card => [
     WidgetbookUseCase(name: 'Static', builder: (_) => const _CardUseCase()),
     WidgetbookUseCase(
-      name: 'Tappable',
+      name: 'Tappable with label',
+      builder: (_) => const _CardUseCase(tappable: true, labeled: true),
+    ),
+    WidgetbookUseCase(
+      name: 'Tappable without label',
       builder: (_) => const _CardUseCase(tappable: true),
     ),
   ];
@@ -62,9 +67,10 @@ abstract final class MoleculeUseCases {
 }
 
 final class _CardUseCase extends StatelessWidget {
-  const _CardUseCase({this.tappable = false});
+  const _CardUseCase({this.tappable = false, this.labeled = false});
 
   final bool tappable;
+  final bool labeled;
 
   @override
   Widget build(BuildContext context) {
@@ -72,15 +78,25 @@ final class _CardUseCase extends StatelessWidget {
     final typography = context.dsTypography;
     final colors = context.dsColors;
     final isTappable = knobs.boolean(label: 'tappable', initialValue: tappable);
+    final padding = knobs.object.dropdown(
+      label: 'padding',
+      options: DsSpacingStep.values,
+      // The card's own default when padding is null.
+      initialOption: DsSpacingStep.md,
+      labelBuilder: (step) => step.name,
+    );
     return UseCaseFrame(
       child: DsCard(
         onTap: isTappable ? () {} : null,
         semanticsLabel: isTappable
             ? knobs.stringOrNull(
                 label: 'semanticsLabel',
-                initialValue: 'Checking account, balance 1,250.00',
+                initialValue: labeled
+                    ? 'Checking account, balance 1,250.00'
+                    : null,
               )
             : null,
+        padding: context.dsSpacing.all(padding),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,4 +1,5 @@
-// Feature: DsCard groups content and, when tappable, is one labeled target
+// Feature: DsCard groups padded content and, when tappable, is one labeled
+// target
 // (contracts/design-system.md, D1–D4; data-model.md Design System row
 // "Molecules").
 import 'package:design_system/design_system.dart';
@@ -36,7 +37,76 @@ void main() {
       expect(taps, 1);
       expect(find.bySemanticsLabel('Open checking'), findsOneWidget);
       expect(find.bySemanticsLabel('1,250'), findsNothing);
-      expect(tester.getSize(find.byType(DsCard)).height, greaterThan(47.9));
+      expect(
+        tester.getSize(find.byType(DsCard)).height,
+        greaterThanOrEqualTo(kMinInteractiveDimension),
+      );
+    });
+
+    testWidgets('When a tappable card has no semanticsLabel, '
+        'Then its text is the spoken label of one button', (tester) async {
+      // Given
+      final card = DsCard(onTap: () {}, child: const Text('Savings account'));
+
+      // When
+      await DsA11yHarness.pump(tester, card, theme: DsTheme.light());
+
+      // Then
+      expect(
+        tester.getSemantics(find.byType(DsCard)),
+        isSemantics(
+          label: 'Savings account',
+          isButton: true,
+          hasTapAction: true,
+        ),
+      );
+      expect(find.bySemanticsLabel('Savings account'), findsOneWidget);
+    });
+
+    testWidgets('When padding is null, '
+        'Then the content is inset by the brand md spacing on every side', (
+      tester,
+    ) async {
+      // Given
+      const card = DsCard(child: Text('Checking account', key: _contentKey));
+
+      // When
+      await DsA11yHarness.pump(tester, card, theme: DsTheme.light());
+
+      // Then
+      final md = DsBrand.whiteLabel.spacing.md;
+      _CardInsets.expectInsets(
+        tester,
+        left: md,
+        top: md,
+        right: md,
+        bottom: md,
+      );
+    });
+
+    testWidgets('When padding is set, '
+        'Then the content is inset by that padding instead', (tester) async {
+      // Given
+      final spacing = DsBrand.whiteLabel.spacing;
+      final card = DsCard(
+        padding: spacing.symmetric(
+          horizontal: DsSpacingStep.xl,
+          vertical: DsSpacingStep.xs,
+        ),
+        child: const Text('Checking account', key: _contentKey),
+      );
+
+      // When
+      await DsA11yHarness.pump(tester, card, theme: DsTheme.light());
+
+      // Then
+      _CardInsets.expectInsets(
+        tester,
+        left: spacing.xl,
+        top: spacing.xs,
+        right: spacing.xl,
+        bottom: spacing.xs,
+      );
     });
 
     testWidgets('When a card is built, '
@@ -62,4 +132,27 @@ void main() {
       expect((material.shape! as OutlinedBorder).side.color, colors.border);
     });
   });
+}
+
+/// Key of the content inside the card in the padding tests.
+const Key _contentKey = Key('content');
+
+/// Checks for the space between a card's edges and its content.
+abstract final class _CardInsets {
+  /// Expects the content found by [_contentKey] to sit [left], [top],
+  /// [right], and [bottom] logical pixels inside the card's edges.
+  static void expectInsets(
+    WidgetTester tester, {
+    required double left,
+    required double top,
+    required double right,
+    required double bottom,
+  }) {
+    final card = tester.getRect(find.byType(DsCard));
+    final content = tester.getRect(find.byKey(_contentKey));
+    expect(content.left - card.left, left, reason: 'left inset');
+    expect(content.top - card.top, top, reason: 'top inset');
+    expect(card.right - content.right, right, reason: 'right inset');
+    expect(card.bottom - content.bottom, bottom, reason: 'bottom inset');
+  }
 }

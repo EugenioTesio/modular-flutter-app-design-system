@@ -65,3 +65,51 @@ The role noun is, for example, "Contract that…", "Value that…", "Exception r
 ### Tests
 
 - Describe every test in Gherkin notation: a `// Feature:` header, `group('Given …')`, `test('When …, Then …')`, and `// Given` / `// When` / `// Then` sections in the body.
+
+## Design System rules
+
+These rules add to the conventions above, in this repository only.
+
+### Layout
+
+- The package is at the root. `widgetbook/` (the internal Widgetbook app) and `lints/` (the `design_system_lints` analyzer plugin) are separate projects with their own `pubspec.yaml`.
+- `widgetbook/brands/` is the only brands folder. The package's tests read it by path.
+- `doc/component-checklist.md` is the checklist every component meets, and `tool/check.sh` is the one command that verifies the repository.
+- Use `dart analyze` at the root. `flutter analyze` doesn't run the lint plugin, so it misses the token reports.
+- The test tags are `golden` and `qa`, listed under "Test tags" in `README.md`. There is no `dart_test.yaml`, so the runner warns about undeclared tags; ignore that warning. A new tag gets a row in that table, and `tool/check.sh` names it in its own command if it needs one.
+
+### Tokens
+
+- Brands come from the tree, never from constructor parameters. A component reads every token from `context.ds*`: `dsColors`, `dsTypography`, `dsSpacing`, `dsRadius`, `dsBorderWidths`, `dsOpacities`, and `dsIconSizes`.
+- Use semantic colors only (`context.dsColors.<role>`). Never read the brand's primitive scales inside a component.
+- No literal visual values: no colors, sizes, spacing, radii, border widths, or opacities written as numbers. Tap targets use `kMinInteractiveDimension`.
+- Never add a primitive token or a semantic role silently. A new primitive token is a brand-schema change: draft a request with the token path, its type, the reason, and the white-label value. A new semantic role needs a change to the semantic mapping and to the contrast gate's pair list. Both go to review first.
+
+### Widgets
+
+- Never write a `Widget`-returning method or getter. Subwidgets are private `StatelessWidget` classes. Load the `flutter:widget-composition` skill before UI work when it's installed. `test/architecture/widget_composition_test.dart` checks this rule either way.
+
+### Exceptions
+
+- `…Exception` types live in `lib/src/exceptions/`, one file each.
+- The brand parser never throws for bad input. It returns a `DsBrandParseResult`, and a failure lists every problem as a `DsBrandParseException`.
+
+### Lifecycle
+
+- New components start `experimental`, with `since:` the next minor version after `version:` in `pubspec.yaml`.
+- A deprecation names its replacement and its removal version, as `@Deprecated('Use <X>. Removed in <version>.')`, and lasts at least one minor release.
+- A component's `**Status**:` line always matches its `info.status`.
+
+### Changelog
+
+- Every change gets a CHANGELOG entry under `## [Unreleased]`, in Added, Changed, Deprecated, Removed, or Fixed.
+- A breaking change also gets a **Migration** note with before and after code.
+
+### Before finishing
+
+- Run `tool/check.sh`. Every one of its 8 steps must pass. It stops at the first failing step and names it.
+
+### Delegation
+
+- Delegate component work to the `ds-component-builder` agent (`.claude/agents/ds-component-builder.md`): creating a component, extending one, or reviewing one against `doc/component-checklist.md`.
+- A `PostToolUse` hook (`.claude/settings.json`, which runs `.claude/hooks/ds-component-review.sh`) enforces this. After every Edit or Write of a file in `lib/src/components/`, it reminds you to have `ds-component-builder` review that component and fix what it finds. Run the review once per component, after your last edit to it, and leave the fixes to the agent. The hook skips the agent's own edits, so its fixes don't ask for another review. Edits made through Bash don't trigger it, so edit component files with Edit or Write. Sessions started in the container repository run this hook too, and start the agent from `design-system/`.
