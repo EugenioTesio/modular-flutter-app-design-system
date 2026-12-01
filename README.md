@@ -65,12 +65,6 @@ After an intentional visual change, regenerate the images, then review them in t
 flutter test --update-goldens --tags golden
 ```
 
-Check them on Linux with Docker:
-
-```bash
-docker run --rm -v "$PWD":/w -w /w ghcr.io/cirruslabs/flutter:3.47.9 flutter test --tags golden
-```
-
 The `widgetbook/` app shows every component in every brand file, mode, and viewport, with a toggle for the developer guidelines overlay:
 
 ```bash

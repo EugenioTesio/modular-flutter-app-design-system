@@ -5,8 +5,9 @@ semantic versioning; Foundations' changelog states which version it delivers.
 
 ## [Unreleased]
 
-The `0.2.0` release: multi-brand theming. **Breaking**: read Migration
-before upgrading.
+## [0.2.0] - 2026-12-01
+
+Multi-brand theming. **Breaking**: read Migration before upgrading.
 
 **Brand-schema versions accepted: 1** (`DsBrandParser.supportedSchemaVersions`).
 Version 1 requires 59 token paths, listed under "What a brand file must
