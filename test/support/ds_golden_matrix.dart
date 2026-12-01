@@ -30,7 +30,7 @@ abstract final class DsGoldenMatrix {
   /// are captured at the same point of their cycle.
   static const Duration tick = Duration(milliseconds: 500);
 
-  /// Test tag of every golden test, declared in `dart_test.yaml`.
+  /// Test tag of every golden test, listed under "Test tags" in `README.md`.
   static const String tag = 'golden';
 
   static const Key _boundaryKey = ValueKey('ds_golden_boundary');

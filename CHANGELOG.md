@@ -54,7 +54,13 @@ contain" in `doc/brand-files.md`.
 - `lints/`, the `design_system_lints` analyzer plugin, which reports
   literal colors and spacing, and literal icon sizes, border widths,
   opacities, and primitive brand colors inside components.
-- The component agent and its checklist, for building new components.
+- `tool/check.sh`, which runs every analysis, test, and documentation
+  check of the repository and stops at the first failing step.
+- The `ds-component-builder` agent (`.claude/agents/`) and
+  `doc/component-checklist.md`, the checklist that it and human reviewers
+  use for building and reviewing components. A Claude Code hook
+  (`.claude/settings.json`) asks for the agent's review whenever a file in
+  `lib/src/components/` is edited.
 
 ### Changed
 
