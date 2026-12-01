@@ -1,6 +1,22 @@
+<p align="center">
+  <img src="doc/images/cover.svg" width="100%" alt="design_system cover: the same accounts screen in the blue white-label brand and the green Forest brand, with the developer guidelines overlay outlining atoms, molecules, and the template, next to the tagline Multi-brand, Atomic, Accessible, a W3C Design Tokens (DTCG) badge, and a ribbon of primitive color scales mapped to semantic tokens.">
+</p>
+
 # modular-flutter-app-design-system
 
-The design system of the modular Flutter app: tokens, light and dark themes, and accessible components (`DsButton`, `DsTextField`, `DsPageScaffold`, and more). The package is `design_system`, and its single public library is `package:design_system/design_system.dart`.
+The design system of the modular Flutter app. It ships brands, tokens, light and dark themes, and accessible components that always draw with the nearest brand. The package is `design_system`, and its single public library is `package:design_system/design_system.dart`.
+
+What it gives you:
+
+- **[Atomic components](#atomic-design)**: atoms, molecules, organisms, and templates, each declaring its level and lifecycle status.
+- **[Two layers of tokens](#tokens-primitives-and-semantics)**: brands hold primitive values, and components read only semantic ones.
+- **[Multi-branding](#multi-branding)**: a brand is a JSON file in the W3C Design Tokens standard, which Figma and many other tools export. The App Shell can switch brands at runtime, instantly.
+- **[A brand for one screen](#rebranding-one-screen)**: a micro app can wrap its own screens in another brand, and the nearest brand wins.
+- **[Guardrails](#guardrails)**: a contrast gate for every brand, and lint rules that reject literal colors and sizes.
+- **[Auditing tools](#auditing-tools)**: a guidelines overlay that outlines components by level, and opt-in identifiers for UI automation.
+- **[A Widgetbook](#widgetbook)** with every component in every brand, mode, and viewport.
+- **[Tests you can trust](#testing)**: golden images of every state, brand, and mode, an accessibility harness, and one command that checks everything.
+- **[A component agent](#building-components-with-an-agent)** that builds and reviews components against the same checklist as human reviewers.
 
 ## How consumers get it
 
@@ -8,21 +24,243 @@ Micro apps and the App Shell don't depend on this package directly. They depend 
 
 Releases are tagged `vX.Y.Z` and follow semantic versioning. [CHANGELOG.md](CHANGELOG.md) lists what each release changed.
 
-## Developing
+## Atomic design
 
-The package depends at runtime on the Flutter SDK only.
+Components are organized by [atomic design](https://atomicdesign.bradfrost.com/chapter-2/). Each level builds on the one before:
 
-```bash
-flutter pub get
-dart analyze
-flutter test
+| Level | What it is | Components | Guidelines color |
+|-------|------------|------------|------------------|
+| **Atom** | The smallest useful piece. It can't be split without losing its meaning. | `DsButton`, `DsTextField`, `DsLoadingIndicator` | Pink |
+| **Molecule** | A few atoms that work as one unit. | `DsCard`, `DsListTile`, `DsInlineMessage`, `DsEmptyState` | Blue |
+| **Organism** | A distinct section of a screen, made of molecules and atoms, such as a sign-in form. | None yet | Orange |
+| **Template** | The layout of a whole page, with slots for content. | `DsPageScaffold` | Green |
+
+Every component:
+
+- **Declares its metadata.** Each has `static const DsComponentInfo info`, with its `level`, its lifecycle `status`, and the release it appeared in (`since`). `DsComponentCatalog.all` lists every component in level order. The Widgetbook, the tests, and the guidelines overlay all read this one list.
+- **Is `final`.** Screens compose components; they never subclass them.
+- **Takes no brand.** It reads every color, text style, size, and spacing from the nearest brand (see [Rebranding one screen](#rebranding-one-screen)).
+- **Is accessible.** Tap targets are at least 48 × 48. Every control has a label, and text meets its contrast ratio. Layouts hold at twice the default text size on a 320-wide screen.
+- **Supports UI automation.** An optional `qaIdentifier` lets tests find it (see [QA identifiers](#qa-identifiers)).
+
+## Tokens: primitives and semantics
+
+Tokens come in two layers. A **brand** holds the primitive values. The design system maps them to **semantic** tokens, in light and dark mode, and components read only the semantic layer.
+
+```mermaid
+flowchart LR
+  file["Brand file<br/>(W3C Design Tokens JSON)"] --> parser["DsBrandParser"]
+  parser --> brand["DsBrand<br/>primitive tokens"]
+  white["DsBrand.whiteLabel<br/>(built in)"] --> brand
+  brand --> mapping["Semantic mapping<br/>light / dark"]
+  mapping --> tokens["DsTokens<br/>semantic tokens"]
+  tokens --> context["context.dsColors<br/>context.dsSpacing …"]
+  context --> components["Components"]
 ```
 
-Before you finish a change, run the whole check. It analyzes the package, the Widgetbook, and the lints, runs every test suite (with the QA switch on for the `qa` tests), and checks the API documentation. It stops at the first failing step and names it.
+### Primitive tokens
+
+Primitive tokens are the raw values of a brand. Components never read them directly.
+
+| Group | Values |
+|-------|--------|
+| Colors (`DsBrandColors`) | Six scales: `brand`, `neutral`, `success`, `warning`, `error`, and `info`. Each has shades 0 and 50–900. |
+| Typography (`DsBrandTypography`) | Seven roles: `display`, `headline`, `title`, `body`, `bodyStrong`, `label`, and `caption` |
+| Spacing (`DsSpacing`) | `xxs`, `xs`, `sm`, `md`, `lg`, `xl`, and `xxl` |
+| Radius (`DsRadius`) | `sm`, `md`, `lg`, and `pill` |
+| Border widths (`DsBorderWidths`) | `thin` and `thick` |
+| Opacities (`DsOpacities`) | `hovered`, `focused`, and `pressed` |
+| Icon sizes (`DsIconSizes`) | `sm`, `md`, and `lg` |
+
+### Semantic tokens
+
+Semantic tokens name a purpose, not a value.
+
+- **Colors.** There are 20 roles (`DsColorRole`), such as `background`, `surface`, `textPrimary`, `actionPrimary`, `focus`, and a background and foreground for each status: info, success, warning, and error. Each role takes its color from a scale, for each mode. For example, `actionPrimary` is `brand.600` in light mode and `brand.300` in dark mode. Changing a brand's scale therefore restyles every component that uses the role.
+- **Typography.** The type roles resolve to `TextStyle`s with the brand's font family.
+- **Dimensions.** Spacing, radius, border widths, opacities, and icon sizes are read straight from the nearest brand.
+
+### Reading tokens
+
+```dart
+Padding(
+  padding: context.dsSpacing.all(DsSpacingStep.md),
+  child: Column(
+    children: [
+      Text('Balance', style: context.dsTypography.title),
+      const DsGap(DsSpacingStep.sm),
+      ColoredBox(color: context.dsColors.surface, child: content),
+    ],
+  ),
+);
+```
+
+`DsGap(DsSpacingStep.<step>)` puts one spacing step of the nearest brand between children, so even gaps follow the brand. With no theme above, the getters fall back to the white label and print one debug warning.
+
+## Multi-branding
+
+A brand is data, not code.
+
+- **The white label is built in.** `DsBrand.whiteLabel` is the default brand, and the fallback whenever nothing else is placed.
+- **Brands come from brand files in a standard format.** A brand file is a JSON file in the [W3C Design Tokens (DTCG)](https://www.designtokens.org/) format, version 2025.10. It's an open standard, not a format invented here. Figma exports it from its Variables, Tokens Studio exports it with its DTCG setting, and many other design and token tools read and write it. A designer exports the brand from their usual tool and drops the file in, with no conversion step. Brand-schema version 1 requires 59 token paths. [doc/brand-files.md](doc/brand-files.md) is the guide for designers: the format, the required tokens, the export settings that work, and how to preview a brand.
+- **Parsing never throws.** `DsBrandParser.parseJson` returns a `DsBrandParseSuccess` with the brand, or a `DsBrandParseFailure` that lists every problem, each with its token path and type.
+- **The App Shell brands the whole app**, and can switch brands at runtime. The switch is instant, with no animated blend between brands, and keeps every screen's state.
+
+```dart
+final brand = switch (DsBrandParser.parseJson(brandJson)) {
+  DsBrandParseSuccess(:final brand) => brand,
+  DsBrandParseFailure() => DsBrand.whiteLabel,
+};
+
+MaterialApp(
+  theme: DsTheme.light(brand: brand),
+  darkTheme: DsTheme.dark(brand: brand),
+  themeAnimationStyle: AnimationStyle.noAnimation,
+  home: const HomeScreen(),
+);
+```
+
+## Rebranding one screen
+
+A micro app can give one screen, or a group of screens, its own brand, such as a co-branded partner section. It wraps them in `DsBrandScope`:
+
+```dart
+final class PartnerOffersPage extends StatelessWidget {
+  const PartnerOffersPage({super.key, required this.partnerBrand});
+
+  final DsBrand partnerBrand;
+
+  @override
+  Widget build(BuildContext context) {
+    return DsBrandScope(
+      brand: partnerBrand,
+      child: const PartnerOffersScreen(),
+    );
+  }
+}
+```
+
+- **The nearest brand wins.** A scope inside another scope replaces it for its subtree, at any depth.
+- **Dialogs, bottom sheets, and menus** opened from inside the scope keep its brand.
+- **Light and dark mode come from the app.** The scope follows the app's mode when it changes.
+- **The App Shell can change its brand** without touching the scoped screen.
+- **No component takes a brand parameter.** A test fails any component constructor that would accept a brand or a token.
+
+## Guardrails
+
+### Contrast gate
+
+`DsContrastGate.check(brand)` returns a `DsContrastReport` that lists every semantic color pair below its required contrast, in light and dark mode:
+
+- **4.5:1** for text: the text roles on the backgrounds and surfaces, text on the primary action, and each status foreground on its background.
+- **3:1** for the `focus` indicator, on the background and surface.
+
+The repository's tests run the gate on every file in `widgetbook/brands/`. In debug builds, placing a failing brand prints one warning that names the failing pairs. The parser still accepts such a brand, so a designer can see it, but the tests won't.
+
+### Token lint
+
+`lints/` holds `design_system_lints`, an analyzer plugin with four rules:
+
+| Rule | Where it applies | What it reports |
+|------|------------------|-----------------|
+| `ds_avoid_literal_color` | All `lib/` code | `Color(...)` literals, `Colors.*`, and `CupertinoColors.*` (`Colors.transparent` is allowed) |
+| `ds_avoid_literal_spacing` | All `lib/` code | Number literals in `EdgeInsets`, `SizedBox` sizes, `Row`/`Column`/`Wrap` spacing, and corner radii |
+| `ds_avoid_literal_component_value` | Components only | Literal icon sizes, border widths, and opacities |
+| `ds_avoid_primitive_color` | Components only | Reads of the brand's primitive color scales |
+
+Each report names its replacement, such as `context.dsColors.<role>` or `DsGap(DsSpacingStep.<step>)`. The package must report 0 issues. Run `dart analyze`: `flutter analyze` doesn't run analyzer plugins, so it never shows these reports.
+
+Other projects opt in from their `analysis_options.yaml`. The plugin is a dev-only tool, so it adds nothing to the app's dependencies.
+
+```yaml
+plugins:
+  design_system_lints:
+    git:
+      url: https://github.com/EugenioTesio/modular-flutter-app-design-system.git
+      path: lints
+      ref: v0.2.0
+```
+
+From inside the container checkout, `path: ../design-system/lints` works too.
+
+## Auditing tools
+
+### Developer guidelines overlay
+
+`DsGuidelines` outlines every design system component in the color of its atomic level: pink for atoms, blue for molecules, orange for organisms, and green for templates. It also tints each `DsGap` purple. At a glance, a reviewer sees what is a component, at which level, and which spacing comes from tokens.
+
+- **Turning it on:**
+  - wrap part of the app in `DsGuidelines(enabled: true, child: …)`;
+  - build with `--dart-define=DS_GUIDELINES=true`; or
+  - use the Guidelines toggle in the Widgetbook.
+- **It never changes the layout.** Outlines are painted over the components, so nothing moves or resizes.
+- **It never reaches end users.** Release builds ignore the widget and the build switch.
+
+### QA identifiers
+
+Every component takes an optional `qaIdentifier`. It reaches UI automation only in builds made with `--dart-define=DS_QA_IDENTIFIERS=true`. Other builds keep exactly the same semantics tree as without it. An identifier must never hold personal data.
+
+```dart
+DsButton(label: 'Sign in', onPressed: submit, qaIdentifier: 'login-submit');
+```
+
+In a QA build, `find.bySemanticsIdentifier('login-submit')` finds the button, and the button keeps its "Sign in" label.
+
+## Widgetbook
+
+`widgetbook/` is an internal Flutter app, separate from the package. It shows every component in every brand file, mode, and viewport.
+
+```bash
+cd widgetbook && flutter run -d macos
+```
+
+- **Catalog.** Folders follow the atomic levels, and each component is listed as `Name · status`. Each variant and state is a use case, with knobs for its parameters.
+- **Addons:**
+  - Viewport switches between a phone and a tablet.
+  - Theme switches between light and dark.
+  - Brand switches between every brand file.
+  - Guidelines toggles the overlay.
+- **Brand files.** At startup, it reads every JSON file in `widgetbook/brands/`. A "Brand files" category previews the tokens of each valid brand, and shows the problem report of each invalid one.
+- **The designer's loop.** Drop a new brand file into `widgetbook/brands/` and restart. The brand appears in the switcher with no code change. The same folder is where the tests read the reference brands.
+
+A test (`widgetbook/test/`) checks that every component in the catalog has at least one use case.
+
+## Testing
+
+### One command
+
+Before you finish a change, run the whole check:
 
 ```bash
 tool/check.sh
 ```
+
+It resolves dependencies, then runs eight steps, and stops at the first one that fails, naming it:
+
+1. `dart analyze` at the root, with the token lint;
+2. `flutter analyze` in `widgetbook/`;
+3. `dart analyze` in `lints/`;
+4. `flutter test` at the root: behavior, accessibility, goldens, and architecture;
+5. the `qa` tests, with the QA switch on;
+6. the lint rules' own tests;
+7. the Widgetbook's tests, including catalog coverage;
+8. `dart doc --dry-run`, which must report 0 warnings.
+
+### Golden tests
+
+Each component's states are compared with golden images in `test/components/goldens/`. There is one image per component × state × brand (white label and Forest) × mode, drawn at a pixel ratio of 2.0 and cropped tightly around the component.
+
+- **A 5% tolerance.** A comparison passes when at most 5% of the pixels differ, so images generated on macOS also pass on Linux, where text is drawn slightly differently. The threshold is defined once, and is never raised to make a test pass.
+- **Real changes still fail.** A sensitivity test changes Forest's primary-action color, and checks that every image on the primary-color list fails by more than 5%.
+- **Failures show the difference.** A failing comparison writes difference images to a git-ignored `failures/` folder.
+- **Readable text.** Fonts are committed under `test/fonts/`, so images don't depend on the machine.
+
+```bash
+flutter test --tags golden                   # only the goldens
+flutter test --update-goldens --tags golden  # after an intentional visual change, then review the diff
+```
+
+The goldens, the accessibility harness, and the guidelines tests all read the same list of component states, `DsComponentCases` in `test/support/`. So a new state is drawn, checked for accessibility, and outlined in one place.
 
 ### Test tags
 
@@ -35,43 +273,25 @@ The repository uses two test tags, and there is no `dart_test.yaml`. The tags ar
 
 `tool/check.sh` names the tags it needs in its own commands. Because the tags aren't declared in a `dart_test.yaml`, a run that loads tagged tests prints "Warning: A tag was used that wasn't specified in dart_test.yaml.", followed by the tests that use it. That's expected and harmless. A misspelled tag gives no error, though: the test just drops out of `--tags` runs, so copy the tag from this table. Add a row here when you add a tag.
 
-### Token lint and contrast gate
+## Building components with an agent
 
-`lints/` holds `design_system_lints`, an analyzer plugin that reports literal colors and spacing, and literal icon sizes, border widths, opacities, and primitive brand colors inside components. The root `analysis_options.yaml` enables it, and the package must report 0 issues. Use `dart analyze`: `flutter analyze` doesn't run analyzer plugins, so it never shows these reports. The rules' own tests run with `cd lints && dart test`.
+In Claude Code, the `ds-component-builder` agent ([.claude/agents/ds-component-builder.md](.claude/agents/ds-component-builder.md)) builds a new component, or reviews an existing one, against [doc/component-checklist.md](doc/component-checklist.md). Human reviewers use the same checklist. Its items C1–C13 cover:
 
-Other projects opt in from their `analysis_options.yaml`:
+- the file, the export, and the catalog entry;
+- tokens only, with no brand parameter;
+- the `qaIdentifier`, the guidelines frame, and the documentation;
+- behavior tests, accessibility cases, and golden images for every state;
+- the Widgetbook use cases and the changelog entry;
+- no `Widget`-returning methods.
 
-```yaml
-plugins:
-  design_system_lints:
-    path: ../design-system/lints
+```text
+Use ds-component-builder to create DsBadge, an atom that shows a short label in info, success, warning, or error tones.
 ```
 
-`DsContrastGate.check(brand)` lists every semantic color pair of a brand that falls below its required contrast in light or dark mode. The repository's tests run it on every file in `widgetbook/brands/`. In debug builds, placing a failing brand prints one warning that names the failing pairs.
-
-### Golden images
-
-Each component's states are compared with golden images in `test/components/goldens/`, one per state, brand, and mode. A comparison passes when at most 5% of the pixels differ, so images generated on macOS also pass on Linux. A failure writes difference images to a git-ignored `failures/` folder.
-
-Run only the golden tests:
-
-```bash
-flutter test --tags golden
-```
-
-After an intentional visual change, regenerate the images, then review them in the diff:
-
-```bash
-flutter test --update-goldens --tags golden
-```
-
-The `widgetbook/` app shows every component in every brand file, mode, and viewport, with a toggle for the developer guidelines overlay:
-
-```bash
-cd widgetbook && flutter run -d macos
-```
-
-To try a local change in Foundations before it is released, add a git-ignored `pubspec_overrides.yaml` to the Foundations checkout that points `design_system` to this repository's folder.
+- **It finishes with proof.** It runs `tool/check.sh`, and reports each checklist item as pass or fail, with the file and line.
+- **It refuses shortcuts.** It declines a brand parameter, literal values, primitive colors in a component, and new tokens or roles added silently, and it proposes the compliant alternative instead.
+- **It reviews.** "Review DsCard" returns the checklist for an existing component, without changing files unless asked.
+- **A hook asks for its review.** Whenever Claude edits or writes a file in `lib/src/components/`, a hook in [.claude/settings.json](.claude/settings.json) reminds it to have the agent review and fix that component once its edits are done. The hook skips the agent's own edits. It works in sessions started in this repository, and in sessions started in the container repository, which forwards it and links the agent. It needs `jq`.
 
 ## Versions and lifecycle
 
@@ -89,8 +309,28 @@ To try a local change in Foundations before it is released, add a git-ignored `p
 
 **Brand-schema versions.** Every brand file declares a `schemaVersion`. `DsBrandParser.supportedSchemaVersions` lists the versions a release reads, and its changelog entry repeats them. Adding, renaming, or removing a required token bumps the schema version, and the changelog lists the token paths that changed. A file with an unsupported version is rejected with a message that names the supported ones. `0.2.0` reads version 1.
 
+## Developing
+
+The package depends at runtime on the Flutter SDK only.
+
+```bash
+flutter pub get
+dart analyze
+flutter test
+```
+
+| Folder | What it holds |
+|--------|---------------|
+| `lib/` | The package: brands, the brand-file parser, tokens, themes, components, the contrast gate, and the guidelines overlay |
+| `widgetbook/` | The internal Widgetbook app, and `brands/`, the only brands folder |
+| `lints/` | `design_system_lints`, the analyzer plugin |
+| `test/` | Behavior, accessibility, golden, QA, guidelines, and architecture tests |
+| `doc/` | The brand-file guide, the component checklist, and images |
+| `tool/` | `check.sh` |
+| `.claude/` | The component agent and its review hook |
+
+To try a local change in Foundations before it is released, add a git-ignored `pubspec_overrides.yaml` to the Foundations checkout that points `design_system` to this repository's folder.
+
 ## Conventions
 
-[CLAUDE.md](CLAUDE.md) holds the conventions every contributor and AI assistant follows: public API documentation, naming, tests written in Gherkin notation, and the Design System's rules for tokens, lifecycle, and the changelog.
-
-[doc/component-checklist.md](doc/component-checklist.md) lists what every component ships with, and what checks each item. In Claude Code, the `ds-component-builder` agent ([.claude/agents/ds-component-builder.md](.claude/agents/ds-component-builder.md)) builds a new component or reviews an existing one against that checklist, then runs `tool/check.sh`. A hook in [.claude/settings.json](.claude/settings.json) starts that review: whenever Claude edits or writes a file in `lib/src/components/`, the hook reminds it to have the agent review and fix that component once its edits are done. The hook skips the agent's own edits. It applies to Claude Code sessions started in this repository, and to sessions started in the container repository, whose own hooks forward it and link the agent. It needs `jq`.
+[CLAUDE.md](CLAUDE.md) holds the conventions every contributor and AI assistant follows: public API documentation, naming, tests written in Gherkin notation, and the Design System's rules for tokens, lifecycle, and the changelog. [doc/component-checklist.md](doc/component-checklist.md) lists what every component ships with, and what checks each item.
