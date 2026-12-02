@@ -10,23 +10,7 @@ import '../../guidelines/ds_guidelines_frame.dart';
 import '../../layout/ds_gap.dart';
 import '../../qa/ds_qa_semantics.dart';
 import '../../theme/ds_theme_context.dart';
-
-/// Value that sets the meaning, and so the colors and icon, of a
-/// [DsInlineMessage].
-enum DsMessageTone {
-  /// Neutral information, in the brand-derived information roles.
-  info,
-
-  /// A completed action, in the success roles.
-  success,
-
-  /// Something that needs attention but does not block, in the warning
-  /// roles.
-  warning,
-
-  /// A failure that blocks the user, in the error roles.
-  error,
-}
+import '../../tokens/ds_feedback_tone.dart';
 
 /// Widget that shows a short message inside the page, with an optional
 /// action.
@@ -39,7 +23,7 @@ enum DsMessageTone {
 /// field's `errorText` instead, so it sits next to the input.
 ///
 /// Built-in:
-/// * Each [DsMessageTone] uses its own pair of [DsColors] roles, for example
+/// * Each [DsFeedbackTone] uses its own pair of [DsColors] roles, for example
 ///   [DsColors.errorBackground] with [DsColors.errorForeground], and its own
 ///   icon, so the tone is not shown by color alone.
 /// * The message is one region for screen readers. Error and warning
@@ -51,7 +35,7 @@ enum DsMessageTone {
 /// Usage:
 /// ```dart
 /// DsInlineMessage(
-///   tone: DsMessageTone.error,
+///   tone: DsFeedbackTone.error,
 ///   title: 'Balance unavailable',
 ///   message: 'Check your connection and try again.',
 ///   actionLabel: 'Retry',
@@ -64,7 +48,7 @@ final class DsInlineMessage extends StatelessWidget {
   /// Parameters:
   /// * [message] - The text of the message. Localize it.
   /// * [tone] - The meaning of the message. Defaults to
-  ///   [DsMessageTone.info].
+  ///   [DsFeedbackTone.info].
   /// * [title] - Optional short heading above [message].
   /// * [actionLabel] - Optional label of the action button. Set it together
   ///   with [onAction].
@@ -77,7 +61,7 @@ final class DsInlineMessage extends StatelessWidget {
   const DsInlineMessage({
     super.key,
     required this.message,
-    this.tone = DsMessageTone.info,
+    this.tone = DsFeedbackTone.info,
     this.title,
     this.actionLabel,
     this.onAction,
@@ -99,7 +83,7 @@ final class DsInlineMessage extends StatelessWidget {
   final String message;
 
   /// The meaning of the message.
-  final DsMessageTone tone;
+  final DsFeedbackTone tone;
 
   /// Optional short heading above [message].
   final String? title;
@@ -121,22 +105,22 @@ final class DsInlineMessage extends StatelessWidget {
     final spacing = context.dsSpacing;
     final radius = BorderRadius.circular(context.dsRadius.md);
     final (background, foreground, icon) = switch (tone) {
-      DsMessageTone.info => (
+      DsFeedbackTone.info => (
         colors.infoBackground,
         colors.infoForeground,
         Icons.info_outline,
       ),
-      DsMessageTone.success => (
+      DsFeedbackTone.success => (
         colors.successBackground,
         colors.successForeground,
         Icons.check_circle_outline,
       ),
-      DsMessageTone.warning => (
+      DsFeedbackTone.warning => (
         colors.warningBackground,
         colors.warningForeground,
         Icons.warning_amber_outlined,
       ),
-      DsMessageTone.error => (
+      DsFeedbackTone.error => (
         colors.errorBackground,
         colors.errorForeground,
         Icons.error_outline,
@@ -148,7 +132,8 @@ final class DsInlineMessage extends StatelessWidget {
     final messageBox = Semantics(
       container: true,
       identifier: DsQaSemantics.identifierOf(qaIdentifier),
-      liveRegion: tone == DsMessageTone.error || tone == DsMessageTone.warning,
+      liveRegion:
+          tone == DsFeedbackTone.error || tone == DsFeedbackTone.warning,
       child: DecoratedBox(
         decoration: BoxDecoration(color: background, borderRadius: radius),
         child: Padding(

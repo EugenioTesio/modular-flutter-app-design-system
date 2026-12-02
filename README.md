@@ -83,7 +83,7 @@ Primitive tokens are the raw values of a brand. Components never read them direc
 | Spacing (`DsSpacing`) | `xxs`, `xs`, `sm`, `md`, `lg`, `xl`, and `xxl` |
 | Radius (`DsRadius`) | `sm`, `md`, `lg`, and `pill` |
 | Border widths (`DsBorderWidths`) | `thin` and `thick` |
-| Opacities (`DsOpacities`) | `hovered`, `focused`, and `pressed` |
+| State opacities (`DsStateOpacities`) | `hovered`, `focused`, and `pressed` |
 | Icon sizes (`DsIconSizes`) | `sm`, `md`, and `lg` |
 
 ### Semantic tokens

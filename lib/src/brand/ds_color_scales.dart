@@ -231,7 +231,7 @@ final class DsNeutralScale {
   );
 }
 
-/// Value that holds one status color scale: a light tint, a mid tone, and a
+/// Value that holds one feedback color scale: a light tint, a mid tone, and a
 /// dark tone.
 ///
 /// Use this when you build a brand in code. Brands usually come from a brand
@@ -247,15 +247,15 @@ final class DsNeutralScale {
 ///
 /// Usage from a test:
 /// ```dart
-/// const success = DsStatusScale(
+/// const success = DsFeedbackScale(
 ///   shade100: Color(0xFFE3F4E8),
 ///   shade500: Color(0xFF2E9E57),
 ///   shade700: Color(0xFF1B6B39),
 /// );
 /// ```
 @immutable
-final class DsStatusScale {
-  /// Creates a status color scale.
+final class DsFeedbackScale {
+  /// Creates a feedback color scale.
   ///
   /// Parameters:
   /// * [shade100] - The light tint, used as a message background in light
@@ -263,7 +263,7 @@ final class DsStatusScale {
   /// * [shade500] - The mid tone.
   /// * [shade700] - The dark tone, used as a message foreground in light
   ///   mode.
-  const DsStatusScale({
+  const DsFeedbackScale({
     required this.shade100,
     required this.shade500,
     required this.shade700,
@@ -280,7 +280,7 @@ final class DsStatusScale {
 
   @override
   bool operator ==(Object other) =>
-      other is DsStatusScale &&
+      other is DsFeedbackScale &&
       other.shade100 == shade100 &&
       other.shade500 == shade500 &&
       other.shade700 == shade700;
@@ -288,3 +288,7 @@ final class DsStatusScale {
   @override
   int get hashCode => Object.hash(shade100, shade500, shade700);
 }
+
+/// Former name of [DsFeedbackScale].
+@Deprecated('Use DsFeedbackScale. Removed in 0.5.0.')
+typedef DsStatusScale = DsFeedbackScale;

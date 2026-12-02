@@ -57,7 +57,7 @@ abstract final class _GateFixtures {
   /// 1.00 and fails.
   static DsBrand get flat {
     const gray = Color(0xFF808080);
-    const status = DsStatusScale(
+    const status = DsFeedbackScale(
       shade100: gray,
       shade500: gray,
       shade700: gray,

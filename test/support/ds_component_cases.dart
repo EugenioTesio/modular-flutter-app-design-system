@@ -136,7 +136,7 @@ final class DsComponentCases {
     info: DsInlineMessage.info,
     goldenSurfaceSize: const Size(360, 280),
     states: {
-      for (final tone in DsMessageTone.values)
+      for (final tone in DsFeedbackTone.values)
         'in the ${tone.name} tone with a title and an action': () =>
             DsInlineMessage(
               tone: tone,

@@ -7,9 +7,9 @@ import 'package:flutter/material.dart';
 import '../brand/ds_border_widths.dart';
 import '../brand/ds_brand.dart';
 import '../brand/ds_icon_sizes.dart';
-import '../brand/ds_opacities.dart';
 import '../brand/ds_radius.dart';
 import '../brand/ds_spacing.dart';
+import '../brand/ds_state_opacities.dart';
 import '../debug/ds_debug_warnings.dart';
 import '../tokens/ds_colors.dart';
 import '../tokens/ds_tokens.dart';
@@ -84,7 +84,7 @@ extension DsThemeContext on BuildContext {
   DsBorderWidths get dsBorderWidths => dsTokens.borderWidths;
 
   /// State-layer opacities of the nearest brand.
-  DsOpacities get dsOpacities => dsTokens.opacities;
+  DsStateOpacities get dsOpacities => dsTokens.opacities;
 
   /// Icon sizes of the nearest brand.
   DsIconSizes get dsIconSizes => dsTokens.iconSizes;

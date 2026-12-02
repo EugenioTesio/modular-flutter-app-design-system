@@ -87,7 +87,7 @@ final class _ContrastReport extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DsInlineMessage(
-    tone: DsMessageTone.warning,
+    tone: DsFeedbackTone.warning,
     title:
         'Fails the contrast gate in ${report.violations.length} pair(s). It '
         'stays selectable; fix its colors in the brand file.',

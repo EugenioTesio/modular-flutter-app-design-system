@@ -6,7 +6,7 @@
 ///
 /// * **Brands**: [DsBrand], with the built-in [DsBrand.whiteLabel], and its
 ///   primitive value classes ([DsBrandColors], [DsBrandTypography],
-///   [DsSpacing], [DsRadius], [DsBorderWidths], [DsOpacities], and
+///   [DsSpacing], [DsRadius], [DsBorderWidths], [DsStateOpacities], and
 ///   [DsIconSizes]).
 /// * **Brand files**: [DsW3cBrandParser] parses a W3C Design Tokens file
 ///   into a brand, and returns a [DsBrandParseResult]: a
@@ -78,9 +78,9 @@
 /// @docImport 'src/brand/ds_brand_typography.dart';
 /// @docImport 'src/brand/ds_color_scales.dart';
 /// @docImport 'src/brand/ds_icon_sizes.dart';
-/// @docImport 'src/brand/ds_opacities.dart';
 /// @docImport 'src/brand/ds_radius.dart';
 /// @docImport 'src/brand/ds_spacing.dart';
+/// @docImport 'src/brand/ds_state_opacities.dart';
 /// @docImport 'src/brand/ds_type_style.dart';
 /// @docImport 'src/brand/w3c/ds_w3c_brand_parser.dart';
 /// @docImport 'src/catalog/ds_component_catalog.dart';
@@ -104,6 +104,7 @@
 /// @docImport 'src/theme/ds_theme_context.dart';
 /// @docImport 'src/tokens/ds_color_role.dart';
 /// @docImport 'src/tokens/ds_colors.dart';
+/// @docImport 'src/tokens/ds_feedback_tone.dart';
 /// @docImport 'src/tokens/ds_tokens.dart';
 /// @docImport 'src/tokens/ds_typography.dart';
 library;
@@ -116,9 +117,9 @@ export 'src/brand/ds_brand_parser.dart';
 export 'src/brand/ds_brand_typography.dart';
 export 'src/brand/ds_color_scales.dart';
 export 'src/brand/ds_icon_sizes.dart';
-export 'src/brand/ds_opacities.dart';
 export 'src/brand/ds_radius.dart';
 export 'src/brand/ds_spacing.dart';
+export 'src/brand/ds_state_opacities.dart';
 export 'src/brand/ds_type_style.dart';
 export 'src/brand/w3c/ds_w3c_brand_parser.dart';
 export 'src/catalog/ds_component_catalog.dart';
@@ -142,5 +143,6 @@ export 'src/theme/ds_theme.dart';
 export 'src/theme/ds_theme_context.dart';
 export 'src/tokens/ds_color_role.dart';
 export 'src/tokens/ds_colors.dart';
+export 'src/tokens/ds_feedback_tone.dart';
 export 'src/tokens/ds_tokens.dart';
 export 'src/tokens/ds_typography.dart';

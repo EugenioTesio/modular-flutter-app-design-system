@@ -181,7 +181,7 @@ abstract final class DsQaCases {
       identifier: 'balance-error',
       ownLabel: 'Balance unavailable\nCheck your connection.',
       build: (id) => DsInlineMessage(
-        tone: DsMessageTone.error,
+        tone: DsFeedbackTone.error,
         title: 'Balance unavailable',
         message: 'Check your connection.',
         actionLabel: 'Retry',

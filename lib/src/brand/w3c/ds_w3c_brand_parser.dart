@@ -15,9 +15,9 @@ import '../ds_brand_schema.dart';
 import '../ds_brand_typography.dart';
 import '../ds_color_scales.dart';
 import '../ds_icon_sizes.dart';
-import '../ds_opacities.dart';
 import '../ds_radius.dart';
 import '../ds_spacing.dart';
+import '../ds_state_opacities.dart';
 import '../ds_type_style.dart';
 import 'ds_w3c_design_tokens_reader.dart';
 import 'ds_w3c_design_tokens_resolver.dart';
@@ -249,7 +249,7 @@ final class DsW3cBrandParser extends DsBrandParser {
     double size(String path) => values[path]! as double;
     DsTypeStyle style(String role) =>
         values['typography.$role']! as DsTypeStyle;
-    DsStatusScale status(String scale) => DsStatusScale(
+    DsFeedbackScale status(String scale) => DsFeedbackScale(
       shade100: color('color.$scale.100'),
       shade500: color('color.$scale.500'),
       shade700: color('color.$scale.700'),
@@ -317,7 +317,7 @@ final class DsW3cBrandParser extends DsBrandParser {
         thin: size('borderWidth.thin'),
         thick: size('borderWidth.thick'),
       ),
-      opacities: DsOpacities(
+      opacities: DsStateOpacities(
         hovered: size('opacity.hovered'),
         focused: size('opacity.focused'),
         pressed: size('opacity.pressed'),

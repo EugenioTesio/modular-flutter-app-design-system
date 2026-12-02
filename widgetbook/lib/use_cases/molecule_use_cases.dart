@@ -39,7 +39,7 @@ abstract final class MoleculeUseCases {
 
   /// Use cases of [DsInlineMessage], one per tone, plus an action.
   static List<WidgetbookUseCase> get inlineMessage => [
-    for (final tone in DsMessageTone.values)
+    for (final tone in DsFeedbackTone.values)
       WidgetbookUseCase(
         name: '${tone.name[0].toUpperCase()}${tone.name.substring(1)}',
         builder: (_) => _InlineMessageUseCase(tone: tone),
@@ -47,7 +47,7 @@ abstract final class MoleculeUseCases {
     WidgetbookUseCase(
       name: 'With action',
       builder: (_) => const _InlineMessageUseCase(
-        tone: DsMessageTone.error,
+        tone: DsFeedbackTone.error,
         withAction: true,
       ),
     ),
@@ -146,7 +146,7 @@ final class _ListTileUseCase extends StatelessWidget {
 final class _InlineMessageUseCase extends StatelessWidget {
   const _InlineMessageUseCase({required this.tone, this.withAction = false});
 
-  final DsMessageTone tone;
+  final DsFeedbackTone tone;
   final bool withAction;
 
   @override
@@ -157,7 +157,7 @@ final class _InlineMessageUseCase extends StatelessWidget {
       child: DsInlineMessage(
         tone: knobs.object.dropdown(
           label: 'tone',
-          options: DsMessageTone.values,
+          options: DsFeedbackTone.values,
           initialOption: tone,
           labelBuilder: (value) => value.name,
         ),

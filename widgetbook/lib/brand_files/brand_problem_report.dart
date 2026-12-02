@@ -25,7 +25,7 @@ final class BrandProblemReport extends StatelessWidget {
             Padding(
               padding: context.dsSpacing.only(bottom: DsSpacingStep.sm),
               child: DsInlineMessage(
-                tone: DsMessageTone.error,
+                tone: DsFeedbackTone.error,
                 title:
                     '${exception.path.isEmpty ? '(whole file)' : exception.path}'
                     ' · ${exception.type.name}',

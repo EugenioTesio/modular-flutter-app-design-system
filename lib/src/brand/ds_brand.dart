@@ -16,9 +16,9 @@ import 'ds_brand_colors.dart';
 import 'ds_brand_typography.dart';
 import 'ds_color_scales.dart';
 import 'ds_icon_sizes.dart';
-import 'ds_opacities.dart';
 import 'ds_radius.dart';
 import 'ds_spacing.dart';
+import 'ds_state_opacities.dart';
 import 'ds_type_style.dart';
 
 /// Value that holds a complete brand: every primitive token the design
@@ -116,22 +116,22 @@ final class DsBrand {
         shade800: Color(0xFF272C33),
         shade900: Color(0xFF14171C),
       ),
-      success: DsStatusScale(
+      success: DsFeedbackScale(
         shade100: Color(0xFFE3F4E8),
         shade500: Color(0xFF2E9E57),
         shade700: Color(0xFF1B6B39),
       ),
-      warning: DsStatusScale(
+      warning: DsFeedbackScale(
         shade100: Color(0xFFFDF1DC),
         shade500: Color(0xFFE09B1A),
         shade700: Color(0xFF7A4F00),
       ),
-      error: DsStatusScale(
+      error: DsFeedbackScale(
         shade100: Color(0xFFFCE6E6),
         shade500: Color(0xFFD93838),
         shade700: Color(0xFFA31F1F),
       ),
-      info: DsStatusScale(
+      info: DsFeedbackScale(
         shade100: Color(0xFFE3EEFD),
         shade500: Color(0xFF3B74E0),
         shade700: Color(0xFF184BA8),
@@ -184,7 +184,7 @@ final class DsBrand {
     spacing: DsSpacing(xxs: 4, xs: 8, sm: 12, md: 16, lg: 24, xl: 32, xxl: 48),
     radius: DsRadius(sm: 4, md: 8, lg: 16, pill: 999),
     borderWidths: DsBorderWidths(thin: 1, thick: 2),
-    opacities: DsOpacities(hovered: 0.08, focused: 0.12, pressed: 0.12),
+    opacities: DsStateOpacities(hovered: 0.08, focused: 0.12, pressed: 0.12),
     iconSizes: DsIconSizes(sm: 18, md: 24, lg: 48),
   );
 
@@ -210,7 +210,7 @@ final class DsBrand {
   final DsBorderWidths borderWidths;
 
   /// The state-layer opacities.
-  final DsOpacities opacities;
+  final DsStateOpacities opacities;
 
   /// The icon sizes.
   final DsIconSizes iconSizes;
@@ -244,7 +244,7 @@ final class DsBrand {
     DsSpacing? spacing,
     DsRadius? radius,
     DsBorderWidths? borderWidths,
-    DsOpacities? opacities,
+    DsStateOpacities? opacities,
     DsIconSizes? iconSizes,
   }) => DsBrand(
     id: id ?? this.id,

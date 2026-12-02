@@ -91,6 +91,7 @@ These rules add to the conventions above, in this repository only.
 - Brands come from the tree, never from constructor parameters. A component reads every token from `context.ds*`: `dsColors`, `dsTypography`, `dsSpacing`, `dsRadius`, `dsBorderWidths`, `dsOpacities`, and `dsIconSizes`.
 - Use semantic colors only (`context.dsColors.<role>`). Never read the brand's primitive scales inside a component.
 - No literal visual values: no colors, sizes, spacing, radii, border widths, or opacities written as numbers. Tap targets use `kMinInteractiveDimension`.
+- Token group classes follow one plural rule: a group named after a scale or a mass noun stays singular (`DsSpacing`, `DsRadius`, `DsTypography`), and a group of separate, countable values is plural (`DsBorderWidths`, `DsIconSizes`, `DsStateOpacities`). Color scales are named after what they're for: `DsBrandScale`, `DsNeutralScale`, `DsFeedbackScale`.
 - Never add a primitive token or a semantic role silently. A new primitive token is a brand-schema change: draft a request with the token path, its type, the reason, and the white-label value. A new semantic role needs a change to the semantic mapping and to the contrast gate's pair list. Both go to review first.
 
 ### Widgets

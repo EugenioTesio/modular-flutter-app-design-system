@@ -19,7 +19,7 @@ Every token below is required. A file that misses one is rejected, and the repor
 |-------|-------------|------|
 | Brand color scale | `color.brand.50` … `color.brand.900` (10 steps) | `color` |
 | Neutral scale | `color.neutral.0`, `color.neutral.50` … `color.neutral.900` (11 steps) | `color` |
-| Status scales | `color.success`, `color.warning`, `color.error`, `color.info`, each with `100`, `500`, `700` | `color` |
+| Feedback scales | `color.success`, `color.warning`, `color.error`, `color.info`, each with `100`, `500`, `700` | `color` |
 | Type scale | `typography.display`, `headline`, `title`, `body`, `bodyStrong`, `label`, `caption` | `typography` |
 | Spacing | `spacing.xxs`, `xs`, `sm`, `md`, `lg`, `xl`, `xxl` | `dimension` |
 | Corner radius | `radius.sm`, `md`, `lg`, `pill` | `dimension` |

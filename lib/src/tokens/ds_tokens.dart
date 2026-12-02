@@ -9,9 +9,9 @@ import 'package:flutter/material.dart';
 import '../brand/ds_border_widths.dart';
 import '../brand/ds_brand.dart';
 import '../brand/ds_icon_sizes.dart';
-import '../brand/ds_opacities.dart';
 import '../brand/ds_radius.dart';
 import '../brand/ds_spacing.dart';
+import '../brand/ds_state_opacities.dart';
 import '../debug/ds_debug_warnings.dart';
 import 'ds_colors.dart';
 import 'ds_semantic_mapping.dart';
@@ -112,7 +112,7 @@ final class DsTokens extends ThemeExtension<DsTokens> {
   final DsBorderWidths borderWidths;
 
   /// The state-layer opacities.
-  final DsOpacities opacities;
+  final DsStateOpacities opacities;
 
   /// The icon sizes.
   final DsIconSizes iconSizes;

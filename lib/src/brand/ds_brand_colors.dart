@@ -50,16 +50,16 @@ final class DsBrandColors {
   final DsNeutralScale neutral;
 
   /// The scale of success messages.
-  final DsStatusScale success;
+  final DsFeedbackScale success;
 
   /// The scale of warning messages.
-  final DsStatusScale warning;
+  final DsFeedbackScale warning;
 
   /// The scale of error messages.
-  final DsStatusScale error;
+  final DsFeedbackScale error;
 
   /// The scale of information messages.
-  final DsStatusScale info;
+  final DsFeedbackScale info;
 
   /// Returns a copy of these scales with the given scales replaced.
   ///
@@ -75,10 +75,10 @@ final class DsBrandColors {
   DsBrandColors copyWith({
     DsBrandScale? brand,
     DsNeutralScale? neutral,
-    DsStatusScale? success,
-    DsStatusScale? warning,
-    DsStatusScale? error,
-    DsStatusScale? info,
+    DsFeedbackScale? success,
+    DsFeedbackScale? warning,
+    DsFeedbackScale? error,
+    DsFeedbackScale? info,
   }) => DsBrandColors(
     brand: brand ?? this.brand,
     neutral: neutral ?? this.neutral,

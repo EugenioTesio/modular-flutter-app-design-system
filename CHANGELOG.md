@@ -60,6 +60,16 @@ semantic versioning.
 - Every debug warning now starts with the same `design_system: ` prefix,
   held in one place. One warning used to start with "Design system:".
 
+### Deprecated
+
+- `DsStatusScale` is renamed `DsFeedbackScale`, so "status" means only a
+  component's lifecycle (`DsComponentStatus`). See Migration.
+- `DsMessageTone` is renamed `DsFeedbackTone` and moves next to the color
+  roles it names. See Migration.
+- `DsOpacities` is renamed `DsStateOpacities`, since it holds only
+  state-layer opacities. `DsBrand.opacities` and `context.dsOpacities` keep
+  their names. See Migration.
+
 ### Fixed
 
 - `dart analyze` run inside `widgetbook/` or `lints/` found nothing,
@@ -79,6 +89,25 @@ semantic versioning.
   class is; `DsBrandParser` is meant to be extended.
 - API docs and examples no longer name a consuming project or app
   architecture.
+
+### Migration
+
+Every deprecated name keeps working until 0.5.0 and shows a deprecation
+warning where it's used.
+
+- Rename the feedback types. The brand-file schema doesn't change.
+
+  ```dart
+  // Before
+  const scale = DsStatusScale(shade100: a, shade500: b, shade700: c);
+  DsInlineMessage(tone: DsMessageTone.error, message: text);
+  final DsOpacities opacities = context.dsOpacities;
+
+  // After
+  const scale = DsFeedbackScale(shade100: a, shade500: b, shade700: c);
+  DsInlineMessage(tone: DsFeedbackTone.error, message: text);
+  final DsStateOpacities opacities = context.dsOpacities;
+  ```
 
 ## [0.3.0] - 2026-12-02
 

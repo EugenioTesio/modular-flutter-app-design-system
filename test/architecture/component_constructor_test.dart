@@ -11,8 +11,8 @@ void main() {
       // Given
       final field = RegExp(
         r'^\s*final\s+(DsBrand|DsTokens|DsColors|DsTypography|DsSpacing|'
-        r'DsRadius|DsBorderWidths|DsOpacities|DsIconSizes|DsBrandColors|'
-        r'DsBrandTypography|DsBrandScale|DsNeutralScale|DsStatusScale|'
+        r'DsRadius|DsBorderWidths|DsStateOpacities|DsIconSizes|DsBrandColors|'
+        r'DsBrandTypography|DsBrandScale|DsNeutralScale|DsFeedbackScale|'
         r'DsTypeStyle)\??\s+\w+;',
         multiLine: true,
       );

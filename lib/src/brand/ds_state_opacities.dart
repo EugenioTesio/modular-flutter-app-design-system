@@ -30,7 +30,7 @@ import 'package:flutter/foundation.dart';
 /// )
 /// ```
 @immutable
-final class DsOpacities {
+final class DsStateOpacities {
   /// Creates a set of state-layer opacities.
   ///
   /// Parameters:
@@ -39,7 +39,7 @@ final class DsOpacities {
   /// * [pressed] - Opacity of the layer while the control is pressed.
   ///
   /// Every value must be between 0 and 1.
-  const DsOpacities({
+  const DsStateOpacities({
     required this.hovered,
     required this.focused,
     required this.pressed,
@@ -58,7 +58,7 @@ final class DsOpacities {
 
   @override
   bool operator ==(Object other) =>
-      other is DsOpacities &&
+      other is DsStateOpacities &&
       other.hovered == hovered &&
       other.focused == focused &&
       other.pressed == pressed;
@@ -66,3 +66,7 @@ final class DsOpacities {
   @override
   int get hashCode => Object.hash(hovered, focused, pressed);
 }
+
+/// Former name of [DsStateOpacities].
+@Deprecated('Use DsStateOpacities. Removed in 0.5.0.')
+typedef DsOpacities = DsStateOpacities;

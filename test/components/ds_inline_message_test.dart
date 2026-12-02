@@ -6,11 +6,11 @@ import 'package:flutter_test/flutter_test.dart';
 import '../support/ds_a11y_harness.dart';
 import '../support/ds_component_cases.dart';
 
-(Color, Color) _rolesFor(DsMessageTone tone, DsColors c) => switch (tone) {
-  DsMessageTone.info => (c.infoBackground, c.infoForeground),
-  DsMessageTone.success => (c.successBackground, c.successForeground),
-  DsMessageTone.warning => (c.warningBackground, c.warningForeground),
-  DsMessageTone.error => (c.errorBackground, c.errorForeground),
+(Color, Color) _rolesFor(DsFeedbackTone tone, DsColors c) => switch (tone) {
+  DsFeedbackTone.info => (c.infoBackground, c.infoForeground),
+  DsFeedbackTone.success => (c.successBackground, c.successForeground),
+  DsFeedbackTone.warning => (c.warningBackground, c.warningForeground),
+  DsFeedbackTone.error => (c.errorBackground, c.errorForeground),
 };
 
 void main() {
@@ -25,7 +25,7 @@ void main() {
         // Given
         final colors = theme.extension<DsTokens>()!.colors;
 
-        for (final tone in DsMessageTone.values) {
+        for (final tone in DsFeedbackTone.values) {
           // When
           await DsA11yHarness.pump(
             tester,

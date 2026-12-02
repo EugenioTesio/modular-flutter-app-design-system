@@ -183,7 +183,7 @@ void main() {
 
       // When / Then
       expect(
-        () => DsOpacities(hovered: tooHigh, focused: 0.12, pressed: 0.12),
+        () => DsStateOpacities(hovered: tooHigh, focused: 0.12, pressed: 0.12),
         throwsAssertionError,
       );
     });
