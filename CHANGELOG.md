@@ -15,6 +15,11 @@ semantic versioning.
   one verb for deriving tokens, colors, or a theme from a brand and a mode.
 - `DsColors[role]`, which reads a color role the way `DsSpacing[step]`
   reads a spacing step.
+- `DsInlineMessage.action` and `DsEmptyState.action` take a `DsButton`,
+  like `DsPageScaffold.primaryAction`. A button in an inline message takes
+  the message's tone colors whatever its variant, so it can carry a
+  `qaIdentifier`, shows in the guidelines overlay, and is styled in one
+  place.
 - `DsSpacing.onlyDirectional`, which returns `EdgeInsetsDirectional`
   insets whose start and end sides follow the reading direction.
 - `DsTextField` takes `focusNode`, `autofillHints`, `inputFormatters`,
@@ -24,6 +29,9 @@ semantic versioning.
 
 ### Changed
 
+- An inline message's action is now a `DsButton`, so its label sits at the
+  button's standard inset, 12 logical pixels further in than before. The
+  inline-message golden images with an action are regenerated.
 - **Breaking** (lints): corner radii are reported by a new rule,
   `ds_avoid_literal_radius`, instead of `ds_avoid_literal_spacing`, so each
   rule name says what it checks. See Migration.
@@ -81,6 +89,9 @@ semantic versioning.
   `fromBrand`, and `DsColors.role(role)` by `DsColors[role]`. See Migration.
 - `DsTextField.hint` is renamed `hintText`, like `helperText`, `errorText`,
   and Flutter's own `InputDecoration.hintText`. See Migration.
+
+- `actionLabel` and `onAction` on `DsInlineMessage` and `DsEmptyState`
+  are replaced by `action`. See Migration.
 
 ### Fixed
 
@@ -164,6 +175,29 @@ warning where it's used.
       diagnostics:
         ds_avoid_literal_spacing: false
         ds_avoid_literal_radius: false
+  ```
+
+- Pass the action as a `DsButton`. An inline message's former action was
+  tertiary, and an empty state's was primary.
+
+  ```dart
+  // Before
+  DsInlineMessage(message: text, actionLabel: 'Retry', onAction: reload)
+  DsEmptyState(title: title, actionLabel: 'New transfer', onAction: create)
+
+  // After
+  DsInlineMessage(
+    message: text,
+    action: DsButton(
+      label: 'Retry',
+      variant: DsButtonVariant.tertiary,
+      onPressed: reload,
+    ),
+  )
+  DsEmptyState(
+    title: title,
+    action: DsButton(label: 'New transfer', onPressed: create),
+  )
   ```
 
 ## [0.3.0] - 2026-12-02

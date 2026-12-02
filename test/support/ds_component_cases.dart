@@ -142,8 +142,11 @@ final class DsComponentCases {
               tone: tone,
               title: 'Balance unavailable',
               message: 'Check your connection and try again in a minute.',
-              actionLabel: 'Retry',
-              onAction: DsComponentCases._noop,
+              action: const DsButton(
+                label: 'Retry',
+                variant: DsButtonVariant.tertiary,
+                onPressed: DsComponentCases._noop,
+              ),
             ),
       'a message only': () =>
           const DsInlineMessage(message: 'Transfers made today appear here.'),
@@ -164,8 +167,10 @@ final class DsComponentCases {
         icon: Icons.receipt_long,
         title: 'No transfers yet',
         message: 'Transfers you make appear here.',
-        actionLabel: 'New transfer',
-        onAction: DsComponentCases._noop,
+        action: DsButton(
+          label: 'New transfer',
+          onPressed: DsComponentCases._noop,
+        ),
       ),
     },
   );

@@ -12,6 +12,7 @@ import '../../guidelines/ds_guidelines_frame.dart';
 import '../../layout/ds_gap.dart';
 import '../../qa/ds_qa_semantics.dart';
 import '../../theme/ds_theme_context.dart';
+import 'ds_button_tone_scope.dart';
 
 /// Value that sets how prominent a [DsButton] is.
 ///
@@ -43,6 +44,9 @@ enum DsButtonVariant {
 ///   pressed), its text is [DsColors.textOnAction], and a focused button
 ///   shows a ring in [DsColors.focus]. Changing the brand restyles every
 ///   button.
+/// * Passed as the action of a `DsInlineMessage`, the button takes the
+///   message's tone colors in place of the action colors, so it reads as
+///   part of the message.
 /// * The tap target is at least 48 × 48, and [label] is the accessible label.
 /// * When [onPressed] is null, the button is disabled: it ignores taps and
 ///   uses [DsColors.actionDisabled] and [DsColors.textDisabled].
@@ -127,8 +131,13 @@ final class DsButton extends StatelessWidget {
     final opacities = context.dsOpacities;
     final borderWidths = context.dsBorderWidths;
     final iconSizes = context.dsIconSizes;
+    // Inside a feedback message, the button takes the message's tone.
+    final tone = DsButtonToneScope.maybeOf(context);
+    final action = tone?.foreground ?? colors.actionPrimary;
+    final actionPressed = tone?.foreground ?? colors.actionPrimaryPressed;
+    final textOnAction = tone?.background ?? colors.textOnAction;
     final isPrimary = variant == DsButtonVariant.primary;
-    final foreground = isPrimary ? colors.textOnAction : colors.actionPrimary;
+    final foreground = isPrimary ? textOnAction : action;
     // A loading button ignores taps but keeps its enabled colors.
     bool isDisabled(Set<WidgetState> states) =>
         !isLoading && states.contains(WidgetState.disabled);
@@ -154,10 +163,8 @@ final class DsButton extends StatelessWidget {
       backgroundColor: WidgetStateProperty.resolveWith((states) {
         if (!isPrimary) return Colors.transparent;
         if (isDisabled(states)) return colors.actionDisabled;
-        if (states.contains(WidgetState.pressed)) {
-          return colors.actionPrimaryPressed;
-        }
-        return colors.actionPrimary;
+        if (states.contains(WidgetState.pressed)) return actionPressed;
+        return action;
       }),
       foregroundColor: WidgetStateProperty.resolveWith(
         (states) => isDisabled(states) ? colors.textDisabled : foreground,
@@ -184,9 +191,7 @@ final class DsButton extends StatelessWidget {
         }
         if (variant == DsButtonVariant.secondary) {
           return BorderSide(
-            color: isDisabled(states)
-                ? colors.actionDisabled
-                : colors.actionPrimary,
+            color: isDisabled(states) ? colors.actionDisabled : action,
             width: borderWidths.thin,
           );
         }

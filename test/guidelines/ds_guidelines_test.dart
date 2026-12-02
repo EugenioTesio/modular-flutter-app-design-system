@@ -96,8 +96,10 @@ void main() {
       // Given
       const emptyState = DsEmptyState(
         title: 'No transfers yet',
-        actionLabel: 'New transfer',
-        onAction: _GuidelinesHarness.noop,
+        action: DsButton(
+          label: 'New transfer',
+          onPressed: _GuidelinesHarness.noop,
+        ),
       );
 
       // When

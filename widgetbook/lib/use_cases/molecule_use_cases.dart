@@ -169,8 +169,13 @@ final class _InlineMessageUseCase extends StatelessWidget {
           label: 'message',
           initialValue: 'The money arrives within one business day.',
         ),
-        actionLabel: action ? 'Try again' : null,
-        onAction: action ? () {} : null,
+        action: action
+            ? DsButton(
+                label: 'Try again',
+                variant: DsButtonVariant.tertiary,
+                onPressed: () {},
+              )
+            : null,
       ),
     );
   }
@@ -195,8 +200,9 @@ final class _EmptyStateUseCase extends StatelessWidget {
         icon: knobs.boolean(label: 'icon', initialValue: true)
             ? Icons.swap_horiz
             : null,
-        actionLabel: action ? 'New transfer' : null,
-        onAction: action ? () {} : null,
+        action: action
+            ? DsButton(label: 'New transfer', onPressed: () {})
+            : null,
       ),
     );
   }

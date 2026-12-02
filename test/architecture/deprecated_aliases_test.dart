@@ -76,4 +76,47 @@ void main() {
       expect(field.hint, hint);
     });
   });
+
+  group(
+    'Given molecules built with the deprecated actionLabel and onAction',
+    () {
+      for (final (name, widget) in <(String, Widget Function(VoidCallback))>[
+        (
+          'DsInlineMessage',
+          (onAction) => DsInlineMessage(
+            message: 'Offline',
+            actionLabel: 'Retry',
+            onAction: onAction,
+          ),
+        ),
+        (
+          'DsEmptyState',
+          (onAction) => DsEmptyState(
+            title: 'No transfers yet',
+            actionLabel: 'Retry',
+            onAction: onAction,
+          ),
+        ),
+      ]) {
+        testWidgets('When the $name action is tapped, '
+            'Then a DsButton runs the callback', (tester) async {
+          // Given
+          var taps = 0;
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: DsTheme.light(),
+              home: Scaffold(body: widget(() => taps++)),
+            ),
+          );
+
+          // When
+          await tester.tap(find.widgetWithText(DsButton, 'Retry'));
+          await tester.pump();
+
+          // Then
+          expect(taps, 1);
+        });
+      }
+    },
+  );
 }

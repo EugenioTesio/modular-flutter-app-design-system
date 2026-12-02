@@ -11,6 +11,8 @@ import '../../layout/ds_gap.dart';
 import '../../qa/ds_qa_semantics.dart';
 import '../../theme/ds_theme_context.dart';
 import '../../tokens/ds_feedback_tone.dart';
+import '../atoms/ds_button.dart';
+import '../atoms/ds_button_tone_scope.dart';
 
 /// Widget that shows a short message inside the page, with an optional
 /// action.
@@ -28,7 +30,9 @@ import '../../tokens/ds_feedback_tone.dart';
 ///   icon, so the tone is not shown by color alone.
 /// * The message is one region for screen readers. Error and warning
 ///   messages are announced when they appear.
-/// * The action button is at least 48 × 48.
+/// * The [action] button takes the tone's colors in place of the action
+///   colors, whatever its variant, and keeps its 48 × 48 tap target. A
+///   tertiary button suits most messages.
 ///
 /// **Status**: stable.
 ///
@@ -38,8 +42,11 @@ import '../../tokens/ds_feedback_tone.dart';
 ///   tone: DsFeedbackTone.error,
 ///   title: 'Balance unavailable',
 ///   message: 'Check your connection and try again.',
-///   actionLabel: 'Retry',
-///   onAction: reload,
+///   action: DsButton(
+///     label: 'Retry',
+///     variant: DsButtonVariant.tertiary,
+///     onPressed: reload,
+///   ),
 /// )
 /// ```
 final class DsInlineMessage extends StatelessWidget {
@@ -50,10 +57,12 @@ final class DsInlineMessage extends StatelessWidget {
   /// * [tone] - The meaning of the message. Defaults to
   ///   [DsFeedbackTone.info].
   /// * [title] - Optional short heading above [message].
-  /// * [actionLabel] - Optional label of the action button. Set it together
-  ///   with [onAction].
-  /// * [onAction] - Optional callback of the action button. Set it together
-  ///   with [actionLabel].
+  /// * [action] - Optional button below the message, such as "Retry". It
+  ///   takes the tone's colors.
+  /// * [actionLabel] - Former way to set the action's label, with
+  ///   [onAction]; pass [action] instead.
+  /// * [onAction] - Former way to set the action's callback, with
+  ///   [actionLabel]; pass [action] instead.
   /// * [qaIdentifier] - Optional identifier that UI automation finds the
   ///   message by. It is exposed only in builds made with the QA switch
   ///   ([DsQaIdentifiers.enabled]), and never changes what screen readers
@@ -63,12 +72,17 @@ final class DsInlineMessage extends StatelessWidget {
     required this.message,
     this.tone = DsFeedbackTone.info,
     this.title,
-    this.actionLabel,
-    this.onAction,
+    this.action,
+    @Deprecated('Use action. Removed in 0.5.0.') this.actionLabel,
+    @Deprecated('Use action. Removed in 0.5.0.') this.onAction,
     this.qaIdentifier,
   }) : assert(
          (actionLabel == null) == (onAction == null),
          'Set actionLabel and onAction together.',
+       ),
+       assert(
+         action == null || actionLabel == null,
+         'Pass action or the deprecated actionLabel, not both.',
        );
 
   /// Metadata of this component: molecule, stable since 0.1.0.
@@ -88,10 +102,15 @@ final class DsInlineMessage extends StatelessWidget {
   /// Optional short heading above [message].
   final String? title;
 
+  /// Optional button below the message.
+  final DsButton? action;
+
   /// Optional label of the action button.
+  @Deprecated('Use action. Removed in 0.5.0.')
   final String? actionLabel;
 
   /// Optional callback of the action button.
+  @Deprecated('Use action. Removed in 0.5.0.')
   final VoidCallback? onAction;
 
   /// Optional identifier that UI automation finds the message by; exposed
@@ -127,7 +146,20 @@ final class DsInlineMessage extends StatelessWidget {
       ),
     };
     final title = this.title;
-    final actionLabel = this.actionLabel;
+    // The deprecated label and callback build the tertiary button that the
+    // message drew before it took a DsButton.
+    // ignore: deprecated_member_use_from_same_package
+    final legacyLabel = actionLabel;
+    final action =
+        this.action ??
+        (legacyLabel == null
+            ? null
+            : DsButton(
+                label: legacyLabel,
+                variant: DsButtonVariant.tertiary,
+                // ignore: deprecated_member_use_from_same_package
+                onPressed: onAction,
+              ));
 
     final messageBox = Semantics(
       container: true,
@@ -165,23 +197,13 @@ final class DsInlineMessage extends StatelessWidget {
                       message,
                       style: typography.body.copyWith(color: foreground),
                     ),
-                    if (actionLabel != null)
+                    if (action != null)
                       Padding(
                         padding: spacing.only(top: DsSpacingStep.xs),
-                        child: TextButton(
-                          onPressed: onAction,
-                          style: TextButton.styleFrom(
-                            foregroundColor: foreground,
-                            minimumSize: const Size.square(
-                              kMinInteractiveDimension,
-                            ),
-                            padding: spacing.symmetric(
-                              horizontal: DsSpacingStep.xs,
-                            ),
-                            textStyle: typography.label,
-                            shape: RoundedRectangleBorder(borderRadius: radius),
-                          ),
-                          child: Text(actionLabel),
+                        child: DsButtonToneScope(
+                          foreground: foreground,
+                          background: background,
+                          child: action,
                         ),
                       ),
                   ],

@@ -25,7 +25,7 @@ void main() {
     });
 
     testWidgets('When its action is tapped, '
-        'Then onAction runs and the title is a heading', (tester) async {
+        'Then the action runs and the title is a heading', (tester) async {
       // Given
       var taps = 0;
       await DsA11yHarness.pump(
@@ -33,8 +33,7 @@ void main() {
         DsEmptyState(
           title: 'No transfers yet',
           icon: Icons.receipt_long,
-          actionLabel: 'New transfer',
-          onAction: () => taps++,
+          action: DsButton(label: 'New transfer', onPressed: () => taps++),
         ),
         theme: DsTheme.light(),
       );

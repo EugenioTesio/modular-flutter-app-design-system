@@ -51,7 +51,7 @@ void main() {
       });
     }
 
-    testWidgets('When its action is tapped, Then onAction runs', (
+    testWidgets('When its action is tapped, Then the action runs', (
       tester,
     ) async {
       // Given
@@ -60,8 +60,11 @@ void main() {
         tester,
         DsInlineMessage(
           message: 'Offline',
-          actionLabel: 'Retry',
-          onAction: () => taps++,
+          action: DsButton(
+            label: 'Retry',
+            variant: DsButtonVariant.tertiary,
+            onPressed: () => taps++,
+          ),
         ),
         theme: DsTheme.light(),
       );
@@ -72,6 +75,69 @@ void main() {
 
       // Then
       expect(taps, 1);
+    });
+  });
+
+  group('Given an error message whose action is a DsButton', () {
+    for (final variant in DsButtonVariant.values) {
+      testWidgets('When the ${variant.name} action renders, '
+          'Then it uses the error roles instead of the action colors', (
+        tester,
+      ) async {
+        // Given
+        final colors = DsColors.fromBrand(DsBrand.whiteLabel, Brightness.light);
+        final (background, foreground) = _rolesFor(
+          DsFeedbackTone.error,
+          colors,
+        );
+
+        // When
+        await DsA11yHarness.pump(
+          tester,
+          DsInlineMessage(
+            tone: DsFeedbackTone.error,
+            message: 'Offline',
+            action: DsButton(
+              label: 'Retry',
+              variant: variant,
+              onPressed: () {},
+            ),
+          ),
+          theme: DsTheme.light(),
+        );
+
+        // Then
+        final style = tester.widget<TextButton>(find.byType(TextButton)).style!;
+        final label = variant == DsButtonVariant.primary
+            ? background
+            : foreground;
+        expect(style.foregroundColor!.resolve({}), label);
+        expect(
+          style.backgroundColor!.resolve({}),
+          variant == DsButtonVariant.primary ? foreground : Colors.transparent,
+        );
+      });
+    }
+
+    testWidgets('When the same button renders outside a message, '
+        'Then it keeps the action colors', (tester) async {
+      // Given
+      final colors = DsColors.fromBrand(DsBrand.whiteLabel, Brightness.light);
+
+      // When
+      await DsA11yHarness.pump(
+        tester,
+        DsButton(
+          label: 'Retry',
+          variant: DsButtonVariant.tertiary,
+          onPressed: () {},
+        ),
+        theme: DsTheme.light(),
+      );
+
+      // Then
+      final style = tester.widget<TextButton>(find.byType(TextButton)).style!;
+      expect(style.foregroundColor!.resolve({}), colors.actionPrimary);
     });
   });
 }
