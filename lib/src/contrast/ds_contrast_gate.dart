@@ -25,11 +25,12 @@ import 'ds_contrast_report.dart';
 /// every failing pair. Release builds never run it.
 ///
 /// Pairs, checked in both modes:
-/// * at 4.5:1: `textPrimary` on `background`, `surface`, and
-///   `surfaceVariant`; `textSecondary` on `background` and `surface`;
-///   `textOnAction` on `actionPrimary` and `actionPrimaryPressed`;
-///   `actionPrimary`, which tertiary buttons use as text, on `background`
-///   and `surface`; and each status foreground on its background;
+/// * at 4.5:1: `textPrimary` and `textSecondary` on `background`,
+///   `surface`, and `surfaceVariant`; `textOnAction` on `actionPrimary` and
+///   `actionPrimaryPressed`; `actionPrimary`, which tertiary buttons use as
+///   text, on `background` and `surface`; each status foreground on its
+///   background; and `errorForeground`, which text fields use for errors,
+///   also on `background` and `surface`;
 /// * at 3:1: `focus` on `background` and `surface`.
 ///
 /// `textDisabled` and `actionDisabled` are exempt, as WCAG exempts inactive
@@ -56,7 +57,7 @@ abstract final class DsContrastGate {
     ),
     (
       DsColorRole.textSecondary,
-      [DsColorRole.background, DsColorRole.surface],
+      [DsColorRole.background, DsColorRole.surface, DsColorRole.surfaceVariant],
       4.5,
     ),
     (
@@ -72,7 +73,15 @@ abstract final class DsContrastGate {
     (DsColorRole.infoForeground, [DsColorRole.infoBackground], 4.5),
     (DsColorRole.successForeground, [DsColorRole.successBackground], 4.5),
     (DsColorRole.warningForeground, [DsColorRole.warningBackground], 4.5),
-    (DsColorRole.errorForeground, [DsColorRole.errorBackground], 4.5),
+    (
+      DsColorRole.errorForeground,
+      [
+        DsColorRole.errorBackground,
+        DsColorRole.background,
+        DsColorRole.surface,
+      ],
+      4.5,
+    ),
     (DsColorRole.focus, [DsColorRole.background, DsColorRole.surface], 3.0),
   ];
 

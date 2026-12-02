@@ -21,7 +21,7 @@ abstract final class _GateFixtures {
     ),
     (
       DsColorRole.textSecondary,
-      [DsColorRole.background, DsColorRole.surface],
+      [DsColorRole.background, DsColorRole.surface, DsColorRole.surfaceVariant],
       4.5,
     ),
     (
@@ -37,7 +37,15 @@ abstract final class _GateFixtures {
     (DsColorRole.infoForeground, [DsColorRole.infoBackground], 4.5),
     (DsColorRole.successForeground, [DsColorRole.successBackground], 4.5),
     (DsColorRole.warningForeground, [DsColorRole.warningBackground], 4.5),
-    (DsColorRole.errorForeground, [DsColorRole.errorBackground], 4.5),
+    (
+      DsColorRole.errorForeground,
+      [
+        DsColorRole.errorBackground,
+        DsColorRole.background,
+        DsColorRole.surface,
+      ],
+      4.5,
+    ),
     (DsColorRole.focus, [DsColorRole.background, DsColorRole.surface], 3.0),
   ];
 

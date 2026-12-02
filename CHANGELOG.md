@@ -20,6 +20,11 @@ semantic versioning.
 
 ### Changed
 
+- The contrast gate checks three more pairs at 4.5:1, which the components
+  and docs already relied on: `textSecondary` on `surfaceVariant`, and
+  `errorForeground` on `background` and `surface`. The white label and the
+  sample Forest brand pass them. A brand that fails one now gets a debug
+  warning naming it.
 - `DsGap` takes space on the main axis only when it is a direct child of a
   `Row`, `Column`, or other `Flex`: a gap in a `Column` is as tall as its
   step and has no width, so it never widens the column. Elsewhere it is
