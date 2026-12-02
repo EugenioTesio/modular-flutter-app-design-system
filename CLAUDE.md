@@ -84,7 +84,7 @@ These rules add to the conventions above, in this repository only.
 - `test/` mirrors `lib/src/`. Shared fixtures live in `test/fixtures/`, shared helpers in `test/support/`, and the golden comparator's own tests in `test/goldens/`.
 - `doc/component-checklist.md` is the checklist every component meets, and `dart run melos check` is the one command that verifies the repository. Its scripts live under `melos:` in the root `pubspec.yaml`.
 - Use `dart analyze` at the root. `flutter analyze` doesn't run the lint plugin, so it misses the token reports.
-- The test tags are `golden` and `qa`, listed under "Test tags" in `README.md`. There is no `dart_test.yaml`, so the runner warns about undeclared tags; ignore that warning. A new tag gets a row in that table. If `melos check` must run its tests with extra flags, as with `qa`, add a script under `melos:` in `pubspec.yaml` and a step that calls it.
+- The test tags are `golden` and `qa`, declared in `dart_test.yaml` and listed under "Test tags" in `README.md`. A new tag goes in both. The runner warns about a tag that isn't declared, so treat that warning as a typo. If `melos check` must run its tests with extra flags, as with `qa`, add a script under `melos:` in `pubspec.yaml` and a step that calls it.
 
 ### Tokens
 

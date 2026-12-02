@@ -1,7 +1,7 @@
-/// @docImport '../../tokens/ds_colors.dart';
 /// @docImport '../../brand/ds_icon_sizes.dart';
-/// @docImport 'ds_button.dart';
 /// @docImport '../../qa/ds_qa_identifiers.dart';
+/// @docImport '../../tokens/ds_colors.dart';
+/// @docImport 'ds_button.dart';
 library;
 
 import 'package:flutter/material.dart';

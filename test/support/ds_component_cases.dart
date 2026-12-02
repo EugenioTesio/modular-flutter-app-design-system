@@ -103,10 +103,10 @@ final class DsComponentCases {
     goldenSurfaceSize: const Size(360, 200),
     states: {
       'static': () => const DsCard(child: Text('Checking account')),
-      'tappable with a label': () => DsCard(
+      'tappable with a label': () => const DsCard(
         onTap: DsComponentCases._noop,
         semanticsLabel: 'Checking account, balance 1,250',
-        child: const Text('Checking account'),
+        child: Text('Checking account'),
       ),
       'tappable without a label': () => const DsCard(
         onTap: DsComponentCases._noop,

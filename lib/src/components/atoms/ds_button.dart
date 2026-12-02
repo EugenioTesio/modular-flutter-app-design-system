@@ -1,17 +1,17 @@
-/// @docImport '../templates/ds_page_scaffold.dart';
 /// @docImport '../../brand/ds_brand.dart';
-/// @docImport '../../tokens/ds_colors.dart';
 /// @docImport '../../qa/ds_qa_identifiers.dart';
+/// @docImport '../../tokens/ds_colors.dart';
+/// @docImport '../templates/ds_page_scaffold.dart';
 library;
 
 import 'package:flutter/material.dart';
 
+import '../../brand/ds_spacing.dart';
 import '../../catalog/ds_component_info.dart';
 import '../../guidelines/ds_guidelines_frame.dart';
 import '../../layout/ds_gap.dart';
 import '../../qa/ds_qa_semantics.dart';
 import '../../theme/ds_theme_context.dart';
-import '../../brand/ds_spacing.dart';
 
 /// Value that sets how prominent a [DsButton] is.
 ///

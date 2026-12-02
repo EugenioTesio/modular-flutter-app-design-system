@@ -197,7 +197,7 @@ abstract final class DsGoldenMatrix {
 
 /// The component on the mode's background, padded by the brand's
 /// `spacing.md`.
-class _DsGoldenFrame extends StatelessWidget {
+final class _DsGoldenFrame extends StatelessWidget {
   const _DsGoldenFrame({required this.child});
 
   final Widget child;

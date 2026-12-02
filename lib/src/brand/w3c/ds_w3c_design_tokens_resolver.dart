@@ -1,6 +1,6 @@
+import '../../exceptions/ds_brand_parse_exception.dart';
 import '../../exceptions/ds_w3c_design_tokens_exception.dart';
 import 'ds_w3c_design_tokens_reader.dart';
-import '../../exceptions/ds_brand_parse_exception.dart';
 
 /// Resolver of the references in a file in the W3C Design Tokens Format
 /// Module 2025.10: curly-brace aliases to tokens and JSON Pointer `$ref`

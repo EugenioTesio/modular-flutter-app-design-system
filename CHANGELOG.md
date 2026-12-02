@@ -29,6 +29,11 @@ semantic versioning.
   `Row`, `Column`, or other `Flex`: a gap in a `Column` is as tall as its
   step and has no width, so it never widens the column. Elsewhere it is
   still a square. The guidelines tint is still a square of the step.
+- The package, `widgetbook/`, and `lints/` share one set of analysis
+  options (`analysis_options_shared.yaml`), with sorted directives, final
+  locals, and single quotes everywhere. `dart_test.yaml` declares the
+  `golden` and `qa` test tags, so the runner no longer warns about them and
+  warns about a misspelled one.
 - `lib/src/` now follows the two token layers. Spacing, radius, border
   widths, opacities, and icon sizes moved from `tokens/` to `brand/`, next
   to the other primitives a brand file defines. The semantic mapping moved

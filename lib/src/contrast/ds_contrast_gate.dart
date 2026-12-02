@@ -6,8 +6,8 @@ library;
 import 'dart:ui' show Brightness;
 
 import '../brand/ds_brand.dart';
-import '../tokens/ds_semantic_mapping.dart';
 import '../tokens/ds_color_role.dart';
+import '../tokens/ds_semantic_mapping.dart';
 import 'ds_contrast.dart';
 import 'ds_contrast_report.dart';
 

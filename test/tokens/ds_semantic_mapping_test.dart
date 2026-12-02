@@ -82,7 +82,7 @@ void main() {
     const pale = Color(0xFFB3CDF9);
     final brand = DsTestBrands.variant(
       id: 'pale',
-      brandScale: DsBrandScale(
+      brandScale: const DsBrandScale(
         shade50: pale,
         shade100: pale,
         shade200: pale,

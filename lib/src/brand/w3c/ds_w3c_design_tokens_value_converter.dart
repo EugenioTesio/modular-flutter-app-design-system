@@ -3,10 +3,10 @@ import 'dart:ui' show ColorSpace;
 
 import 'package:flutter/painting.dart';
 
-import '../ds_type_style.dart';
-import '../../exceptions/ds_w3c_design_tokens_exception.dart';
-import 'ds_w3c_design_tokens_reader.dart';
 import '../../exceptions/ds_brand_parse_exception.dart';
+import '../../exceptions/ds_w3c_design_tokens_exception.dart';
+import '../ds_type_style.dart';
+import 'ds_w3c_design_tokens_reader.dart';
 
 /// Converters from resolved values of the W3C Design Tokens Format Module
 /// 2025.10 to the design system's values.

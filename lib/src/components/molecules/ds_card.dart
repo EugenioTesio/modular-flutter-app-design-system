@@ -1,13 +1,13 @@
+/// @docImport '../../qa/ds_qa_identifiers.dart';
 /// @docImport '../../tokens/ds_colors.dart';
 /// @docImport 'ds_list_tile.dart';
-/// @docImport '../../qa/ds_qa_identifiers.dart';
 library;
 
 import 'package:flutter/material.dart';
 
+import '../../brand/ds_spacing.dart';
 import '../../catalog/ds_component_info.dart';
 import '../../guidelines/ds_guidelines_frame.dart';
-import '../../brand/ds_spacing.dart';
 import '../../qa/ds_qa_semantics.dart';
 import '../../theme/ds_component_themes.dart';
 import '../../theme/ds_theme_context.dart';

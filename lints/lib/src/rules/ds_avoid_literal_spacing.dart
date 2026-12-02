@@ -49,7 +49,7 @@ final class DsAvoidLiteralSpacing extends AnalysisRule {
   }
 }
 
-class _Visitor extends SimpleAstVisitor<void> {
+final class _Visitor extends SimpleAstVisitor<void> {
   _Visitor(this.rule);
 
   final DsAvoidLiteralSpacing rule;

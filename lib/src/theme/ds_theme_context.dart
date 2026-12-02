@@ -4,16 +4,16 @@ library;
 
 import 'package:flutter/material.dart';
 
-import '../brand/ds_brand.dart';
 import '../brand/ds_border_widths.dart';
-import '../tokens/ds_colors.dart';
+import '../brand/ds_brand.dart';
 import '../brand/ds_icon_sizes.dart';
 import '../brand/ds_opacities.dart';
 import '../brand/ds_radius.dart';
 import '../brand/ds_spacing.dart';
+import '../debug/ds_debug_warnings.dart';
+import '../tokens/ds_colors.dart';
 import '../tokens/ds_tokens.dart';
 import '../tokens/ds_typography.dart';
-import '../debug/ds_debug_warnings.dart';
 
 /// Extension that reads the tokens of the nearest brand above a widget.
 ///

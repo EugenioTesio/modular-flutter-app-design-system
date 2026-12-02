@@ -1,6 +1,6 @@
-/// @docImport 'ds_brand.dart';
 /// @docImport '../layout/ds_gap.dart';
 /// @docImport '../theme/ds_theme_context.dart';
+/// @docImport 'ds_brand.dart';
 library;
 
 import 'package:flutter/foundation.dart';

@@ -1,5 +1,5 @@
-/// @docImport '../../tokens/ds_colors.dart';
 /// @docImport '../../qa/ds_qa_identifiers.dart';
+/// @docImport '../../tokens/ds_colors.dart';
 library;
 
 import 'package:flutter/material.dart';

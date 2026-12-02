@@ -1,16 +1,16 @@
+/// @docImport '../../qa/ds_qa_identifiers.dart';
 /// @docImport '../../tokens/ds_colors.dart';
 /// @docImport 'ds_inline_message.dart';
-/// @docImport '../../qa/ds_qa_identifiers.dart';
 library;
 
 import 'package:flutter/material.dart';
 
+import '../../brand/ds_spacing.dart';
 import '../../catalog/ds_component_info.dart';
 import '../../guidelines/ds_guidelines_frame.dart';
 import '../../layout/ds_gap.dart';
 import '../../qa/ds_qa_semantics.dart';
 import '../../theme/ds_theme_context.dart';
-import '../../brand/ds_spacing.dart';
 import '../atoms/ds_button.dart';
 
 /// Widget that fills an area that has no content yet, and suggests what to

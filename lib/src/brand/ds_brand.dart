@@ -12,13 +12,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 import 'ds_border_widths.dart';
+import 'ds_brand_colors.dart';
+import 'ds_brand_typography.dart';
+import 'ds_color_scales.dart';
 import 'ds_icon_sizes.dart';
 import 'ds_opacities.dart';
 import 'ds_radius.dart';
 import 'ds_spacing.dart';
-import 'ds_brand_colors.dart';
-import 'ds_brand_typography.dart';
-import 'ds_color_scales.dart';
 import 'ds_type_style.dart';
 
 /// Value that holds a complete brand: every primitive token the design

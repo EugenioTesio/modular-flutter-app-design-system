@@ -4,10 +4,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yaml/yaml.dart';
 
 import '../support/ds_source_files.dart';
-
-import 'package:yaml/yaml.dart';
 
 void main() {
   group('Given the design system package', () {
