@@ -4,6 +4,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+
+import '../support/ds_source_files.dart';
+
 import 'package:yaml/yaml.dart';
 
 void main() {
@@ -28,10 +31,7 @@ void main() {
         r'''^\s*(?:import|export|part)\s+['"]package:(\w+)/''',
         multiLine: true,
       );
-      final files = Directory('lib')
-          .listSync(recursive: true)
-          .whereType<File>()
-          .where((file) => file.path.endsWith('.dart'));
+      final files = DsSourceFiles.dartFiles('lib');
 
       // When
       final offenders = [

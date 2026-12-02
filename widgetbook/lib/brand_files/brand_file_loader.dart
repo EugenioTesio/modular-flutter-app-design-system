@@ -155,7 +155,7 @@ abstract final class BrandFileLoader {
         fileName: fileName,
         exceptions: [
           DsBrandParseException(
-            path: r'$extensions.com.github.eugeniotesio.design_system.id',
+            path: '${DsW3cBrandParser.metadataPath}.id',
             type: DsBrandParseExceptionType.invalidValue,
             message: message,
           ),

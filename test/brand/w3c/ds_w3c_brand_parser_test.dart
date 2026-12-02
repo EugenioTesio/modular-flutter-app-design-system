@@ -27,7 +27,7 @@ DsBrand _brand(DsBrandParseResult result) => switch (result) {
 };
 
 void main() {
-  const meta = BrandFileFixtures.metadataPath;
+  const meta = DsW3cBrandParser.metadataPath;
   late Map<String, Object?> file;
 
   setUp(() => file = BrandFileFixtures.whiteLabel());

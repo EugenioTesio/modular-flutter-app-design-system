@@ -61,6 +61,33 @@ final class DsBrandColors {
   /// The scale of information messages.
   final DsStatusScale info;
 
+  /// Returns a copy of these scales with the given scales replaced.
+  ///
+  /// Parameters:
+  /// * [brand] - Optional new main scale; defaults to [brand].
+  /// * [neutral] - Optional new neutral scale; defaults to [neutral].
+  /// * [success] - Optional new success scale; defaults to [success].
+  /// * [warning] - Optional new warning scale; defaults to [warning].
+  /// * [error] - Optional new error scale; defaults to [error].
+  /// * [info] - Optional new information scale; defaults to [info].
+  ///
+  /// Returns new color scales.
+  DsBrandColors copyWith({
+    DsBrandScale? brand,
+    DsNeutralScale? neutral,
+    DsStatusScale? success,
+    DsStatusScale? warning,
+    DsStatusScale? error,
+    DsStatusScale? info,
+  }) => DsBrandColors(
+    brand: brand ?? this.brand,
+    neutral: neutral ?? this.neutral,
+    success: success ?? this.success,
+    warning: warning ?? this.warning,
+    error: error ?? this.error,
+    info: info ?? this.info,
+  );
+
   @override
   bool operator ==(Object other) =>
       other is DsBrandColors &&

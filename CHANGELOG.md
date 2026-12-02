@@ -5,6 +5,13 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- `DsBrand.copyWith`, `DsBrandColors.copyWith`, and `DsTypeStyle.copyWith`,
+  to build a variant of a brand in code without listing every value.
+- `DsW3cBrandParser.metadataKey` and `DsW3cBrandParser.metadataPath`, the
+  metadata key of a brand file and the path its problems report.
+
 ### Changed
 
 - `lib/src/` now follows the two token layers. Spacing, radius, border
@@ -18,6 +25,9 @@ semantic versioning.
 - The sample brand file `widgetbook/brands/sample_forest.json` is now
   `forest.json`. Every brand file is named after its brand id, and a test
   checks it.
+- An opacity outside 0 to 1 is now reported as "The value must be from 0
+  to 1, not …". The required tokens and their ranges now come from one
+  internal schema shared by every parser.
 - Every debug warning now starts with the same `design_system: ` prefix,
   held in one place. One warning used to start with "Design system:".
 

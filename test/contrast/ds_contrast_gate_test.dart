@@ -54,8 +54,7 @@ abstract final class _GateFixtures {
       shade500: gray,
       shade700: gray,
     );
-    const base = DsBrand.whiteLabel;
-    return DsBrand(
+    return DsBrand.whiteLabel.copyWith(
       id: 'flat',
       name: 'Flat',
       colors: const DsBrandColors(
@@ -89,12 +88,6 @@ abstract final class _GateFixtures {
         error: status,
         info: status,
       ),
-      typography: base.typography,
-      spacing: base.spacing,
-      radius: base.radius,
-      borderWidths: base.borderWidths,
-      opacities: base.opacities,
-      iconSizes: base.iconSizes,
     );
   }
 

@@ -215,6 +215,49 @@ final class DsBrand {
   /// The icon sizes.
   final DsIconSizes iconSizes;
 
+  /// Returns a copy of this brand with the given values replaced.
+  ///
+  /// Use this to build a variant of a brand in code, for example in a test
+  /// that changes one group of tokens.
+  ///
+  /// Parameters:
+  /// * [id] - Optional new identifier; defaults to [id].
+  /// * [name] - Optional new display name; defaults to [name].
+  /// * [colors] - Optional new color scales; defaults to [colors].
+  /// * [typography] - Optional new type scale; defaults to [typography].
+  /// * [spacing] - Optional new spacing scale; defaults to [spacing].
+  /// * [radius] - Optional new corner-radius scale; defaults to [radius].
+  /// * [borderWidths] - Optional new border widths; defaults to
+  ///   [borderWidths].
+  /// * [opacities] - Optional new state-layer opacities; defaults to
+  ///   [opacities].
+  /// * [iconSizes] - Optional new icon sizes; defaults to [iconSizes].
+  ///
+  /// Returns a new brand. A copy with a changed value keeps the same [id]
+  /// unless [id] is passed, so give a variant its own id when an app loads
+  /// both.
+  DsBrand copyWith({
+    String? id,
+    String? name,
+    DsBrandColors? colors,
+    DsBrandTypography? typography,
+    DsSpacing? spacing,
+    DsRadius? radius,
+    DsBorderWidths? borderWidths,
+    DsOpacities? opacities,
+    DsIconSizes? iconSizes,
+  }) => DsBrand(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    colors: colors ?? this.colors,
+    typography: typography ?? this.typography,
+    spacing: spacing ?? this.spacing,
+    radius: radius ?? this.radius,
+    borderWidths: borderWidths ?? this.borderWidths,
+    opacities: opacities ?? this.opacities,
+    iconSizes: iconSizes ?? this.iconSizes,
+  );
+
   @override
   bool operator ==(Object other) =>
       other is DsBrand &&

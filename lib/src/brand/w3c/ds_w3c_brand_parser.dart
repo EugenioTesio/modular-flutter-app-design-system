@@ -15,6 +15,7 @@ import '../ds_brand.dart';
 import '../ds_brand_colors.dart';
 import '../ds_brand_parse_result.dart';
 import '../ds_brand_parser.dart';
+import '../ds_brand_schema.dart';
 import '../ds_brand_typography.dart';
 import '../ds_color_scales.dart';
 import '../ds_type_style.dart';
@@ -43,8 +44,8 @@ import 'ds_w3c_design_tokens_value_converter.dart';
 ///   [DsBrandParseFailure] with one [DsBrandParseException] per problem,
 ///   each with its path. It never throws for a bad file.
 /// * The file supplies every primitive token of the brand schema, and states
-///   its metadata in the root `$extensions` under
-///   `com.github.eugeniotesio.design_system`: `id`, `name`, and
+///   its metadata in the root `$extensions` under [metadataKey]: `id`,
+///   `name`, and
 ///   `schemaVersion`, which must be in [supportedSchemaVersions].
 /// * Tokens the design system doesn't use are ignored, even broken ones.
 /// * Two equivalent files give equal brands. sRGB, HSL, and HWB colors are
@@ -70,42 +71,15 @@ final class DsW3cBrandParser extends DsBrandParser {
   /// Brand-schema versions this release of the design system accepts.
   static const Set<int> supportedSchemaVersions = {1};
 
-  static const String _metadataKey = 'com.github.eugeniotesio.design_system';
-  static const String _metadataPath = '\$extensions.$_metadataKey';
+  /// Key of the design system's metadata in a brand file's root
+  /// `$extensions`: `com.github.eugeniotesio.design_system`.
+  static const String metadataKey = 'com.github.eugeniotesio.design_system';
+
+  /// Path of the metadata object, as problems report it, such as
+  /// `$extensions.com.github.eugeniotesio.design_system.id` for its id.
+  static const String metadataPath = '\$extensions.$metadataKey';
+
   static final RegExp _idPattern = RegExp(r'^[a-z0-9_]+$');
-
-  static const List<String> _brandSteps = [
-    '50', '100', '200', '300', '400', '500', '600', '700', '800', '900', //
-  ];
-  static const List<String> _neutralSteps = ['0', ..._brandSteps];
-  static const List<String> _statusSteps = ['100', '500', '700'];
-  static const List<String> _statusScales = [
-    'success',
-    'warning',
-    'error',
-    'info',
-  ];
-  static const List<String> _textRoles = [
-    'display', 'headline', 'title', 'body', 'bodyStrong', 'label', 'caption', //
-  ];
-  static const List<String> _spacingSteps = [
-    'xxs', 'xs', 'sm', 'md', 'lg', 'xl', 'xxl', //
-  ];
-
-  /// Every token brand-schema version 1 requires, with its type.
-  static final Map<String, String> _required = {
-    for (final step in _brandSteps) 'color.brand.$step': 'color',
-    for (final step in _neutralSteps) 'color.neutral.$step': 'color',
-    for (final scale in _statusScales)
-      for (final step in _statusSteps) 'color.$scale.$step': 'color',
-    for (final role in _textRoles) 'typography.$role': 'typography',
-    for (final step in _spacingSteps) 'spacing.$step': 'dimension',
-    for (final step in ['sm', 'md', 'lg', 'pill']) 'radius.$step': 'dimension',
-    for (final step in ['thin', 'thick']) 'borderWidth.$step': 'dimension',
-    for (final state in ['hovered', 'focused', 'pressed'])
-      'opacity.$state': 'number',
-    for (final step in ['sm', 'md', 'lg']) 'iconSize.$step': 'dimension',
-  };
 
   /// Parses a brand file that is already decoded from JSON.
   ///
@@ -125,7 +99,9 @@ final class DsW3cBrandParser extends DsBrandParser {
 
     final references = DsW3cDesignTokensResolver(tokensFile);
     final values = <String, Object>{};
-    for (final MapEntry(key: path, value: expectedType) in _required.entries) {
+    for (final token in DsBrandSchema.tokens) {
+      final path = token.path;
+      final expectedType = token.type.name;
       if (!tokensFile.tokens.containsKey(path)) {
         problems.add(
           DsBrandParseException(
@@ -150,7 +126,7 @@ final class DsW3cBrandParser extends DsBrandParser {
         continue;
       }
       try {
-        values[path] = _convert(path, expectedType, references.resolve(path));
+        values[path] = _convert(token, references.resolve(path));
       } on DsW3cDesignTokensException catch (error) {
         problems.addAll(error.exceptions);
       }
@@ -162,24 +138,26 @@ final class DsW3cBrandParser extends DsBrandParser {
     return DsBrandParseSuccess(_brand(id!, name!, values));
   }
 
-  static Object _convert(String path, String type, Object? value) {
-    switch (type) {
-      case 'color':
+  static Object _convert(DsBrandSchemaToken token, Object? value) {
+    final path = token.path;
+    switch (token.type) {
+      case DsBrandTokenType.color:
         return DsW3cDesignTokensValueConverter.color(value, path);
-      case 'typography':
+      case DsBrandTokenType.typography:
         return DsW3cDesignTokensValueConverter.typeStyle(value, path);
-      case 'number':
+      case DsBrandTokenType.dimension:
+        return DsW3cDesignTokensValueConverter.dimension(value, path);
+      case DsBrandTokenType.number:
         final number = DsW3cDesignTokensValueConverter.number(value, path);
-        if (path.startsWith('opacity.') && (number < 0 || number > 1)) {
+        if (!token.allows(number)) {
           throw DsW3cDesignTokensException.single(
             path,
             DsBrandParseExceptionType.invalidValue,
-            'An opacity must be from 0 to 1, not $number.',
+            'The value must be from ${token.min} to ${token.max}, not '
+            '$number.',
           );
         }
         return number;
-      default:
-        return DsW3cDesignTokensValueConverter.dimension(value, path);
     }
   }
 
@@ -189,11 +167,11 @@ final class DsW3cBrandParser extends DsBrandParser {
   ) {
     final extensions = DsW3cDesignTokensReader.asObject(map[r'$extensions']);
     final metadata =
-        DsW3cDesignTokensReader.asObject(extensions?[_metadataKey]) ?? {};
+        DsW3cDesignTokensReader.asObject(extensions?[metadataKey]) ?? {};
     void add(String field, DsBrandParseExceptionType type, String message) =>
         problems.add(
           DsBrandParseException(
-            path: '$_metadataPath.$field',
+            path: '$metadataPath.$field',
             type: type,
             message: message,
           ),
@@ -245,11 +223,11 @@ final class DsW3cBrandParser extends DsBrandParser {
   /// one; problems elsewhere are ignored.
   static bool _onRequiredPath(String path) =>
       path.isEmpty ||
-      _required.keys.any(
-        (required) =>
-            required == path ||
-            required.startsWith('$path.') ||
-            path.startsWith('$required.'),
+      DsBrandSchema.tokens.any(
+        (token) =>
+            token.path == path ||
+            token.path.startsWith('$path.') ||
+            path.startsWith('${token.path}.'),
       );
 
   /// Returns [problems] without repeats, ordered by path, then by type.

@@ -1,17 +1,13 @@
 // Feature: Every component documents its lifecycle status, and every
 // deprecated element names its replacement and the release that removes it,
 // at least one minor release away.
-import 'dart:io';
-
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/ds_source_files.dart';
+
 void main() {
-  final libraryFiles = Directory('lib')
-      .listSync(recursive: true)
-      .whereType<File>()
-      .where((file) => file.path.endsWith('.dart'))
-      .toList();
+  final libraryFiles = DsSourceFiles.dartFiles('lib');
   final componentFiles = libraryFiles
       .where((file) => file.path.startsWith('lib/src/components/'))
       .toList();
@@ -28,9 +24,7 @@ void main() {
       // When
       for (final file in componentFiles) {
         final source = file.readAsStringSync();
-        for (final match in _LifecycleSource.componentClass.allMatches(
-          source,
-        )) {
+        for (final match in DsSourceFiles.componentClass.allMatches(source)) {
           final name = match.group(1)!;
           final status = _LifecycleSource.documentedStatus(
             source.substring(0, match.start),
@@ -82,7 +76,7 @@ void main() {
     test('When its @Deprecated message is read, Then it reads "Use <X>. '
         'Removed in <version>." and the version is a later minor release', () {
       // Given
-      final current = _LifecycleSource.packageVersion();
+      final current = DsSourceFiles.packageVersion();
       final problems = <String>[];
 
       // When
@@ -117,12 +111,6 @@ void main() {
 
 /// Source patterns the lifecycle tests read.
 abstract final class _LifecycleSource {
-  /// A public component class declaration; group 1 is its name.
-  static final RegExp componentClass = RegExp(
-    r'^final class (Ds\w+) extends (?:StatelessWidget|StatefulWidget)',
-    multiLine: true,
-  );
-
   /// A whole `@Deprecated(...)` annotation, possibly over several lines.
   static final RegExp deprecatedAnnotation = RegExp(
     r'@Deprecated\((?:[^()]|\([^()]*\))*\)',
@@ -147,14 +135,5 @@ abstract final class _LifecycleSource {
       if (match != null) return match.group(1);
     }
     return null;
-  }
-
-  /// Returns the major and minor parts of the version in `pubspec.yaml`.
-  static (int, int) packageVersion() {
-    final version = RegExp(
-      r'^version: (\d+)\.(\d+)\.\d+',
-      multiLine: true,
-    ).firstMatch(File('pubspec.yaml').readAsStringSync())!;
-    return (int.parse(version.group(1)!), int.parse(version.group(2)!));
   }
 }

@@ -1,9 +1,9 @@
 // Feature: Widgets are composed from widget classes, never from methods that
 // return a Widget, so each part rebuilds on its own and shows up in the
 // widget inspector.
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
+
+import '../support/ds_source_files.dart';
 
 void main() {
   group('Given the widget code of the package and of the Widgetbook', () {
@@ -12,10 +12,7 @@ void main() {
       // Given
       final files = [
         for (final folder in ['lib', 'widgetbook/lib'])
-          ...Directory(folder)
-              .listSync(recursive: true)
-              .whereType<File>()
-              .where((file) => file.path.endsWith('.dart')),
+          ...DsSourceFiles.dartFiles(folder),
       ];
 
       // When

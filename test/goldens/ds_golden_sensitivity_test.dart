@@ -33,10 +33,8 @@ abstract final class _PrimaryColorList {
   static DsBrand get changedForest {
     final forest = DsTestBrands.forest;
     final scale = forest.colors.brand;
-    return DsBrand(
-      id: forest.id,
-      name: forest.name,
-      colors: DsBrandColors(
+    return forest.copyWith(
+      colors: forest.colors.copyWith(
         brand: DsBrandScale(
           shade50: scale.shade50,
           shade100: scale.shade100,
@@ -49,18 +47,7 @@ abstract final class _PrimaryColorList {
           shade800: scale.shade800,
           shade900: scale.shade900,
         ),
-        neutral: forest.colors.neutral,
-        success: forest.colors.success,
-        warning: forest.colors.warning,
-        error: forest.colors.error,
-        info: forest.colors.info,
       ),
-      typography: forest.typography,
-      spacing: forest.spacing,
-      radius: forest.radius,
-      borderWidths: forest.borderWidths,
-      opacities: forest.opacities,
-      iconSizes: forest.iconSizes,
     );
   }
 }

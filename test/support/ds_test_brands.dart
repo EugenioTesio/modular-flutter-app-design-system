@@ -61,23 +61,12 @@ abstract final class DsTestBrands {
     DsRadius? radius,
   }) {
     const base = DsBrand.whiteLabel;
-    return DsBrand(
+    return base.copyWith(
       id: id,
       name: 'Variant',
-      colors: DsBrandColors(
-        brand: brandScale ?? base.colors.brand,
-        neutral: base.colors.neutral,
-        success: base.colors.success,
-        warning: base.colors.warning,
-        error: base.colors.error,
-        info: base.colors.info,
-      ),
-      typography: base.typography,
-      spacing: spacing ?? base.spacing,
-      radius: radius ?? base.radius,
-      borderWidths: base.borderWidths,
-      opacities: base.opacities,
-      iconSizes: base.iconSizes,
+      colors: base.colors.copyWith(brand: brandScale),
+      spacing: spacing,
+      radius: radius,
     );
   }
 

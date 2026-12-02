@@ -7,16 +7,11 @@ import 'dart:io';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/ds_source_files.dart';
+
 void main() {
-  final componentFiles = Directory('lib/src/components')
-      .listSync(recursive: true)
-      .whereType<File>()
-      .where((file) => file.path.endsWith('.dart'))
-      .toList();
-  final classPattern = RegExp(
-    r'^final class (Ds\w+) extends (?:StatelessWidget|StatefulWidget)',
-    multiLine: true,
-  );
+  final componentFiles = DsSourceFiles.dartFiles('lib/src/components');
+  final classPattern = DsSourceFiles.componentClass;
 
   group('Given the component source files', () {
     test('When each public component class is read, '
@@ -149,7 +144,7 @@ void main() {
     test('When a component added after the released version is read, '
         'Then it is experimental and dated the next minor release', () {
       // Given
-      final released = _ComponentSource.packageVersion();
+      final released = DsSourceFiles.packageVersion();
       final nextMinor = '${released.$1}.${released.$2 + 1}.0';
 
       // When
@@ -192,37 +187,16 @@ abstract final class _ComponentSource {
   /// Returns where a component's file must be, such as
   /// `lib/src/components/atoms/ds_button.dart` for `DsButton`.
   static String expectedPath(DsComponentInfo info) {
-    final fileName = info.name
-        .replaceAllMapped(
-          RegExp('(?<=[a-z0-9])([A-Z])'),
-          (match) => '_${match[1]}',
-        )
-        .toLowerCase();
+    final fileName = DsSourceFiles.snakeCase(info.name);
     return 'lib/src/components/${info.level.name}s/$fileName.dart';
-  }
-
-  /// Returns the major, minor, and patch parts of the version in
-  /// `pubspec.yaml`, the last version released.
-  static (int, int, int) packageVersion() {
-    final match = RegExp(
-      r'^version: (\d+\.\d+\.\d+)',
-      multiLine: true,
-    ).firstMatch(File('pubspec.yaml').readAsStringSync())!;
-    return _ComponentSource.parse(match.group(1)!);
   }
 
   /// Whether [version] is later than [released].
   static bool isAfter(String version, (int, int, int) released) {
-    final (major, minor, patch) = _ComponentSource.parse(version);
+    final (major, minor, patch) = DsSourceFiles.parse(version);
     final (releasedMajor, releasedMinor, releasedPatch) = released;
     if (major != releasedMajor) return major > releasedMajor;
     if (minor != releasedMinor) return minor > releasedMinor;
     return patch > releasedPatch;
-  }
-
-  /// Returns the parts of a `major.minor.patch` version.
-  static (int, int, int) parse(String version) {
-    final parts = version.split('.').map(int.parse).toList();
-    return (parts[0], parts[1], parts[2]);
   }
 }

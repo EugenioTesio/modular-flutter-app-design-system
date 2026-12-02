@@ -1,15 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:design_system/design_system.dart';
+
 /// Builds brand-file fixtures by changing a fresh copy of the repository's
 /// reference file, so each test shows exactly what is wrong with its file.
 abstract final class BrandFileFixtures {
-  /// Key of the design system's metadata in the root `$extensions`.
-  static const String metadataKey = 'com.github.eugeniotesio.design_system';
-
-  /// Path prefix of the metadata problems.
-  static const String metadataPath = '\$extensions.$metadataKey';
-
   /// Returns a fresh, decoded copy of `widgetbook/brands/white_label.json`.
   static Map<String, Object?> whiteLabel() => read('white_label.json');
 
@@ -61,7 +57,8 @@ abstract final class BrandFileFixtures {
   /// Parameters:
   /// * [file] - The decoded brand file.
   static Map<String, Object?> metadata(Map<String, Object?> file) =>
-      (file[r'$extensions']! as Map<String, Object?>)[metadataKey]!
+      (file[r'$extensions']!
+              as Map<String, Object?>)[DsW3cBrandParser.metadataKey]!
           as Map<String, Object?>;
 
   /// Returns an sRGB color value.
