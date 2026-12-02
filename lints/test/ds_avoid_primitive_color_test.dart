@@ -1,5 +1,5 @@
 // Feature: ds_avoid_primitive_color reports reads of a brand's primitive
-// color scales in design system components only (contracts/lint-rules.md).
+// color scales in design system components only.
 import 'package:design_system_lints/src/rules/ds_avoid_primitive_color.dart';
 import 'package:test/test.dart';
 
@@ -59,7 +59,7 @@ Object scale(DsBrandColors colors) => colors.brand;
     test('When the same reads are in a file outside src/components/, '
         'Then nothing is reported', () async {
       // Given
-      final path = t.pathOf('lib/src/theme/ds_semantic_mapping.dart');
+      final path = t.pathOf('lib/src/tokens/ds_semantic_mapping.dart');
       t.newFile(path, reads);
 
       // When / Then

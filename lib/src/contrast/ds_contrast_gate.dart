@@ -6,8 +6,8 @@ library;
 import 'dart:ui' show Brightness;
 
 import '../brand/ds_brand.dart';
-import '../theme/ds_semantic_mapping.dart';
 import '../tokens/ds_color_role.dart';
+import '../tokens/ds_colors.dart';
 import 'ds_contrast.dart';
 import 'ds_contrast_report.dart';
 
@@ -25,12 +25,14 @@ import 'ds_contrast_report.dart';
 /// every failing pair. Release builds never run it.
 ///
 /// Pairs, checked in both modes:
-/// * at 4.5:1: `textPrimary` on `background`, `surface`, and
-///   `surfaceVariant`; `textSecondary` on `background` and `surface`;
-///   `textOnAction` on `actionPrimary` and `actionPrimaryPressed`;
-///   `actionPrimary`, which tertiary buttons use as text, on `background`
-///   and `surface`; and each status foreground on its background;
-/// * at 3:1: `focus` on `background` and `surface`.
+/// * at 4.5:1: `textPrimary` and `textSecondary` on `background`,
+///   `surface`, and `surfaceVariant`; `textOnAction` on `actionPrimary` and
+///   `actionPrimaryPressed`; `actionPrimary`, which tertiary buttons use as
+///   text, on `background` and `surface`; each status foreground on its
+///   background; and `errorForeground`, which text fields use for errors,
+///   also on `background` and `surface`;
+/// * at 3:1: `focus` on `background`, `surface`, and each status
+///   background, where an inline message's action can take focus.
 ///
 /// `textDisabled` and `actionDisabled` are exempt, as WCAG exempts inactive
 /// components. A release that adds a pair lists it in the changelog.
@@ -56,7 +58,7 @@ abstract final class DsContrastGate {
     ),
     (
       DsColorRole.textSecondary,
-      [DsColorRole.background, DsColorRole.surface],
+      [DsColorRole.background, DsColorRole.surface, DsColorRole.surfaceVariant],
       4.5,
     ),
     (
@@ -72,8 +74,27 @@ abstract final class DsContrastGate {
     (DsColorRole.infoForeground, [DsColorRole.infoBackground], 4.5),
     (DsColorRole.successForeground, [DsColorRole.successBackground], 4.5),
     (DsColorRole.warningForeground, [DsColorRole.warningBackground], 4.5),
-    (DsColorRole.errorForeground, [DsColorRole.errorBackground], 4.5),
-    (DsColorRole.focus, [DsColorRole.background, DsColorRole.surface], 3.0),
+    (
+      DsColorRole.errorForeground,
+      [
+        DsColorRole.errorBackground,
+        DsColorRole.background,
+        DsColorRole.surface,
+      ],
+      4.5,
+    ),
+    (
+      DsColorRole.focus,
+      [
+        DsColorRole.background,
+        DsColorRole.surface,
+        DsColorRole.infoBackground,
+        DsColorRole.successBackground,
+        DsColorRole.warningBackground,
+        DsColorRole.errorBackground,
+      ],
+      3.0,
+    ),
   ];
 
   /// Checks every pair of [brand] in light and dark mode.
@@ -95,13 +116,10 @@ abstract final class DsContrastGate {
     DsBrand brand,
     Brightness brightness,
   ) sync* {
-    final colors = DsSemanticMapping.colorsFor(brand, brightness);
+    final colors = DsColors.fromBrand(brand, brightness);
     for (final (foreground, backgrounds, minimum) in _pairs) {
       for (final background in backgrounds) {
-        final ratio = DsContrast.ratio(
-          colors.role(foreground),
-          colors.role(background),
-        );
+        final ratio = DsContrast.ratio(colors[foreground], colors[background]);
         if (ratio < minimum) {
           yield DsContrastViolation(
             brightness: brightness,

@@ -1,17 +1,21 @@
-/// @docImport '../templates/ds_page_scaffold.dart';
 /// @docImport '../../brand/ds_brand.dart';
-/// @docImport '../../tokens/ds_colors.dart';
 /// @docImport '../../qa/ds_qa_identifiers.dart';
+/// @docImport '../../tokens/ds_colors.dart';
+/// @docImport '../molecules/ds_card.dart';
+/// @docImport '../molecules/ds_inline_message.dart';
+/// @docImport '../molecules/ds_list_tile.dart';
+/// @docImport '../templates/ds_page_scaffold.dart';
 library;
 
 import 'package:flutter/material.dart';
 
+import '../../brand/ds_spacing.dart';
 import '../../catalog/ds_component_info.dart';
 import '../../guidelines/ds_guidelines_frame.dart';
 import '../../layout/ds_gap.dart';
 import '../../qa/ds_qa_semantics.dart';
 import '../../theme/ds_theme_context.dart';
-import '../../tokens/ds_spacing.dart';
+import 'ds_button_tone_scope.dart';
 
 /// Value that sets how prominent a [DsButton] is.
 ///
@@ -35,7 +39,7 @@ enum DsButtonVariant {
 /// and give the screen at most one [DsButtonVariant.primary] button.
 ///
 /// This is **not** a link to another screen's content: a row that opens
-/// details is a `DsListTile` or a tappable `DsCard`.
+/// details is a [DsListTile] or a tappable [DsCard].
 ///
 /// Built-in:
 /// * Every visual value comes from the nearest [DsBrand]. Colors come from
@@ -43,6 +47,11 @@ enum DsButtonVariant {
 ///   pressed), its text is [DsColors.textOnAction], and a focused button
 ///   shows a ring in [DsColors.focus]. Changing the brand restyles every
 ///   button.
+/// * Passed as the action of a [DsInlineMessage], the button takes the
+///   message's tone colors in place of the action colors, whatever its
+///   [variant], so it reads as part of the message. A disabled button there
+///   still uses the disabled colors, and the focus ring stays
+///   [DsColors.focus].
 /// * The tap target is at least 48 × 48, and [label] is the accessible label.
 /// * When [onPressed] is null, the button is disabled: it ignores taps and
 ///   uses [DsColors.actionDisabled] and [DsColors.textDisabled].
@@ -127,8 +136,13 @@ final class DsButton extends StatelessWidget {
     final opacities = context.dsOpacities;
     final borderWidths = context.dsBorderWidths;
     final iconSizes = context.dsIconSizes;
+    // Inside a feedback message, the button takes the message's tone.
+    final tone = DsButtonToneScope.maybeOf(context);
+    final action = tone?.foreground ?? colors.actionPrimary;
+    final actionPressed = tone?.foreground ?? colors.actionPrimaryPressed;
+    final textOnAction = tone?.background ?? colors.textOnAction;
     final isPrimary = variant == DsButtonVariant.primary;
-    final foreground = isPrimary ? colors.textOnAction : colors.actionPrimary;
+    final foreground = isPrimary ? textOnAction : action;
     // A loading button ignores taps but keeps its enabled colors.
     bool isDisabled(Set<WidgetState> states) =>
         !isLoading && states.contains(WidgetState.disabled);
@@ -154,10 +168,8 @@ final class DsButton extends StatelessWidget {
       backgroundColor: WidgetStateProperty.resolveWith((states) {
         if (!isPrimary) return Colors.transparent;
         if (isDisabled(states)) return colors.actionDisabled;
-        if (states.contains(WidgetState.pressed)) {
-          return colors.actionPrimaryPressed;
-        }
-        return colors.actionPrimary;
+        if (states.contains(WidgetState.pressed)) return actionPressed;
+        return action;
       }),
       foregroundColor: WidgetStateProperty.resolveWith(
         (states) => isDisabled(states) ? colors.textDisabled : foreground,
@@ -184,9 +196,7 @@ final class DsButton extends StatelessWidget {
         }
         if (variant == DsButtonVariant.secondary) {
           return BorderSide(
-            color: isDisabled(states)
-                ? colors.actionDisabled
-                : colors.actionPrimary,
+            color: isDisabled(states) ? colors.actionDisabled : action,
             width: borderWidths.thin,
           );
         }

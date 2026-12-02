@@ -11,7 +11,7 @@ abstract final class DsTestBrands {
   /// and dark mode.
   static final List<DsBrand> all = [
     fromFile('white_label.json'),
-    fromFile('sample_forest.json'),
+    fromFile('forest.json'),
   ];
 
   /// The Forest sample brand.
@@ -20,7 +20,7 @@ abstract final class DsTestBrands {
   /// Returns the brand of a file in `widgetbook/brands/`.
   ///
   /// Parameters:
-  /// * [fileName] - The file's name, such as `sample_forest.json`.
+  /// * [fileName] - The file's name, such as `forest.json`.
   ///
   /// Throws a [StateError] naming every problem when the file is invalid.
   static DsBrand fromFile(String fileName) {
@@ -61,31 +61,20 @@ abstract final class DsTestBrands {
     DsRadius? radius,
   }) {
     const base = DsBrand.whiteLabel;
-    return DsBrand(
+    return base.copyWith(
       id: id,
       name: 'Variant',
-      colors: DsBrandColors(
-        brand: brandScale ?? base.colors.brand,
-        neutral: base.colors.neutral,
-        success: base.colors.success,
-        warning: base.colors.warning,
-        error: base.colors.error,
-        info: base.colors.info,
-      ),
-      typography: base.typography,
-      spacing: spacing ?? base.spacing,
-      radius: radius ?? base.radius,
-      borderWidths: base.borderWidths,
-      opacities: base.opacities,
-      iconSizes: base.iconSizes,
+      colors: base.colors.copyWith(brand: brandScale),
+      spacing: spacing,
+      radius: radius,
     );
   }
 
   /// A spacing scale that differs from the white label's at every step.
   static const DsSpacing wideSpacing = DsSpacing(
-    xxs: 4,
-    xs: 8,
-    sm: 12,
+    xxs: 6,
+    xs: 10,
+    sm: 14,
     md: 20,
     lg: 28,
     xl: 36,

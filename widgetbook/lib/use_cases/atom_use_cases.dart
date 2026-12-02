@@ -47,7 +47,7 @@ abstract final class AtomUseCases {
     WidgetbookUseCase(
       name: 'Hint and helper',
       builder: (_) => const _TextFieldUseCase(
-        hint: 'name@example.com',
+        hintText: 'name@example.com',
         helperText: 'We send the receipt here.',
       ),
     ),
@@ -65,6 +65,11 @@ abstract final class AtomUseCases {
       builder: (_) =>
           const _TextFieldUseCase(label: 'Password', obscureText: true),
     ),
+    WidgetbookUseCase(
+      name: 'Character counter',
+      builder: (_) =>
+          const _TextFieldUseCase(label: 'Reference', maxLength: 20),
+    ),
   ];
 
   /// Use cases of [DsLoadingIndicator].
@@ -74,8 +79,8 @@ abstract final class AtomUseCases {
       builder: (_) => const _LoadingIndicatorUseCase(),
     ),
     WidgetbookUseCase(
-      name: 'Custom size',
-      builder: (_) => const _LoadingIndicatorUseCase(size: 48),
+      name: 'Large size',
+      builder: (_) => const _LoadingIndicatorUseCase(size: DsIconSizeStep.lg),
     ),
   ];
 }
@@ -123,19 +128,31 @@ final class _ButtonUseCase extends StatelessWidget {
 final class _TextFieldUseCase extends StatelessWidget {
   const _TextFieldUseCase({
     this.label = 'Email',
-    this.hint,
+    this.hintText,
     this.helperText,
     this.errorText,
     this.enabled = true,
     this.obscureText = false,
+    this.maxLength,
   });
 
   final String label;
-  final String? hint;
+  final String? hintText;
   final String? helperText;
   final String? errorText;
   final bool enabled;
   final bool obscureText;
+  final int? maxLength;
+
+  // TextInputType is not an enum, so the knob lists the common types by name.
+  static final Map<TextInputType, String> _keyboardTypes = {
+    TextInputType.text: 'text',
+    TextInputType.emailAddress: 'emailAddress',
+    TextInputType.number: 'number',
+    TextInputType.phone: 'phone',
+    TextInputType.url: 'url',
+    TextInputType.multiline: 'multiline',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -143,7 +160,7 @@ final class _TextFieldUseCase extends StatelessWidget {
     return UseCaseFrame(
       child: DsTextField(
         label: knobs.string(label: 'label', initialValue: label),
-        hint: knobs.stringOrNull(label: 'hint', initialValue: hint),
+        hintText: knobs.stringOrNull(label: 'hintText', initialValue: hintText),
         helperText: knobs.stringOrNull(
           label: 'helperText',
           initialValue: helperText,
@@ -157,34 +174,71 @@ final class _TextFieldUseCase extends StatelessWidget {
           label: 'obscureText',
           initialValue: obscureText,
         ),
+        keyboardType: knobs.objectOrNull.dropdown(
+          label: 'keyboardType',
+          options: _TextFieldUseCase._keyboardTypes.keys.toList(),
+          labelBuilder: (value) => _TextFieldUseCase._keyboardTypes[value]!,
+        ),
+        textInputAction: knobs.objectOrNull.dropdown(
+          label: 'textInputAction',
+          options: TextInputAction.values,
+          labelBuilder: (value) => value.name,
+        ),
+        autofillHints: [
+          ?knobs.objectOrNull.dropdown(
+            label: 'autofillHints',
+            options: const [
+              AutofillHints.email,
+              AutofillHints.password,
+              AutofillHints.name,
+              AutofillHints.telephoneNumber,
+              AutofillHints.postalCode,
+            ],
+          ),
+        ],
+        maxLength: knobs.intOrNull.input(
+          label: 'maxLength',
+          initialValue: maxLength,
+        ),
+        textCapitalization: knobs.object.dropdown(
+          label: 'textCapitalization',
+          options: TextCapitalization.values,
+          initialOption: TextCapitalization.none,
+          labelBuilder: (value) => value.name,
+        ),
+        autocorrect: knobs.booleanOrNull(
+          label: 'autocorrect',
+          defaultToNull: true,
+        ),
+        enableSuggestions: knobs.booleanOrNull(
+          label: 'enableSuggestions',
+          defaultToNull: true,
+        ),
       ),
     );
   }
 }
 
 final class _LoadingIndicatorUseCase extends StatelessWidget {
-  const _LoadingIndicatorUseCase({this.size});
+  const _LoadingIndicatorUseCase({this.size = DsIconSizeStep.md});
 
-  final double? size;
+  final DsIconSizeStep size;
 
   @override
   Widget build(BuildContext context) {
     final knobs = context.knobs;
-    final custom = size;
     return UseCaseFrame(
       child: DsLoadingIndicator(
         semanticsLabel: knobs.string(
           label: 'semanticsLabel',
           initialValue: 'Loading accounts',
         ),
-        size: custom == null
-            ? null
-            : knobs.double.slider(
-                label: 'size',
-                initialValue: custom,
-                min: 16,
-                max: 96,
-              ),
+        size: knobs.object.dropdown(
+          label: 'size',
+          options: DsIconSizeStep.values,
+          initialOption: size,
+          labelBuilder: (step) => step.name,
+        ),
       ),
     );
   }

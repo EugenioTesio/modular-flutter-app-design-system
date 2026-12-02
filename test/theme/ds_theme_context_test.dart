@@ -1,7 +1,7 @@
 // Feature: Components read tokens from the nearest brand above them, and fall
 // back to the white label, with one debug warning, when there is none.
 import 'package:design_system/design_system.dart';
-import 'package:design_system/src/theme/ds_debug_warnings.dart';
+import 'package:design_system/src/debug/ds_debug_warnings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -128,6 +128,7 @@ void main() {
       expect(read.first.brightness, Brightness.light);
       expect(read.last.brightness, Brightness.dark);
       expect(printed, hasLength(1));
+      expect(printed.single, startsWith('design_system: '));
       expect(printed.single, contains('DsTheme'));
     });
   });

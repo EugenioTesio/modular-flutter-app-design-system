@@ -1,10 +1,12 @@
-// Feature: The interim design system stays movable to its own repository
-// (FR-056). Its only runtime dependency is Flutter, and it never references
-// Foundations.
+// Feature: The package depends at runtime on the Flutter SDK only, so an app
+// that depends on design_system pulls in nothing else, and lib/ imports only
+// Dart, Flutter, and its own files.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
+
+import '../support/ds_source_files.dart';
 
 void main() {
   group('Given the design system package', () {
@@ -22,22 +24,21 @@ void main() {
     });
 
     test('When the files under lib/ are scanned for directives, '
-        'Then none imports, exports, or includes package:foundations', () {
+        'Then every package import is flutter or design_system', () {
       // Given
       final directive = RegExp(
-        r'''^\s*(?:import|export|part)\s+['"]package:foundations/''',
+        r'''^\s*(?:import|export|part)\s+['"]package:(\w+)/''',
         multiLine: true,
       );
-      final files = Directory('lib')
-          .listSync(recursive: true)
-          .whereType<File>()
-          .where((file) => file.path.endsWith('.dart'));
+      final files = DsSourceFiles.dartFiles('lib');
 
       // When
-      final offenders = files
-          .where((file) => directive.hasMatch(file.readAsStringSync()))
-          .map((file) => file.path)
-          .toList();
+      final offenders = [
+        for (final file in files)
+          for (final match in directive.allMatches(file.readAsStringSync()))
+            if (!const {'flutter', 'design_system'}.contains(match.group(1)))
+              '${file.path}: package:${match.group(1)}',
+      ];
 
       // Then
       expect(offenders, isEmpty);

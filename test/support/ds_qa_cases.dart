@@ -100,6 +100,22 @@ abstract final class DsQaCases {
       ),
     ),
     DsQaCase(
+      info: DsTextField.info,
+      state: 'obscured',
+      identifier: 'login-password',
+      ownLabel: 'Password',
+      build: (id) =>
+          DsTextField(label: 'Password', obscureText: true, qaIdentifier: id),
+    ),
+    DsQaCase(
+      info: DsTextField.info,
+      state: 'showing a character counter',
+      identifier: 'transfer-reference',
+      ownLabel: 'Reference',
+      build: (id) =>
+          DsTextField(label: 'Reference', maxLength: 20, qaIdentifier: id),
+    ),
+    DsQaCase(
       info: DsLoadingIndicator.info,
       state: 'spinning',
       identifier: 'accounts-loading',
@@ -181,11 +197,14 @@ abstract final class DsQaCases {
       identifier: 'balance-error',
       ownLabel: 'Balance unavailable\nCheck your connection.',
       build: (id) => DsInlineMessage(
-        tone: DsMessageTone.error,
+        tone: DsFeedbackTone.error,
         title: 'Balance unavailable',
         message: 'Check your connection.',
-        actionLabel: 'Retry',
-        onAction: DsQaCases._noop,
+        action: const DsButton(
+          label: 'Retry',
+          variant: DsButtonVariant.tertiary,
+          onPressed: DsQaCases._noop,
+        ),
         qaIdentifier: id,
       ),
     ),
@@ -197,8 +216,10 @@ abstract final class DsQaCases {
         icon: Icons.receipt_long,
         title: 'No transfers yet',
         message: 'Transfers you make appear here.',
-        actionLabel: 'New transfer',
-        onAction: DsQaCases._noop,
+        action: const DsButton(
+          label: 'New transfer',
+          onPressed: DsQaCases._noop,
+        ),
         qaIdentifier: id,
       ),
     ),

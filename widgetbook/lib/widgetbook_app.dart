@@ -2,20 +2,20 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import 'addons/ds_brand_addon.dart';
-import 'addons/ds_guidelines_addon.dart';
-import 'brand_files/brand_file_loader.dart';
+import 'addons/brand_addon.dart';
+import 'addons/guidelines_addon.dart';
+import 'brand_files/loaded_brands.dart';
 import 'catalog/catalog_directory.dart';
 import 'use_cases/component_use_cases.dart';
 
 /// The design system's Widgetbook: every component in every brand, mode, and
 /// viewport, with or without the developer guidelines overlay.
-final class DsWidgetbook extends StatelessWidget {
+final class WidgetbookApp extends StatelessWidget {
   /// Creates the Widgetbook for [brands].
-  const DsWidgetbook({super.key, required this.brands});
+  const WidgetbookApp({super.key, required this.brands});
 
   /// The brands read from the `brands/` folder.
-  final WidgetbookBrands brands;
+  final LoadedBrands brands;
 
   @override
   Widget build(BuildContext context) {
@@ -39,11 +39,8 @@ final class DsWidgetbook extends StatelessWidget {
             WidgetbookTheme(name: 'Dark', data: DsTheme.dark()),
           ],
         ),
-        DsBrandAddon(
-          brands.selectable,
-          failingContrast: brands.failingContrast,
-        ),
-        DsGuidelinesAddon(),
+        BrandAddon(brands.selectable, failingContrast: brands.failingContrast),
+        GuidelinesAddon(),
       ],
     );
   }

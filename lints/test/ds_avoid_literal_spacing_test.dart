@@ -1,6 +1,5 @@
-// Feature: ds_avoid_literal_spacing reports literal spacing and radius values
-// in lib/ code and suggests the spacing helpers instead
-// (contracts/lint-rules.md).
+// Feature: ds_avoid_literal_spacing reports literal spacing values in lib/
+// code and suggests the spacing helpers instead.
 import 'package:design_system_lints/src/rules/ds_avoid_literal_spacing.dart';
 import 'package:test/test.dart';
 
@@ -88,26 +87,22 @@ final f = SizedBox(height: -38);
       ]);
     });
 
-    test('When lib/ code rounds corners with literals, '
-        'Then each literal is reported with the radius fix', () async {
-      // Given
-      const code = r'''
+    test(
+      'When lib/ code rounds corners with literals, '
+      'Then nothing is reported, as ds_avoid_literal_radius covers them',
+      () async {
+        // Given
+        const code = r'''
 import 'package:flutter/painting.dart';
 
 final a = BorderRadius.circular(41);
 final b = Radius.circular(42);
 ''';
 
-      // When / Then
-      await t.assertDiagnostics(code, [
-        t.lint(
-          code.indexOf('41'),
-          2,
-          correctionContains: 'context.dsRadius.<step>',
-        ),
-        t.at(code, '42'),
-      ]);
-    });
+        // When / Then
+        await t.assertNoDiagnostics(code);
+      },
+    );
 
     test('When lib/ code uses zero, kMinInteractiveDimension, or token reads, '
         'Then nothing is reported', () async {

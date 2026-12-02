@@ -78,12 +78,12 @@ Primitive tokens are the raw values of a brand. Components never read them direc
 
 | Group | Values |
 |-------|--------|
-| Colors (`DsBrandColors`) | Six scales: `brand`, `neutral`, `success`, `warning`, `error`, and `info`. Each has shades 0 and 50–900. |
+| Colors (`DsBrandColors`) | Six scales: `brand` with shades 50–900, `neutral` with shades 0 and 50–900, and `success`, `warning`, `error`, and `info` with shades 100, 500, and 700. |
 | Typography (`DsBrandTypography`) | Seven roles: `display`, `headline`, `title`, `body`, `bodyStrong`, `label`, and `caption` |
 | Spacing (`DsSpacing`) | `xxs`, `xs`, `sm`, `md`, `lg`, `xl`, and `xxl` |
 | Radius (`DsRadius`) | `sm`, `md`, `lg`, and `pill` |
 | Border widths (`DsBorderWidths`) | `thin` and `thick` |
-| Opacities (`DsOpacities`) | `hovered`, `focused`, and `pressed` |
+| State opacities (`DsStateOpacities`) | `hovered`, `focused`, and `pressed` |
 | Icon sizes (`DsIconSizes`) | `sm`, `md`, and `lg` |
 
 ### Semantic tokens
@@ -167,19 +167,21 @@ final class PartnerOffersPage extends StatelessWidget {
 
 `DsContrastGate.check(brand)` returns a `DsContrastReport` that lists every semantic color pair below its required contrast, in light and dark mode:
 
-- **4.5:1** for text: the text roles on the backgrounds and surfaces, text on the primary action, and each status foreground on its background.
-- **3:1** for the `focus` indicator, on the background and surface.
+- **4.5:1** for text: the text roles on the backgrounds and surfaces, text on the primary action, each status foreground on its background, and the error foreground on the backgrounds and surfaces, where text fields show errors.
+- **3:1** for the `focus` indicator, on the background, the surface, and each
+  status background.
 
 The repository's tests run the gate on every file in `widgetbook/brands/`. In debug builds, placing a failing brand prints one warning that names the failing pairs. The parser still accepts such a brand, so a designer can see it, but the tests won't.
 
 ### Token lint
 
-`lints/` holds `design_system_lints`, an analyzer plugin with four rules:
+`lints/` holds `design_system_lints`, an analyzer plugin with five rules:
 
 | Rule | Where it applies | What it reports |
 |------|------------------|-----------------|
 | `ds_avoid_literal_color` | All `lib/` code | `Color(...)` literals, `Colors.*`, and `CupertinoColors.*` (`Colors.transparent` is allowed) |
-| `ds_avoid_literal_spacing` | All `lib/` code | Number literals in `EdgeInsets`, `SizedBox` sizes, `Row`/`Column`/`Wrap` spacing, and corner radii |
+| `ds_avoid_literal_spacing` | All `lib/` code | Number literals in `EdgeInsets`, `SizedBox` sizes, and `Row`/`Column`/`Wrap` spacing |
+| `ds_avoid_literal_radius` | All `lib/` code | Number literals in `BorderRadius.circular` and `Radius.circular` |
 | `ds_avoid_literal_component_value` | Components only | Literal icon sizes, border widths, and opacities |
 | `ds_avoid_primitive_color` | Components only | Reads of the brand's primitive color scales |
 
@@ -281,14 +283,14 @@ The goldens, the accessibility harness, and the guidelines tests all read the sa
 
 ### Test tags
 
-The repository uses two test tags, and there is no `dart_test.yaml`. The tags are listed here instead:
+The repository uses two test tags, declared in [dart_test.yaml](dart_test.yaml):
 
 | Tag | Tests | How to run them |
 |-----|-------|-----------------|
 | `golden` | Golden image comparisons, through `DsGoldenMatrix.describeGoldens` | `flutter test --tags golden` |
 | `qa` | QA identifier checks, which skip themselves unless the QA switch is on | `flutter test --dart-define=DS_QA_IDENTIFIERS=true --tags qa` |
 
-In `melos check`, only the `test:qa` step passes a tag. The golden images run with the rest of the tests in `melos test`. Because the tags aren't declared in a `dart_test.yaml`, a run that loads tagged tests prints "Warning: A tag was used that wasn't specified in dart_test.yaml.", followed by the tests that use it. That's expected and harmless. A misspelled tag gives no error, though: the test just drops out of `--tags` runs, so copy the tag from this table. Add a row here when you add a tag.
+In `melos check`, only the `test:qa` step passes a tag. The golden images run with the rest of the tests in `melos test`. A test that uses a tag missing from `dart_test.yaml` makes the runner print "Warning: A tag was used that wasn't specified in dart_test.yaml.", so a misspelled tag shows up at once. Add a new tag to `dart_test.yaml` and a row to this table.
 
 ## Building components with an agent
 

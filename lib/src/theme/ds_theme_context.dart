@@ -4,16 +4,16 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../brand/ds_border_widths.dart';
 import '../brand/ds_brand.dart';
-import '../tokens/ds_border_widths.dart';
+import '../brand/ds_icon_sizes.dart';
+import '../brand/ds_radius.dart';
+import '../brand/ds_spacing.dart';
+import '../brand/ds_state_opacities.dart';
+import '../debug/ds_debug_warnings.dart';
 import '../tokens/ds_colors.dart';
-import '../tokens/ds_icon_sizes.dart';
-import '../tokens/ds_opacities.dart';
-import '../tokens/ds_radius.dart';
-import '../tokens/ds_spacing.dart';
 import '../tokens/ds_tokens.dart';
 import '../tokens/ds_typography.dart';
-import 'ds_debug_warnings.dart';
 
 /// Extension that reads the tokens of the nearest brand above a widget.
 ///
@@ -56,7 +56,7 @@ extension DsThemeContext on BuildContext {
     if (tokens != null) return tokens;
     DsDebugWarnings.warnOnce(
       #dsNoBrand,
-      'Design system: no brand was placed above a component, so it uses the '
+      'no brand was placed above a component, so it uses the '
       'white label. Build the app theme with DsTheme.light() and '
       'DsTheme.dark().',
     );
@@ -84,7 +84,7 @@ extension DsThemeContext on BuildContext {
   DsBorderWidths get dsBorderWidths => dsTokens.borderWidths;
 
   /// State-layer opacities of the nearest brand.
-  DsOpacities get dsOpacities => dsTokens.opacities;
+  DsStateOpacities get dsOpacities => dsTokens.opacities;
 
   /// Icon sizes of the nearest brand.
   DsIconSizes get dsIconSizes => dsTokens.iconSizes;
@@ -92,12 +92,12 @@ extension DsThemeContext on BuildContext {
 
 /// The white label's tokens, resolved once per mode for the fallback.
 abstract final class _DsWhiteLabelTokens {
-  static final DsTokens light = DsTokens.resolve(
+  static final DsTokens light = DsTokens.fromBrand(
     DsBrand.whiteLabel,
     Brightness.light,
   );
 
-  static final DsTokens dark = DsTokens.resolve(
+  static final DsTokens dark = DsTokens.fromBrand(
     DsBrand.whiteLabel,
     Brightness.dark,
   );

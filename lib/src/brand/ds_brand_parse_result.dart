@@ -1,7 +1,7 @@
 /// @docImport '../theme/ds_brand_scope.dart';
 /// @docImport '../theme/ds_theme.dart';
 /// @docImport 'ds_brand_parser.dart';
-/// @docImport 'impl/ds_w3c_brand_parser.dart';
+/// @docImport 'w3c/ds_w3c_brand_parser.dart';
 library;
 
 import '../exceptions/ds_brand_parse_exception.dart';
@@ -80,7 +80,7 @@ final class DsBrandParseFailure extends DsBrandParseResult {
   const DsBrandParseFailure(this.exceptions)
     : assert(exceptions.length > 0, 'A failed parse has an exception.');
 
-  /// One exception for each problem found in the file, ordered by path;
-  /// never empty.
+  /// One exception for each problem found in the file, ordered by path, then
+  /// by type; never empty.
   final List<DsBrandParseException> exceptions;
 }

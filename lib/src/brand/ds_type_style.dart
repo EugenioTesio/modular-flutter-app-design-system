@@ -72,6 +72,38 @@ final class DsTypeStyle {
   /// Extra space between letters, in logical pixels.
   final double letterSpacing;
 
+  /// Returns a copy of this style with the given values replaced.
+  ///
+  /// Parameters:
+  /// * [fontFamily] - Optional new font family; defaults to [fontFamily].
+  ///   A copy can't set it back to null, the platform font; create a new
+  ///   style for that.
+  /// * [fontFamilyFallback] - Optional new fallback families; defaults to
+  ///   [fontFamilyFallback].
+  /// * [fontSize] - Optional new size, greater than 0; defaults to
+  ///   [fontSize].
+  /// * [fontWeight] - Optional new weight; defaults to [fontWeight].
+  /// * [lineHeight] - Optional new line height; defaults to [lineHeight].
+  /// * [letterSpacing] - Optional new letter spacing; defaults to
+  ///   [letterSpacing].
+  ///
+  /// Returns a new type style.
+  DsTypeStyle copyWith({
+    String? fontFamily,
+    List<String>? fontFamilyFallback,
+    double? fontSize,
+    FontWeight? fontWeight,
+    double? lineHeight,
+    double? letterSpacing,
+  }) => DsTypeStyle(
+    fontFamily: fontFamily ?? this.fontFamily,
+    fontFamilyFallback: fontFamilyFallback ?? this.fontFamilyFallback,
+    fontSize: fontSize ?? this.fontSize,
+    fontWeight: fontWeight ?? this.fontWeight,
+    lineHeight: lineHeight ?? this.lineHeight,
+    letterSpacing: letterSpacing ?? this.letterSpacing,
+  );
+
   /// Returns this style as a [TextStyle] with no color.
   TextStyle toTextStyle() => TextStyle(
     fontFamily: fontFamily,

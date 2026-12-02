@@ -3,7 +3,7 @@
 import 'dart:io';
 
 import 'package:design_system/design_system.dart';
-import 'package:design_system_widgetbook/addons/ds_brand_addon.dart';
+import 'package:design_system_widgetbook/addons/brand_addon.dart';
 import 'package:design_system_widgetbook/brand_files/brand_file_loader.dart';
 import 'package:design_system_widgetbook/brand_files/brand_file_use_cases.dart';
 import 'package:design_system_widgetbook/catalog/catalog_directory.dart';
@@ -43,7 +43,7 @@ void main() {
     test('When a component has no use cases, '
         'Then the check names that component', () {
       // Given
-      final incomplete = {...ComponentUseCases.all}..remove('DsCard');
+      final incomplete = {...ComponentUseCases.all}..remove(DsCard.info);
 
       // When
       final missing = CatalogDirectory.missingComponents(
@@ -120,8 +120,7 @@ void main() {
       'gate', () {
     final files = {
       ..._repositoryFiles(),
-      'pale_brand.json': File('../test/contrast/fixtures/pale_brand.json')
-          .readAsStringSync(),
+      'pale.json': File('../test/fixtures/pale.json').readAsStringSync(),
     };
 
     test('When the Widgetbook loads it, '
@@ -130,7 +129,7 @@ void main() {
       final brands = BrandFileLoader.fromContents(files);
 
       // When
-      final addon = DsBrandAddon(
+      final addon = BrandAddon(
         brands.selectable,
         failingContrast: brands.failingContrast,
       );
@@ -141,7 +140,7 @@ void main() {
       expect(addon.label(pale), '⚠ Pale');
       expect(addon.label(DsBrand.whiteLabel), 'White label');
       final file = brands.files.singleWhere(
-        (file) => file.fileName == 'pale_brand.json',
+        (file) => file.fileName == 'pale.json',
       );
       expect(file.contrast!.passed, isFalse);
     });
@@ -155,7 +154,7 @@ void main() {
       addTearDown(tester.view.reset);
       final brands = BrandFileLoader.fromContents(files);
       final file = brands.files.singleWhere(
-        (file) => file.fileName == 'pale_brand.json',
+        (file) => file.fileName == 'pale.json',
       );
       final brandFiles =
           CatalogDirectory.build(
@@ -193,7 +192,7 @@ void main() {
     test('When two files share an id, '
         'Then the second is invalid with a duplicate-id problem', () {
       // Given
-      final forest = File('brands/sample_forest.json').readAsStringSync();
+      final forest = File('brands/forest.json').readAsStringSync();
       final files = {'a_forest.json': forest, 'b_forest.json': forest};
 
       // When
@@ -238,7 +237,7 @@ void main() {
       final brands = BrandFileLoader.fromContents(_repositoryFiles());
 
       // When
-      await tester.pumpWidget(DsWidgetbook(brands: brands));
+      await tester.pumpWidget(WidgetbookApp(brands: brands));
       await tester.pumpAndSettle();
 
       // Then

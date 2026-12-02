@@ -1,4 +1,4 @@
-/// The design system's analyzer plugin: four warning rules that keep code on
+/// The design system's analyzer plugin: five warning rules that keep code on
 /// the design system's tokens.
 ///
 /// Projects opt in from `analysis_options.yaml`:
@@ -19,6 +19,7 @@ import 'package:analysis_server_plugin/registry.dart';
 
 import 'src/rules/ds_avoid_literal_color.dart';
 import 'src/rules/ds_avoid_literal_component_value.dart';
+import 'src/rules/ds_avoid_literal_radius.dart';
 import 'src/rules/ds_avoid_literal_spacing.dart';
 import 'src/rules/ds_avoid_primitive_color.dart';
 
@@ -38,6 +39,7 @@ final class DsLintsPlugin extends Plugin {
     registry
       ..registerWarningRule(DsAvoidLiteralColor())
       ..registerWarningRule(DsAvoidLiteralSpacing())
+      ..registerWarningRule(DsAvoidLiteralRadius())
       ..registerWarningRule(DsAvoidLiteralComponentValue())
       ..registerWarningRule(DsAvoidPrimitiveColor());
   }

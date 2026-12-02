@@ -9,5 +9,5 @@ import 'widgetbook_app.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final brands = await BrandFileLoader.load(rootBundle);
-  runApp(DsWidgetbook(brands: brands));
+  runApp(WidgetbookApp(brands: brands));
 }

@@ -7,32 +7,30 @@ import 'package:analyzer/error/error.dart';
 
 import '../ds_lint_elements.dart';
 
-/// Rule that reports literal spacing and corner radii in `lib/` code, which
-/// ignore the nearest brand.
+/// Rule that reports literal spacing in `lib/` code, which ignores the
+/// nearest brand.
 ///
 /// It reports each non-zero number literal passed to `EdgeInsets.*` and
 /// `EdgeInsetsDirectional.*`, to `SizedBox` `width`, `height`, and
-/// `dimension`, to `Row`, `Column`, and `Wrap` `spacing` and `runSpacing`,
-/// and to `BorderRadius.circular` and `Radius.circular`. Zero, constants such
-/// as `kMinInteractiveDimension`, and files outside `lib/` are never
-/// reported.
+/// `dimension`, and to `Row`, `Column`, and `Wrap` `spacing` and
+/// `runSpacing`. Zero, constants such as `kMinInteractiveDimension`, and
+/// files outside `lib/` are never reported. Corner radii are reported by
+/// `ds_avoid_literal_radius`.
 final class DsAvoidLiteralSpacing extends AnalysisRule {
   /// Creates the rule.
   DsAvoidLiteralSpacing()
     : super(
         name: 'ds_avoid_literal_spacing',
         description:
-            'Literal spacing and radii ignore the brand; use the spacing '
-            'helpers and radius tokens.',
+            'Literal spacing ignores the brand; use the spacing helpers.',
       );
 
   /// The diagnostic this rule reports.
   static const LintCode code = LintCode(
     'ds_avoid_literal_spacing',
-    'Literal spacing or radius: it ignores the nearest brand.',
+    'Literal spacing: it ignores the nearest brand.',
     correctionMessage:
-        'Use `context.dsSpacing.<step>`, `DsGap(DsSpacingStep.<step>)`, or '
-        '`context.dsRadius.<step>`.',
+        'Use `context.dsSpacing.<step>` or `DsGap(DsSpacingStep.<step>)`.',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -49,7 +47,7 @@ final class DsAvoidLiteralSpacing extends AnalysisRule {
   }
 }
 
-class _Visitor extends SimpleAstVisitor<void> {
+final class _Visitor extends SimpleAstVisitor<void> {
   _Visitor(this.rule);
 
   final DsAvoidLiteralSpacing rule;
@@ -63,9 +61,6 @@ class _Visitor extends SimpleAstVisitor<void> {
 
     final Iterable<Expression?> checked;
     if (isA('EdgeInsets') || isA('EdgeInsetsDirectional')) {
-      checked = DsLintElements.allArguments(arguments);
-    } else if ((isA('BorderRadius') || isA('Radius')) &&
-        constructor?.name == 'circular') {
       checked = DsLintElements.allArguments(arguments);
     } else if (isA('SizedBox')) {
       checked = [

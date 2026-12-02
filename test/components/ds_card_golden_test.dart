@@ -1,5 +1,4 @@
-// Feature: DsCard draws the same in every state, test brand, and mode
-// (contracts/golden-tests.md, Golden matrix).
+// Feature: DsCard draws the same in every state, test brand, and mode.
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/ds_component_cases.dart';

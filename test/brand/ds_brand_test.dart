@@ -183,7 +183,7 @@ void main() {
 
       // When / Then
       expect(
-        () => DsOpacities(hovered: tooHigh, focused: 0.12, pressed: 0.12),
+        () => DsStateOpacities(hovered: tooHigh, focused: 0.12, pressed: 0.12),
         throwsAssertionError,
       );
     });
@@ -202,6 +202,69 @@ void main() {
         ),
         throwsAssertionError,
       );
+    });
+  });
+
+  group('Given the white-label brand and its values', () {
+    test('When it is copied with no values, '
+        'Then the copy equals the original', () {
+      // Given
+      const brand = DsBrand.whiteLabel;
+
+      // When
+      final copy = brand.copyWith();
+
+      // Then
+      expect(copy, brand);
+    });
+
+    test('When it is copied with a new id and spacing, '
+        'Then only those values change', () {
+      // Given
+      const brand = DsBrand.whiteLabel;
+
+      // When
+      final copy = brand.copyWith(
+        id: 'wide',
+        spacing: DsTestBrands.wideSpacing,
+      );
+
+      // Then
+      expect(copy.id, 'wide');
+      expect(copy.spacing, DsTestBrands.wideSpacing);
+      expect(copy.name, brand.name);
+      expect(copy.colors, brand.colors);
+      expect(copy.typography, brand.typography);
+      expect(copy.radius, brand.radius);
+    });
+
+    test('When its colors are copied with a new brand scale, '
+        'Then only the brand scale changes', () {
+      // Given
+      final colors = DsBrand.whiteLabel.colors;
+
+      // When
+      final copy = colors.copyWith(brand: DsTestBrands.greenScale);
+
+      // Then
+      expect(copy.brand, DsTestBrands.greenScale);
+      expect(copy.neutral, colors.neutral);
+      expect(copy.error, colors.error);
+    });
+
+    test('When a type style is copied with a font family, '
+        'Then only the family changes', () {
+      // Given
+      final body = DsBrand.whiteLabel.typography.body;
+
+      // When
+      final copy = body.copyWith(fontFamily: 'Roboto');
+
+      // Then
+      expect(copy.fontFamily, 'Roboto');
+      expect(copy.fontSize, body.fontSize);
+      expect(copy.fontWeight, body.fontWeight);
+      expect(copy.lineHeight, body.lineHeight);
     });
   });
 }

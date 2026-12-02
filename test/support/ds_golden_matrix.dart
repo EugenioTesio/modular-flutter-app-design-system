@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'ds_component_cases.dart';
+import 'ds_source_files.dart';
 import 'ds_test_brands.dart';
 
 /// Golden images for every component state, test brand, and mode.
@@ -99,12 +100,8 @@ abstract final class DsGoldenMatrix {
   ///
   /// Parameters:
   /// * [info] - The component's catalog entry.
-  static String componentFolder(DsComponentInfo info) => info.name
-      .replaceAllMapped(
-        RegExp('(?<=[a-z0-9])([A-Z])'),
-        (match) => '_${match[1]}',
-      )
-      .toLowerCase();
+  static String componentFolder(DsComponentInfo info) =>
+      DsSourceFiles.snakeCase(info.name);
 
   /// Returns the file-name form of a state key, such as
   /// `showing_an_error` for "showing an error".
@@ -118,7 +115,7 @@ abstract final class DsGoldenMatrix {
 
   /// Returns the theme golden images draw [brand] with in [brightness].
   ///
-  /// It is [DsTheme.forBrightness], except that styles with no font family
+  /// It is [DsTheme.fromBrand], except that styles with no font family
   /// get `Roboto`, the platform font of the Android target that widget
   /// tests emulate.
   ///
@@ -126,21 +123,10 @@ abstract final class DsGoldenMatrix {
   /// * [brand] - The brand to draw.
   /// * [brightness] - The mode to draw.
   static ThemeData themeFor(DsBrand brand, Brightness brightness) {
-    DsTypeStyle withFamily(DsTypeStyle style) => style.fontFamily != null
-        ? style
-        : DsTypeStyle(
-            fontFamily: 'Roboto',
-            fontFamilyFallback: style.fontFamilyFallback,
-            fontSize: style.fontSize,
-            fontWeight: style.fontWeight,
-            lineHeight: style.lineHeight,
-            letterSpacing: style.letterSpacing,
-          );
+    DsTypeStyle withFamily(DsTypeStyle style) =>
+        style.fontFamily != null ? style : style.copyWith(fontFamily: 'Roboto');
     final type = brand.typography;
-    final drawn = DsBrand(
-      id: brand.id,
-      name: brand.name,
-      colors: brand.colors,
+    final drawn = brand.copyWith(
       typography: DsBrandTypography(
         display: withFamily(type.display),
         headline: withFamily(type.headline),
@@ -150,13 +136,8 @@ abstract final class DsGoldenMatrix {
         label: withFamily(type.label),
         caption: withFamily(type.caption),
       ),
-      spacing: brand.spacing,
-      radius: brand.radius,
-      borderWidths: brand.borderWidths,
-      opacities: brand.opacities,
-      iconSizes: brand.iconSizes,
     );
-    return DsTheme.forBrightness(drawn, brightness);
+    return DsTheme.fromBrand(drawn, brightness);
   }
 
   /// Pumps [child] the way golden images draw it, then waits one [tick].
@@ -216,7 +197,7 @@ abstract final class DsGoldenMatrix {
 
 /// The component on the mode's background, padded by the brand's
 /// `spacing.md`.
-class _DsGoldenFrame extends StatelessWidget {
+final class _DsGoldenFrame extends StatelessWidget {
   const _DsGoldenFrame({required this.child});
 
   final Widget child;

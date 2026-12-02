@@ -5,6 +5,234 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- `DsBrand.copyWith`, `DsBrandColors.copyWith`, and `DsTypeStyle.copyWith`,
+  to build a variant of a brand in code without listing every value.
+- `DsW3cBrandParser.metadataKey` and `DsW3cBrandParser.metadataPath`, the
+  metadata key of a brand file and the path its problems report.
+- `DsTokens.fromBrand`, `DsColors.fromBrand`, and `DsTheme.fromBrand`,
+  one verb for deriving tokens, colors, or a theme from a brand and a mode.
+- `DsColors[role]`, which reads a color role the way `DsSpacing[step]`
+  reads a spacing step.
+- `DsInlineMessage.action` and `DsEmptyState.action` take a `DsButton`,
+  like `DsPageScaffold.primaryAction`. A button in an inline message takes
+  the message's tone colors whatever its variant, so it can carry a
+  `qaIdentifier`, shows in the guidelines overlay, and is styled in one
+  place.
+- `DsIconSizeStep` and `DsIconSizes[step]`, which name a step of the
+  icon-size scale the way `DsSpacingStep` names a spacing step.
+- `DsSpacing.onlyDirectional`, which returns `EdgeInsetsDirectional`
+  insets whose start and end sides follow the reading direction.
+- `DsTextField` takes `focusNode`, `autofillHints`, `inputFormatters`,
+  `maxLength` (with a counter in the helper style), `textCapitalization`,
+  `autocorrect`, and `enableSuggestions`. Autocorrect and suggestions are
+  off by default for obscured text.
+- The obscured text field and the text field with a character counter are
+  checked for accessibility and QA identifiers and have golden images. In
+  the Widgetbook, `DsTextField` has a "Character counter" use case and
+  knobs for `keyboardType`, `textInputAction`, and `autofillHints`, and the
+  inline message and empty state have a knob for their action's variant.
+
+### Changed
+
+- **Breaking**: `DsCard.padding` is a `DsSpacingStep`, applied on every
+  side, and defaults to `DsSpacingStep.md`. `DsLoadingIndicator.size` is a
+  `DsIconSizeStep` and defaults to `DsIconSizeStep.md`. Both used to take
+  raw sizes, which could ignore the brand. See Migration.
+- An inline message's action is now a `DsButton`, so its label sits at the
+  button's standard inset, 12 logical pixels further in than before. The
+  inline-message golden images with an action are regenerated.
+- **Breaking** (lints): corner radii are reported by a new rule,
+  `ds_avoid_literal_radius`, instead of `ds_avoid_literal_spacing`, so each
+  rule name says what it checks. See Migration.
+- The contrast gate checks three more pairs at 4.5:1, which the components
+  and docs already relied on: `textSecondary` on `surfaceVariant`, and
+  `errorForeground` on `background` and `surface`. The white label and the
+  sample Forest brand pass them. A brand that fails one now gets a debug
+  warning naming it.
+- The contrast gate checks `focus` at 3:1 on `infoBackground`,
+  `successBackground`, `warningBackground`, and `errorBackground`, because
+  an inline message's action can take focus there. The white label and the
+  sample Forest brand pass them. A brand that fails one now gets a debug
+  warning naming it.
+- `DsGap` takes space on the main axis only when it is a direct child of a
+  `Row`, `Column`, or other `Flex`: a gap in a `Column` is as tall as its
+  step and has no width, so it never widens the column. Elsewhere it is
+  still a square. The guidelines tint is still a square of the step.
+- The Widgetbook's classes drop the `Ds` prefix, which is for package API
+  (`BrandAddon`, `GuidelinesAddon`, `WidgetbookApp`, `BrandFile`,
+  `LoadedBrands`), and each file is named after its main class. Its use
+  cases are keyed by `DsComponentInfo`, so a misspelled component no
+  longer compiles.
+- The package, `widgetbook/`, and `lints/` share one set of analysis
+  options (`analysis_options_shared.yaml`), with sorted directives, final
+  locals, and single quotes everywhere. `dart_test.yaml` declares the
+  `golden` and `qa` test tags, so the runner no longer warns about them and
+  warns about a misspelled one.
+- `lib/src/` now follows the two token layers. Spacing, radius, border
+  widths, opacities, and icon sizes moved from `tokens/` to `brand/`, next
+  to the other primitives a brand file defines. The semantic mapping moved
+  from `theme/` to `tokens/`, the debug-warning helper to `debug/`, the W3C
+  parser from `brand/impl/` to `brand/w3c/`, and `ds_color_scale.dart` is
+  now `ds_color_scales.dart`. The public library is unchanged; only code
+  that imports `package:design_system/src/…` directly must update its
+  imports.
+- The sample brand file `widgetbook/brands/sample_forest.json` is now
+  `forest.json`. Every brand file is named after its brand id, and a test
+  checks it.
+- An opacity outside 0 to 1 is now reported as "The value must be from 0
+  to 1, not …". The required tokens and their ranges now come from one
+  internal schema shared by every parser.
+- `DsTheme`, `DsTextField`, `DsCard`, and `DsPageScaffold` now share one
+  definition of the text-field decoration, the app bar, and the card
+  outline, so the theme and the components can't drift apart. Nothing
+  renders differently.
+- Every debug warning now starts with the same `design_system: ` prefix,
+  held in one place. One warning used to start with "Design system:".
+
+### Deprecated
+
+- `DsStatusScale` is renamed `DsFeedbackScale`, so "status" means only a
+  component's lifecycle (`DsComponentStatus`). See Migration.
+- `DsMessageTone` is renamed `DsFeedbackTone` and moves next to the color
+  roles it names. See Migration.
+- `DsOpacities` is renamed `DsStateOpacities`, since it holds only
+  state-layer opacities. `DsBrand.opacities` and `context.dsOpacities` keep
+  their names. See Migration.
+- `DsTokens.resolve` and `DsTheme.forBrightness` are replaced by
+  `fromBrand`, and `DsColors.role(role)` by `DsColors[role]`. See Migration.
+- `DsTextField.hint` is renamed `hintText`, like `helperText`, `errorText`,
+  and Flutter's own `InputDecoration.hintText`. See Migration.
+- `actionLabel` and `onAction` on `DsInlineMessage` and `DsEmptyState`
+  are replaced by `action`. See Migration.
+
+### Fixed
+
+- `dart analyze` run inside `widgetbook/` or `lints/` found nothing,
+  because the root analysis options excluded both folders and the pub
+  workspace applied that exclude to them too. The root no longer excludes
+  them; each keeps its own options, and the root run now covers all three.
+- `DsBrandParseFailure.exceptions` is now ordered by path, then by type, as
+  documented. It used to be ordered by path only, so two problems on the
+  same token could come in either order.
+- The README listed shades 0 and 50–900 for every color scale. Only
+  `neutral` has shade 0, and the feedback scales have 100, 500, and 700.
+- The brand-file guide said colors in other color spaces need a `hex`
+  fallback. `srgb`, `hsl`, `hwb`, and `display-p3` are converted; `hex` is
+  the fallback for any other space. The guide also lists the Widgetbook's
+  web command.
+- The library doc said every class is `final`. Every component and value
+  class is; `DsBrandParser` is meant to be extended.
+- API docs and examples no longer name a consuming project or app
+  architecture.
+- The API docs of `DsButton`, `DsInlineMessage`, and `DsPageScaffold` link
+  the components and parameters they name instead of writing them as code.
+  `DsButton` now says that a disabled button in an inline message keeps
+  the disabled colors and its focus ring, and `DsPageScaffold` describes
+  its title bar.
+
+### Migration
+
+Every deprecated name keeps working until 0.5.0 and shows a deprecation
+warning where it's used.
+
+- Rename the feedback types. The brand-file schema doesn't change.
+
+  ```dart
+  // Before
+  const scale = DsStatusScale(shade100: a, shade500: b, shade700: c);
+  DsInlineMessage(tone: DsMessageTone.error, message: text);
+  final DsOpacities opacities = context.dsOpacities;
+
+  // After
+  const scale = DsFeedbackScale(shade100: a, shade500: b, shade700: c);
+  DsInlineMessage(tone: DsFeedbackTone.error, message: text);
+  final DsStateOpacities opacities = context.dsOpacities;
+  ```
+
+- Derive tokens and themes with `fromBrand`, and read a role with `[]`.
+
+  ```dart
+  // Before
+  final tokens = DsTokens.resolve(brand, Brightness.dark);
+  final theme = DsTheme.forBrightness(brand, brightness);
+  final color = context.dsColors.role(DsColorRole.textSecondary);
+
+  // After
+  final tokens = DsTokens.fromBrand(brand, Brightness.dark);
+  final theme = DsTheme.fromBrand(brand, brightness);
+  final color = context.dsColors[DsColorRole.textSecondary];
+  ```
+
+- Pass the text field's example as `hintText`.
+
+  ```dart
+  // Before
+  DsTextField(label: 'Email', hint: 'name@example.com')
+
+  // After
+  DsTextField(label: 'Email', hintText: 'name@example.com')
+  ```
+
+- If `analysis_options.yaml` switches off `ds_avoid_literal_spacing`
+  under the plugin's `diagnostics:`, add the same line for
+  `ds_avoid_literal_radius` to keep corner radii unreported too.
+
+  ```yaml
+  # Before
+  plugins:
+    design_system_lints:
+      path: ../design-system/lints
+      diagnostics:
+        ds_avoid_literal_spacing: false
+
+  # After
+  plugins:
+    design_system_lints:
+      path: ../design-system/lints
+      diagnostics:
+        ds_avoid_literal_spacing: false
+        ds_avoid_literal_radius: false
+  ```
+
+- Pass the action as a `DsButton`. An inline message's former action was
+  tertiary, and an empty state's was primary.
+
+  ```dart
+  // Before
+  DsInlineMessage(message: text, actionLabel: 'Retry', onAction: reload)
+  DsEmptyState(title: title, actionLabel: 'New transfer', onAction: create)
+
+  // After
+  DsInlineMessage(
+    message: text,
+    action: DsButton(
+      label: 'Retry',
+      variant: DsButtonVariant.tertiary,
+      onPressed: reload,
+    ),
+  )
+  DsEmptyState(
+    title: title,
+    action: DsButton(label: 'New transfer', onPressed: create),
+  )
+  ```
+
+- Pass a step to `DsCard.padding` and `DsLoadingIndicator.size`. For a
+  card with uneven padding, pass the step of its narrowest side and wrap
+  the child in a `Padding` with `context.dsSpacing.only(...)` for the rest.
+
+  ```dart
+  // Before
+  DsCard(padding: context.dsSpacing.all(DsSpacingStep.lg), child: child)
+  DsLoadingIndicator(semanticsLabel: label, size: context.dsIconSizes.lg)
+
+  // After
+  DsCard(padding: DsSpacingStep.lg, child: child)
+  DsLoadingIndicator(semanticsLabel: label, size: DsIconSizeStep.lg)
+  ```
+
 ## [0.3.0] - 2026-12-02
 
 Brand parsers as a contract. **Breaking**: read Migration before upgrading.

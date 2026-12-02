@@ -1,8 +1,8 @@
 // Feature: No component takes a brand or tokens through its constructor;
 // every component reads them from the nearest brand.
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
+
+import '../support/ds_source_files.dart';
 
 void main() {
   group('Given the component source files', () {
@@ -11,15 +11,12 @@ void main() {
       // Given
       final field = RegExp(
         r'^\s*final\s+(DsBrand|DsTokens|DsColors|DsTypography|DsSpacing|'
-        r'DsRadius|DsBorderWidths|DsOpacities|DsIconSizes|DsBrandColors|'
-        r'DsBrandTypography|DsBrandScale|DsNeutralScale|DsStatusScale|'
+        r'DsRadius|DsBorderWidths|DsStateOpacities|DsIconSizes|DsBrandColors|'
+        r'DsBrandTypography|DsBrandScale|DsNeutralScale|DsFeedbackScale|'
         r'DsTypeStyle)\??\s+\w+;',
         multiLine: true,
       );
-      final files = Directory('lib/src/components')
-          .listSync(recursive: true)
-          .whereType<File>()
-          .where((file) => file.path.endsWith('.dart'));
+      final files = DsSourceFiles.dartFiles('lib/src/components');
 
       // When
       final offenders = [

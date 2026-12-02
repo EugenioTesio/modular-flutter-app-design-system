@@ -11,14 +11,14 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-import '../tokens/ds_border_widths.dart';
-import '../tokens/ds_icon_sizes.dart';
-import '../tokens/ds_opacities.dart';
-import '../tokens/ds_radius.dart';
-import '../tokens/ds_spacing.dart';
+import 'ds_border_widths.dart';
 import 'ds_brand_colors.dart';
 import 'ds_brand_typography.dart';
-import 'ds_color_scale.dart';
+import 'ds_color_scales.dart';
+import 'ds_icon_sizes.dart';
+import 'ds_radius.dart';
+import 'ds_spacing.dart';
+import 'ds_state_opacities.dart';
 import 'ds_type_style.dart';
 
 /// Value that holds a complete brand: every primitive token the design
@@ -116,22 +116,22 @@ final class DsBrand {
         shade800: Color(0xFF272C33),
         shade900: Color(0xFF14171C),
       ),
-      success: DsStatusScale(
+      success: DsFeedbackScale(
         shade100: Color(0xFFE3F4E8),
         shade500: Color(0xFF2E9E57),
         shade700: Color(0xFF1B6B39),
       ),
-      warning: DsStatusScale(
+      warning: DsFeedbackScale(
         shade100: Color(0xFFFDF1DC),
         shade500: Color(0xFFE09B1A),
         shade700: Color(0xFF7A4F00),
       ),
-      error: DsStatusScale(
+      error: DsFeedbackScale(
         shade100: Color(0xFFFCE6E6),
         shade500: Color(0xFFD93838),
         shade700: Color(0xFFA31F1F),
       ),
-      info: DsStatusScale(
+      info: DsFeedbackScale(
         shade100: Color(0xFFE3EEFD),
         shade500: Color(0xFF3B74E0),
         shade700: Color(0xFF184BA8),
@@ -184,7 +184,7 @@ final class DsBrand {
     spacing: DsSpacing(xxs: 4, xs: 8, sm: 12, md: 16, lg: 24, xl: 32, xxl: 48),
     radius: DsRadius(sm: 4, md: 8, lg: 16, pill: 999),
     borderWidths: DsBorderWidths(thin: 1, thick: 2),
-    opacities: DsOpacities(hovered: 0.08, focused: 0.12, pressed: 0.12),
+    opacities: DsStateOpacities(hovered: 0.08, focused: 0.12, pressed: 0.12),
     iconSizes: DsIconSizes(sm: 18, md: 24, lg: 48),
   );
 
@@ -210,10 +210,53 @@ final class DsBrand {
   final DsBorderWidths borderWidths;
 
   /// The state-layer opacities.
-  final DsOpacities opacities;
+  final DsStateOpacities opacities;
 
   /// The icon sizes.
   final DsIconSizes iconSizes;
+
+  /// Returns a copy of this brand with the given values replaced.
+  ///
+  /// Use this to build a variant of a brand in code, for example in a test
+  /// that changes one group of tokens.
+  ///
+  /// Parameters:
+  /// * [id] - Optional new identifier; defaults to [id].
+  /// * [name] - Optional new display name; defaults to [name].
+  /// * [colors] - Optional new color scales; defaults to [colors].
+  /// * [typography] - Optional new type scale; defaults to [typography].
+  /// * [spacing] - Optional new spacing scale; defaults to [spacing].
+  /// * [radius] - Optional new corner-radius scale; defaults to [radius].
+  /// * [borderWidths] - Optional new border widths; defaults to
+  ///   [borderWidths].
+  /// * [opacities] - Optional new state-layer opacities; defaults to
+  ///   [opacities].
+  /// * [iconSizes] - Optional new icon sizes; defaults to [iconSizes].
+  ///
+  /// Returns a new brand. A copy with a changed value keeps the same [id]
+  /// unless [id] is passed, so give a variant its own id when an app loads
+  /// both.
+  DsBrand copyWith({
+    String? id,
+    String? name,
+    DsBrandColors? colors,
+    DsBrandTypography? typography,
+    DsSpacing? spacing,
+    DsRadius? radius,
+    DsBorderWidths? borderWidths,
+    DsStateOpacities? opacities,
+    DsIconSizes? iconSizes,
+  }) => DsBrand(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    colors: colors ?? this.colors,
+    typography: typography ?? this.typography,
+    spacing: spacing ?? this.spacing,
+    radius: radius ?? this.radius,
+    borderWidths: borderWidths ?? this.borderWidths,
+    opacities: opacities ?? this.opacities,
+    iconSizes: iconSizes ?? this.iconSizes,
+  );
 
   @override
   bool operator ==(Object other) =>

@@ -1,6 +1,6 @@
 // Feature: The contrast gate checks every semantic color pair of a brand in
 // both modes, and reports every failing pair with its mode, roles, ratio,
-// and required ratio (data-model.md, Contrast gate pairs).
+// and required ratio.
 import 'dart:io';
 
 import 'package:design_system/design_system.dart';
@@ -11,8 +11,8 @@ import '../support/ds_test_brands.dart';
 
 /// Brands and the pair table the tests below use.
 abstract final class _GateFixtures {
-  /// The pair table of data-model.md: each foreground, its backgrounds, and
-  /// the minimum ratio.
+  /// The expected pair table: each foreground, its backgrounds, and the
+  /// minimum ratio.
   static const List<(DsColorRole, List<DsColorRole>, double)> pairs = [
     (
       DsColorRole.textPrimary,
@@ -21,7 +21,7 @@ abstract final class _GateFixtures {
     ),
     (
       DsColorRole.textSecondary,
-      [DsColorRole.background, DsColorRole.surface],
+      [DsColorRole.background, DsColorRole.surface, DsColorRole.surfaceVariant],
       4.5,
     ),
     (
@@ -37,26 +37,43 @@ abstract final class _GateFixtures {
     (DsColorRole.infoForeground, [DsColorRole.infoBackground], 4.5),
     (DsColorRole.successForeground, [DsColorRole.successBackground], 4.5),
     (DsColorRole.warningForeground, [DsColorRole.warningBackground], 4.5),
-    (DsColorRole.errorForeground, [DsColorRole.errorBackground], 4.5),
-    (DsColorRole.focus, [DsColorRole.background, DsColorRole.surface], 3.0),
+    (
+      DsColorRole.errorForeground,
+      [
+        DsColorRole.errorBackground,
+        DsColorRole.background,
+        DsColorRole.surface,
+      ],
+      4.5,
+    ),
+    (
+      DsColorRole.focus,
+      [
+        DsColorRole.background,
+        DsColorRole.surface,
+        DsColorRole.infoBackground,
+        DsColorRole.successBackground,
+        DsColorRole.warningBackground,
+        DsColorRole.errorBackground,
+      ],
+      3.0,
+    ),
   ];
 
   /// The pale fixture: the white label with a pale brand 600.
-  static DsBrand get pale => _GateFixtures.parse(
-    File('test/contrast/fixtures/pale_brand.json').readAsStringSync(),
-  );
+  static DsBrand get pale =>
+      _GateFixtures.parse(File('test/fixtures/pale.json').readAsStringSync());
 
   /// A brand whose every color is the same gray, so every pair measures
   /// 1.00 and fails.
   static DsBrand get flat {
     const gray = Color(0xFF808080);
-    const status = DsStatusScale(
+    const status = DsFeedbackScale(
       shade100: gray,
       shade500: gray,
       shade700: gray,
     );
-    const base = DsBrand.whiteLabel;
-    return DsBrand(
+    return DsBrand.whiteLabel.copyWith(
       id: 'flat',
       name: 'Flat',
       colors: const DsBrandColors(
@@ -90,12 +107,6 @@ abstract final class _GateFixtures {
         error: status,
         info: status,
       ),
-      typography: base.typography,
-      spacing: base.spacing,
-      radius: base.radius,
-      borderWidths: base.borderWidths,
-      opacities: base.opacities,
-      iconSizes: base.iconSizes,
     );
   }
 
@@ -170,6 +181,20 @@ void main() {
         (Brightness.light, DsColorRole.actionPrimary, DsColorRole.surface, 4.5),
         (Brightness.light, DsColorRole.focus, DsColorRole.background, 3.0),
         (Brightness.light, DsColorRole.focus, DsColorRole.surface, 3.0),
+        (Brightness.light, DsColorRole.focus, DsColorRole.infoBackground, 3.0),
+        (
+          Brightness.light,
+          DsColorRole.focus,
+          DsColorRole.successBackground,
+          3.0,
+        ),
+        (
+          Brightness.light,
+          DsColorRole.focus,
+          DsColorRole.warningBackground,
+          3.0,
+        ),
+        (Brightness.light, DsColorRole.focus, DsColorRole.errorBackground, 3.0),
       ]);
       for (final violation in report.violations) {
         expect(violation.ratio, lessThan(violation.requiredRatio));

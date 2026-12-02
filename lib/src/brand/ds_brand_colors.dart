@@ -4,7 +4,7 @@ library;
 
 import 'package:flutter/foundation.dart';
 
-import 'ds_color_scale.dart';
+import 'ds_color_scales.dart';
 
 /// Value that holds every color scale of a brand: its primitive colors.
 ///
@@ -50,16 +50,43 @@ final class DsBrandColors {
   final DsNeutralScale neutral;
 
   /// The scale of success messages.
-  final DsStatusScale success;
+  final DsFeedbackScale success;
 
   /// The scale of warning messages.
-  final DsStatusScale warning;
+  final DsFeedbackScale warning;
 
   /// The scale of error messages.
-  final DsStatusScale error;
+  final DsFeedbackScale error;
 
   /// The scale of information messages.
-  final DsStatusScale info;
+  final DsFeedbackScale info;
+
+  /// Returns a copy of these scales with the given scales replaced.
+  ///
+  /// Parameters:
+  /// * [brand] - Optional new main scale; defaults to [brand].
+  /// * [neutral] - Optional new neutral scale; defaults to [neutral].
+  /// * [success] - Optional new success scale; defaults to [success].
+  /// * [warning] - Optional new warning scale; defaults to [warning].
+  /// * [error] - Optional new error scale; defaults to [error].
+  /// * [info] - Optional new information scale; defaults to [info].
+  ///
+  /// Returns new color scales.
+  DsBrandColors copyWith({
+    DsBrandScale? brand,
+    DsNeutralScale? neutral,
+    DsFeedbackScale? success,
+    DsFeedbackScale? warning,
+    DsFeedbackScale? error,
+    DsFeedbackScale? info,
+  }) => DsBrandColors(
+    brand: brand ?? this.brand,
+    neutral: neutral ?? this.neutral,
+    success: success ?? this.success,
+    warning: warning ?? this.warning,
+    error: error ?? this.error,
+    info: info ?? this.info,
+  );
 
   @override
   bool operator ==(Object other) =>

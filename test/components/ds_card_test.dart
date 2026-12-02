@@ -1,7 +1,5 @@
 // Feature: DsCard groups padded content and, when tappable, is one labeled
-// target
-// (contracts/design-system.md, D1–D4; data-model.md Design System row
-// "Molecules").
+// target.
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -63,7 +61,7 @@ void main() {
       expect(find.bySemanticsLabel('Savings account'), findsOneWidget);
     });
 
-    testWidgets('When padding is null, '
+    testWidgets('When no padding step is given, '
         'Then the content is inset by the brand md spacing on every side', (
       tester,
     ) async {
@@ -84,16 +82,13 @@ void main() {
       );
     });
 
-    testWidgets('When padding is set, '
-        'Then the content is inset by that padding instead', (tester) async {
+    testWidgets('When a padding step is set, '
+        'Then the content is inset by that step on every side', (tester) async {
       // Given
       final spacing = DsBrand.whiteLabel.spacing;
-      final card = DsCard(
-        padding: spacing.symmetric(
-          horizontal: DsSpacingStep.xl,
-          vertical: DsSpacingStep.xs,
-        ),
-        child: const Text('Checking account', key: _contentKey),
+      const card = DsCard(
+        padding: DsSpacingStep.xl,
+        child: Text('Checking account', key: _contentKey),
       );
 
       // When
@@ -103,9 +98,9 @@ void main() {
       _CardInsets.expectInsets(
         tester,
         left: spacing.xl,
-        top: spacing.xs,
+        top: spacing.xl,
         right: spacing.xl,
-        bottom: spacing.xs,
+        bottom: spacing.xl,
       );
     });
 

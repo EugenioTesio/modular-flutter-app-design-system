@@ -50,7 +50,7 @@ final class DsAvoidPrimitiveColor extends AnalysisRule {
   }
 }
 
-class _Visitor extends SimpleAstVisitor<void> {
+final class _Visitor extends SimpleAstVisitor<void> {
   _Visitor(this.rule);
 
   final DsAvoidPrimitiveColor rule;

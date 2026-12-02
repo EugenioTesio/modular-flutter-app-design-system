@@ -1,12 +1,14 @@
-/// @docImport '../../tokens/ds_colors.dart';
 /// @docImport '../../qa/ds_qa_identifiers.dart';
+/// @docImport '../../tokens/ds_colors.dart';
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../catalog/ds_component_info.dart';
 import '../../guidelines/ds_guidelines_frame.dart';
 import '../../qa/ds_qa_semantics.dart';
+import '../../theme/ds_component_themes.dart';
 import '../../theme/ds_theme_context.dart';
 
 /// Widget that lets the user enter text: the design system's text field.
@@ -25,6 +27,10 @@ import '../../theme/ds_theme_context.dart';
 /// * When [enabled] is false, the field ignores taps and uses
 ///   [DsColors.actionDisabled] and [DsColors.textDisabled].
 /// * A focused field shows a border in [DsColors.focus].
+/// * When [obscureText] is true, autocorrect and suggestions are off unless
+///   [autocorrect] or [enableSuggestions] turns them back on, so the
+///   keyboard doesn't learn the hidden text.
+/// * With [maxLength], a counter below the field uses the helper style.
 ///
 /// **Status**: stable.
 ///
@@ -46,7 +52,8 @@ final class DsTextField extends StatelessWidget {
   ///   Localize it.
   /// * [controller] - Optional controller that holds the text. When null,
   ///   the field keeps its own text.
-  /// * [hint] - Optional example shown while the field is empty.
+  /// * [hintText] - Optional example shown while the field is empty.
+  /// * [hint] - Former name of [hintText]; pass one or the other.
   /// * [helperText] - Optional guidance shown below the field.
   /// * [errorText] - Optional error message. When not null, it replaces
   ///   [helperText] and shows the error state.
@@ -60,6 +67,21 @@ final class DsTextField extends StatelessWidget {
   /// * [onChanged] - Optional callback with the text after each edit.
   /// * [onSubmitted] - Optional callback with the text when the user submits
   ///   from the keyboard.
+  /// * [focusNode] - Optional focus node, to move focus to the field or
+  ///   listen for it. When null, the field keeps its own.
+  /// * [autofillHints] - Optional hints that let the platform fill the field,
+  ///   such as [AutofillHints.email]. Set them on every field that asks for
+  ///   the user's own data, so it can be filled for them.
+  /// * [inputFormatters] - Optional formatters that limit or change what is
+  ///   typed, such as [FilteringTextInputFormatter.digitsOnly].
+  /// * [maxLength] - Optional largest number of characters. When set, the
+  ///   field shows a counter below it.
+  /// * [textCapitalization] - Which letters the keyboard capitalizes.
+  ///   Defaults to [TextCapitalization.none].
+  /// * [autocorrect] - Optional choice of whether the keyboard corrects
+  ///   spelling. Null means on, except when [obscureText] is true.
+  /// * [enableSuggestions] - Optional choice of whether the keyboard
+  ///   suggests words. Null means on, except when [obscureText] is true.
   /// * [qaIdentifier] - Optional identifier that UI automation finds the
   ///   field by. It is exposed only in builds made with the QA switch
   ///   ([DsQaIdentifiers.enabled]), and never changes what screen readers
@@ -68,7 +90,8 @@ final class DsTextField extends StatelessWidget {
     super.key,
     required this.label,
     this.controller,
-    this.hint,
+    String? hintText,
+    @Deprecated('Use hintText. Removed in 0.5.0.') String? hint,
     this.helperText,
     this.errorText,
     this.obscureText = false,
@@ -77,8 +100,19 @@ final class DsTextField extends StatelessWidget {
     this.textInputAction,
     this.onChanged,
     this.onSubmitted,
+    this.focusNode,
+    this.autofillHints,
+    this.inputFormatters,
+    this.maxLength,
+    this.textCapitalization = TextCapitalization.none,
+    this.autocorrect,
+    this.enableSuggestions,
     this.qaIdentifier,
-  });
+  }) : assert(
+         hintText == null || hint == null,
+         'Pass hintText or the deprecated hint, not both.',
+       ),
+       hintText = hintText ?? hint;
 
   /// Metadata of this component: atom, stable since 0.1.0.
   static const DsComponentInfo info = DsComponentInfo(
@@ -95,7 +129,11 @@ final class DsTextField extends StatelessWidget {
   final TextEditingController? controller;
 
   /// Optional example shown while the field is empty.
-  final String? hint;
+  final String? hintText;
+
+  /// Former name of [hintText].
+  @Deprecated('Use hintText. Removed in 0.5.0.')
+  String? get hint => hintText;
 
   /// Optional guidance shown below the field.
   final String? helperText;
@@ -122,6 +160,29 @@ final class DsTextField extends StatelessWidget {
   /// keyboard.
   final ValueChanged<String>? onSubmitted;
 
+  /// Optional focus node of the field.
+  final FocusNode? focusNode;
+
+  /// Optional hints that let the platform fill the field.
+  final Iterable<String>? autofillHints;
+
+  /// Optional formatters that limit or change what is typed.
+  final List<TextInputFormatter>? inputFormatters;
+
+  /// Optional largest number of characters, shown with a counter.
+  final int? maxLength;
+
+  /// Which letters the keyboard capitalizes.
+  final TextCapitalization textCapitalization;
+
+  /// Optional choice of whether the keyboard corrects spelling; null means
+  /// on, except for obscured text.
+  final bool? autocorrect;
+
+  /// Optional choice of whether the keyboard suggests words; null means on,
+  /// except for obscured text.
+  final bool? enableSuggestions;
+
   /// Optional identifier that UI automation finds the field by; exposed
   /// only in builds made with the QA switch.
   final String? qaIdentifier;
@@ -129,15 +190,11 @@ final class DsTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.dsColors;
-    final typography = context.dsTypography;
     final textColor = enabled ? colors.textPrimary : colors.textDisabled;
-    final supportColor = enabled ? colors.textSecondary : colors.textDisabled;
-    final radius = BorderRadius.circular(context.dsRadius.md);
-    final thin = context.dsBorderWidths.thin;
-    final thick = context.dsBorderWidths.thick;
-    OutlineInputBorder outline(Color color, double width) => OutlineInputBorder(
-      borderRadius: radius,
-      borderSide: BorderSide(color: color, width: width),
+    final decoration = DsComponentThemes.inputDecoration(
+      context.dsTokens,
+      enabled: enabled,
+      hasError: errorText != null,
     );
 
     final field = TextField(
@@ -148,30 +205,23 @@ final class DsTextField extends StatelessWidget {
       textInputAction: textInputAction,
       onChanged: onChanged,
       onSubmitted: onSubmitted,
+      focusNode: focusNode,
+      autofillHints: autofillHints,
+      inputFormatters: inputFormatters,
+      maxLength: maxLength,
+      textCapitalization: textCapitalization,
+      autocorrect: autocorrect ?? !obscureText,
+      enableSuggestions: enableSuggestions ?? !obscureText,
       cursorColor: colors.focus,
-      style: typography.body.copyWith(color: textColor),
+      style: context.dsTypography.body.copyWith(color: textColor),
       decoration: InputDecoration(
         labelText: label,
-        hintText: hint,
+        hintText: hintText,
         helperText: helperText,
         errorText: errorText,
         helperMaxLines: 3,
         errorMaxLines: 3,
-        filled: true,
-        fillColor: enabled ? colors.surface : colors.actionDisabled,
-        labelStyle: typography.body.copyWith(color: supportColor),
-        floatingLabelStyle: typography.label.copyWith(
-          color: errorText != null ? colors.errorForeground : textColor,
-        ),
-        hintStyle: typography.body.copyWith(color: supportColor),
-        helperStyle: typography.caption.copyWith(color: supportColor),
-        errorStyle: typography.caption.copyWith(color: colors.errorForeground),
-        enabledBorder: outline(colors.textSecondary, thin),
-        focusedBorder: outline(colors.focus, thick),
-        errorBorder: outline(colors.errorForeground, thin),
-        focusedErrorBorder: outline(colors.errorForeground, thick),
-        disabledBorder: outline(colors.actionDisabled, thin),
-      ),
+      ).applyDefaults(decoration),
     );
     return DsGuidelinesFrame(
       level: DsTextField.info.level,

@@ -82,10 +82,8 @@ void main() {
       // Then
       final gapFinder = find.byType(DsGap);
       expect(tester.getSize(gapFinder), sizeOff);
-      final tint = _GuidelinesHarness.tintOf(tester, gapFinder);
-      expect(tint, isNotNull);
       expect(
-        (Canvas canvas) => tint!.paint(canvas, sizeOff),
+        gapFinder,
         paints..rect(
           rect: Offset.zero & sizeOff,
           color: DsGuidelinesColors.gapTint,
@@ -98,8 +96,10 @@ void main() {
       // Given
       const emptyState = DsEmptyState(
         title: 'No transfers yet',
-        actionLabel: 'New transfer',
-        onAction: _GuidelinesHarness.noop,
+        action: DsButton(
+          label: 'New transfer',
+          onPressed: _GuidelinesHarness.noop,
+        ),
       );
 
       // When
@@ -157,7 +157,7 @@ void main() {
     }
 
     testWidgets('When a DsGap renders with no DsGuidelines, Then it is not '
-        'tinted and builds only its box', (tester) async {
+        'tinted and builds one leaf box', (tester) async {
       // Given
       const gap = DsGap(DsSpacingStep.lg);
 
@@ -167,9 +167,14 @@ void main() {
       // Then
       final gapElement = tester.element(find.byType(DsGap));
       expect(
-        _GuidelinesHarness.onlyChildOf(gapElement).widget,
-        isA<SizedBox>(),
+        _GuidelinesHarness.onlyChildOf(gapElement).renderObject,
+        isA<RenderBox>().having(
+          (box) => box.debugDescribeChildren(),
+          'children',
+          isEmpty,
+        ),
       );
+      expect(find.byType(DsGap), paintsNothing);
     }, skip: skipWhenBuildEnabled);
 
     testWidgets('When a DsGap renders under DsGuidelines(enabled: false), '
@@ -181,7 +186,7 @@ void main() {
       await _GuidelinesHarness.pumpCase(tester, gap, guidelines: false);
 
       // Then
-      expect(_GuidelinesHarness.tintOf(tester, find.byType(DsGap)), isNull);
+      expect(find.byType(DsGap), paintsNothing);
     }, skip: skipWhenBuildEnabled);
   });
 
@@ -393,13 +398,6 @@ abstract final class _GuidelinesHarness {
         find.descendant(of: frame, matching: find.byType(CustomPaint)).first,
       )
       .foregroundPainter;
-
-  /// Returns the tint painter of [gap], or null when it paints none.
-  static CustomPainter? tintOf(WidgetTester tester, Finder gap) => tester
-      .widget<CustomPaint>(
-        find.descendant(of: gap, matching: find.byType(CustomPaint)).first,
-      )
-      .painter;
 
   /// Returns every laid-out box in the app, with its size and position on
   /// screen, in tree order.

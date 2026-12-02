@@ -68,7 +68,7 @@ final class DsComponentCases {
       'labeled': () => const DsTextField(label: 'Email'),
       'showing a hint and helper text': () => const DsTextField(
         label: 'Email',
-        hint: 'name@example.com',
+        hintText: 'name@example.com',
         helperText: 'We send the receipt to this address.',
       ),
       'showing an error': () => const DsTextField(
@@ -76,6 +76,9 @@ final class DsComponentCases {
         errorText: 'Enter an amount greater than zero.',
       ),
       'disabled': () => const DsTextField(label: 'Email', enabled: false),
+      'obscured': () => const DsTextField(label: 'Password', obscureText: true),
+      'showing a character counter': () =>
+          const DsTextField(label: 'Reference', maxLength: 20),
     },
   );
 
@@ -88,11 +91,9 @@ final class DsComponentCases {
     states: {
       'spinning': () =>
           const DsLoadingIndicator(semanticsLabel: 'Loading accounts'),
-      'spinning at the large icon size': () => Builder(
-        builder: (context) => DsLoadingIndicator(
-          semanticsLabel: 'Loading accounts',
-          size: context.dsIconSizes.lg,
-        ),
+      'spinning at the large icon size': () => const DsLoadingIndicator(
+        semanticsLabel: 'Loading accounts',
+        size: DsIconSizeStep.lg,
       ),
     },
   );
@@ -103,10 +104,10 @@ final class DsComponentCases {
     goldenSurfaceSize: const Size(360, 200),
     states: {
       'static': () => const DsCard(child: Text('Checking account')),
-      'tappable with a label': () => DsCard(
+      'tappable with a label': () => const DsCard(
         onTap: DsComponentCases._noop,
         semanticsLabel: 'Checking account, balance 1,250',
-        child: const Text('Checking account'),
+        child: Text('Checking account'),
       ),
       'tappable without a label': () => const DsCard(
         onTap: DsComponentCases._noop,
@@ -136,14 +137,17 @@ final class DsComponentCases {
     info: DsInlineMessage.info,
     goldenSurfaceSize: const Size(360, 280),
     states: {
-      for (final tone in DsMessageTone.values)
+      for (final tone in DsFeedbackTone.values)
         'in the ${tone.name} tone with a title and an action': () =>
             DsInlineMessage(
               tone: tone,
               title: 'Balance unavailable',
               message: 'Check your connection and try again in a minute.',
-              actionLabel: 'Retry',
-              onAction: DsComponentCases._noop,
+              action: const DsButton(
+                label: 'Retry',
+                variant: DsButtonVariant.tertiary,
+                onPressed: DsComponentCases._noop,
+              ),
             ),
       'a message only': () =>
           const DsInlineMessage(message: 'Transfers made today appear here.'),
@@ -164,8 +168,10 @@ final class DsComponentCases {
         icon: Icons.receipt_long,
         title: 'No transfers yet',
         message: 'Transfers you make appear here.',
-        actionLabel: 'New transfer',
-        onAction: DsComponentCases._noop,
+        action: DsButton(
+          label: 'New transfer',
+          onPressed: DsComponentCases._noop,
+        ),
       ),
     },
   );

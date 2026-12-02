@@ -1,6 +1,5 @@
 // Feature: ds_avoid_literal_component_value reports literal icon sizes,
-// border widths, and opacities in design system components only
-// (contracts/lint-rules.md).
+// border widths, and opacities in design system components only.
 import 'package:design_system_lints/src/rules/ds_avoid_literal_component_value.dart';
 import 'package:test/test.dart';
 

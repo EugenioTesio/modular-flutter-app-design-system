@@ -1,5 +1,4 @@
-// Feature: DsListTile shows one accessible list row (contracts/
-// design-system.md, D1–D4; data-model.md Design System row "Molecules").
+// Feature: DsListTile shows one accessible list row.
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

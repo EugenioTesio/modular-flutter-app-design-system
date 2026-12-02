@@ -1,15 +1,15 @@
-// Feature: The App Shell brands the whole app from a brand file, and replacing
+// Feature: An app brands itself from a brand file at its root, and replacing
 // the brand at runtime updates every component on the next frame, with no
 // animation and no lost state.
 import 'package:design_system/design_system.dart';
-import 'package:design_system/src/theme/ds_debug_warnings.dart';
+import 'package:design_system/src/debug/ds_debug_warnings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../brand/impl/brand_file_fixtures.dart';
+import '../fixtures/brand_file_fixtures.dart';
 
 DsBrand _forest() => switch (const DsW3cBrandParser().parseMap(
-  BrandFileFixtures.read('sample_forest.json'),
+  BrandFileFixtures.read('forest.json'),
 )) {
   DsBrandParseSuccess(:final brand) => brand,
   DsBrandParseFailure(:final exceptions) => throw StateError(
@@ -67,7 +67,7 @@ void main() {
 
   setUp(DsDebugWarnings.debugReset);
 
-  group('Given the App Shell placed the Forest brand from its file', () {
+  group('Given the app placed the Forest brand from its file', () {
     testWidgets('When the screen renders, '
         'Then every component uses Forest tokens', (tester) async {
       // Given / When
@@ -75,7 +75,7 @@ void main() {
 
       // Then
       expect(_buttonFill(tester), forest.colors.brand.shade600);
-      expect(tester.getSize(find.byType(DsGap)), const Size(20, 20));
+      expect(tester.getSize(find.byType(DsGap)).height, 20);
       final cardText = tester.getTopLeft(find.text('Card'));
       final card = tester.getTopLeft(find.byType(DsCard));
       expect(cardText - card, const Offset(20, 20));
@@ -129,7 +129,7 @@ void main() {
       expect(forest.typography.body.fontFamily, 'Forest Sans');
       // The golden tests register Roboto as "Forest Sans", so this test
       // renames the family to one that no test registers.
-      final file = BrandFileFixtures.read('sample_forest.json');
+      final file = BrandFileFixtures.read('forest.json');
       BrandFileFixtures.setValue(file, 'font.family.base', [
         'Unbundled Forest Sans',
         'system-ui',

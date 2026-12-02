@@ -1,6 +1,4 @@
-// Feature: DsEmptyState explains an empty area, with or without an action
-// (contracts/design-system.md, D1–D4; data-model.md Design System row
-// "Molecules").
+// Feature: DsEmptyState explains an empty area, with or without an action.
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,7 +25,7 @@ void main() {
     });
 
     testWidgets('When its action is tapped, '
-        'Then onAction runs and the title is a heading', (tester) async {
+        'Then the action runs and the title is a heading', (tester) async {
       // Given
       var taps = 0;
       await DsA11yHarness.pump(
@@ -35,8 +33,7 @@ void main() {
         DsEmptyState(
           title: 'No transfers yet',
           icon: Icons.receipt_long,
-          actionLabel: 'New transfer',
-          onAction: () => taps++,
+          action: DsButton(label: 'New transfer', onPressed: () => taps++),
         ),
         theme: DsTheme.light(),
       );
@@ -56,6 +53,34 @@ void main() {
         isTrue,
       );
       semantics.dispose();
+    });
+  });
+
+  group('Given a DsEmptyState built with the deprecated action label', () {
+    testWidgets('When its action is tapped, '
+        'Then a primary button runs onAction', (tester) async {
+      // Given
+      var taps = 0;
+      await DsA11yHarness.pump(
+        tester,
+        DsEmptyState(
+          title: 'No transfers yet',
+          // ignore: deprecated_member_use_from_same_package
+          actionLabel: 'New transfer',
+          // ignore: deprecated_member_use_from_same_package
+          onAction: () => taps++,
+        ),
+        theme: DsTheme.light(),
+      );
+
+      // When
+      await tester.tap(find.text('New transfer'));
+      await tester.pump();
+
+      // Then
+      expect(taps, 1);
+      final button = tester.widget<DsButton>(find.byType(DsButton));
+      expect(button.variant, DsButtonVariant.primary);
     });
   });
 }

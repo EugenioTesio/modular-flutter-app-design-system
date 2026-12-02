@@ -2,53 +2,8 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-/// One file of the brands folder, with the brand it describes or the
-/// exceptions that rejected it.
-@immutable
-final class WidgetbookBrandFile {
-  /// Creates a brand file entry.
-  const WidgetbookBrandFile({
-    required this.fileName,
-    this.brand,
-    this.exceptions = const [],
-    this.contrast,
-  });
-
-  /// The file's name, such as `sample_forest.json`.
-  final String fileName;
-
-  /// Optional brand the file describes; null when the file is invalid.
-  final DsBrand? brand;
-
-  /// Every exception that rejected the file; empty when it is valid.
-  final List<DsBrandParseException> exceptions;
-
-  /// Optional contrast report of the brand; null when the file is invalid.
-  /// A brand that fails the gate stays selectable.
-  final DsContrastReport? contrast;
-}
-
-/// The brands the Widgetbook offers, and every file it read.
-@immutable
-final class WidgetbookBrands {
-  /// Creates the Widgetbook's brands.
-  const WidgetbookBrands({required this.selectable, required this.files});
-
-  /// Brands the brand switcher lists: the white label first, then every
-  /// valid brand file, sorted by name.
-  final List<DsBrand> selectable;
-
-  /// Every file of the brands folder, valid or not, sorted by file name.
-  final List<WidgetbookBrandFile> files;
-
-  /// Valid brands that fail the contrast gate. They stay selectable, marked
-  /// with a warning.
-  Set<DsBrand> get failingContrast => {
-    for (final file in files)
-      if (file.brand case final brand? when file.contrast?.passed == false)
-        brand,
-  };
-}
+import 'brand_file.dart';
+import 'loaded_brands.dart';
 
 /// Loader of the Widgetbook's `brands/` folder.
 abstract final class BrandFileLoader {
@@ -57,7 +12,7 @@ abstract final class BrandFileLoader {
   /// Reads every `.json` file under `brands/` from [bundle].
   ///
   /// In profile builds it prints how long each file took to parse.
-  static Future<WidgetbookBrands> load(AssetBundle bundle) async {
+  static Future<LoadedBrands> load(AssetBundle bundle) async {
     final manifest = await AssetManifest.loadFromAssetBundle(bundle);
     final paths = manifest.listAssets().where(
       (path) => path.startsWith(_folder) && path.endsWith('.json'),
@@ -79,11 +34,11 @@ abstract final class BrandFileLoader {
   /// * An invalid file never stops the others.
   /// * Each valid brand is checked with [DsContrastGate.check]. A brand that
   ///   fails stays selectable and keeps its report.
-  static WidgetbookBrands fromContents(
+  static LoadedBrands fromContents(
     Map<String, String> contents, {
     bool logParseTimes = false,
   }) {
-    final files = <WidgetbookBrandFile>[];
+    final files = <BrandFile>[];
     final ids = <String>{DsBrand.whiteLabel.id};
     final brands = <DsBrand>[];
     final names = contents.keys.toList()..sort();
@@ -98,7 +53,7 @@ abstract final class BrandFileLoader {
         );
       }
       files.add(switch (result) {
-        DsBrandParseFailure(:final exceptions) => WidgetbookBrandFile(
+        DsBrandParseFailure(:final exceptions) => BrandFile(
           fileName: fileName,
           exceptions: exceptions,
         ),
@@ -111,13 +66,13 @@ abstract final class BrandFileLoader {
       });
     }
     brands.sort((a, b) => a.name.compareTo(b.name));
-    return WidgetbookBrands(
+    return LoadedBrands(
       selectable: [DsBrand.whiteLabel, ...brands],
       files: files,
     );
   }
 
-  static WidgetbookBrandFile _accept(
+  static BrandFile _accept(
     String fileName,
     DsBrand brand,
     Set<String> ids,
@@ -125,7 +80,7 @@ abstract final class BrandFileLoader {
   ) {
     if (brand.id == DsBrand.whiteLabel.id) {
       return brand == DsBrand.whiteLabel
-          ? WidgetbookBrandFile(
+          ? BrandFile(
               fileName: fileName,
               brand: brand,
               contrast: DsContrastGate.check(brand),
@@ -143,22 +98,21 @@ abstract final class BrandFileLoader {
       );
     }
     brands.add(brand);
-    return WidgetbookBrandFile(
+    return BrandFile(
       fileName: fileName,
       brand: brand,
       contrast: DsContrastGate.check(brand),
     );
   }
 
-  static WidgetbookBrandFile _invalid(String fileName, String message) =>
-      WidgetbookBrandFile(
-        fileName: fileName,
-        exceptions: [
-          DsBrandParseException(
-            path: r'$extensions.com.github.eugeniotesio.design_system.id',
-            type: DsBrandParseExceptionType.invalidValue,
-            message: message,
-          ),
-        ],
-      );
+  static BrandFile _invalid(String fileName, String message) => BrandFile(
+    fileName: fileName,
+    exceptions: [
+      DsBrandParseException(
+        path: '${DsW3cBrandParser.metadataPath}.id',
+        type: DsBrandParseExceptionType.invalidValue,
+        message: message,
+      ),
+    ],
+  );
 }

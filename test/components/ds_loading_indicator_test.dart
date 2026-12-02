@@ -1,5 +1,4 @@
-// Feature: DsLoadingIndicator announces what is loading (contracts/
-// design-system.md, D3, D4, and D6; data-model.md Design System row "Atoms").
+// Feature: DsLoadingIndicator announces what is loading.
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,15 +11,20 @@ void main() {
     DsA11yHarness.describeRules(DsComponentCases.loadingIndicator.states);
 
     testWidgets('When it is built, Then it announces its label, has the '
-        'given size, and uses actionPrimary', (tester) async {
+        "given step's size, and uses actionPrimary", (tester) async {
       // Given
-      final colors = DsTheme.dark().extension<DsTokens>()!.colors;
+      final tokens = DsTheme.dark().extension<DsTokens>()!;
+      final colors = tokens.colors;
+      final large = tokens.iconSizes.lg;
 
       // When
       await DsA11yHarness.pump(
         tester,
         const Center(
-          child: DsLoadingIndicator(semanticsLabel: 'Loading', size: 40),
+          child: DsLoadingIndicator(
+            semanticsLabel: 'Loading',
+            size: DsIconSizeStep.lg,
+          ),
         ),
         theme: DsTheme.dark(),
       );
@@ -29,12 +33,30 @@ void main() {
       expect(find.bySemanticsLabel('Loading'), findsOneWidget);
       expect(
         tester.getSize(find.byType(DsLoadingIndicator)),
-        const Size(40, 40),
+        Size(large, large),
       );
       final spinner = tester.widget<CircularProgressIndicator>(
         find.byType(CircularProgressIndicator),
       );
       expect(spinner.color, colors.actionPrimary);
+    });
+
+    testWidgets('When no size is given, '
+        'Then it has the brand md icon size', (tester) async {
+      // Given
+      const indicator = Center(
+        child: DsLoadingIndicator(semanticsLabel: 'Loading'),
+      );
+
+      // When
+      await DsA11yHarness.pump(tester, indicator, theme: DsTheme.light());
+
+      // Then
+      final medium = DsBrand.whiteLabel.iconSizes.md;
+      expect(
+        tester.getSize(find.byType(DsLoadingIndicator)),
+        Size(medium, medium),
+      );
     });
   });
 }

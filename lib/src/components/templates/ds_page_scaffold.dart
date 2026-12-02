@@ -1,14 +1,16 @@
-/// @docImport '../../tokens/ds_colors.dart';
 /// @docImport '../../qa/ds_qa_identifiers.dart';
+/// @docImport '../../theme/ds_theme.dart';
+/// @docImport '../../tokens/ds_colors.dart';
 library;
 
 import 'package:flutter/material.dart';
 
+import '../../brand/ds_spacing.dart';
 import '../../catalog/ds_component_info.dart';
 import '../../guidelines/ds_guidelines_frame.dart';
 import '../../qa/ds_qa_semantics.dart';
+import '../../theme/ds_component_themes.dart';
 import '../../theme/ds_theme_context.dart';
-import '../../tokens/ds_spacing.dart';
 import '../atoms/ds_button.dart';
 
 /// Widget that lays out a whole screen: a title bar, a padded body, and an
@@ -18,7 +20,7 @@ import '../atoms/ds_button.dart';
 /// one structure, padding, and back behavior.
 ///
 /// This is **not** a navigation shell: tabs or a side menu shared by several
-/// screens belong in a route group's layout.
+/// screens belong in the app's own layout around those screens.
 ///
 /// Built-in:
 /// * The page uses [DsColors.background], and the title bar shows [title]
@@ -26,7 +28,9 @@ import '../atoms/ds_button.dart';
 /// * The [body] sits inside the safe area, padded by [DsSpacing.md] on every
 ///   side. Make it scrollable when it can be taller than the screen.
 /// * The [primaryAction] is pinned at the bottom, inside the safe area, and
-///   stretched to the full width, whatever its own `expand` setting.
+///   stretched to the full width, whatever its own [DsButton.expand].
+/// * The title bar is flat, on [DsColors.background], with the title in the
+///   brand's title type role, the same style [DsTheme] gives every app bar.
 /// * Back: when [onBack] is set, the title bar shows a back button that calls
 ///   it. Otherwise the platform behavior applies: a back button appears when
 ///   the route can be popped.
@@ -97,19 +101,18 @@ final class DsPageScaffold extends StatelessWidget {
     final spacing = context.dsSpacing;
     final onBack = this.onBack;
     final primaryAction = this.primaryAction;
+    final appBar = DsComponentThemes.appBar(context.dsTokens);
     final page = Scaffold(
       backgroundColor: colors.background,
       appBar: AppBar(
         title: Text(title),
         leading: onBack == null ? null : BackButton(onPressed: onBack),
-        backgroundColor: colors.background,
-        foregroundColor: colors.textPrimary,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        titleTextStyle: context.dsTypography.title.copyWith(
-          color: colors.textPrimary,
-        ),
+        backgroundColor: appBar.backgroundColor,
+        foregroundColor: appBar.foregroundColor,
+        surfaceTintColor: appBar.surfaceTintColor,
+        elevation: appBar.elevation,
+        scrolledUnderElevation: appBar.scrolledUnderElevation,
+        titleTextStyle: appBar.titleTextStyle,
       ),
       body: SafeArea(
         child: Padding(padding: spacing.all(DsSpacingStep.md), child: body),
