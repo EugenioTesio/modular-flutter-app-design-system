@@ -29,6 +29,11 @@ semantic versioning.
   `Row`, `Column`, or other `Flex`: a gap in a `Column` is as tall as its
   step and has no width, so it never widens the column. Elsewhere it is
   still a square. The guidelines tint is still a square of the step.
+- The Widgetbook's classes drop the `Ds` prefix, which is for package API
+  (`BrandAddon`, `GuidelinesAddon`, `WidgetbookApp`, `BrandFile`,
+  `LoadedBrands`), and each file is named after its main class. Its use
+  cases are keyed by `DsComponentInfo`, so a misspelled component no
+  longer compiles.
 - The package, `widgetbook/`, and `lints/` share one set of analysis
   options (`analysis_options_shared.yaml`), with sorted directives, final
   locals, and single quotes everywhere. `dart_test.yaml` declares the
@@ -57,6 +62,10 @@ semantic versioning.
 
 ### Fixed
 
+- `dart analyze` run inside `widgetbook/` or `lints/` found nothing,
+  because the root analysis options excluded both folders and the pub
+  workspace applied that exclude to them too. The root no longer excludes
+  them; each keeps its own options, and the root run now covers all three.
 - `DsBrandParseFailure.exceptions` is now ordered by path, then by type, as
   documented. It used to be ordered by path only, so two problems on the
   same token could come in either order.

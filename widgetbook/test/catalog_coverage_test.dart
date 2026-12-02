@@ -3,7 +3,7 @@
 import 'dart:io';
 
 import 'package:design_system/design_system.dart';
-import 'package:design_system_widgetbook/addons/ds_brand_addon.dart';
+import 'package:design_system_widgetbook/addons/brand_addon.dart';
 import 'package:design_system_widgetbook/brand_files/brand_file_loader.dart';
 import 'package:design_system_widgetbook/brand_files/brand_file_use_cases.dart';
 import 'package:design_system_widgetbook/catalog/catalog_directory.dart';
@@ -43,7 +43,7 @@ void main() {
     test('When a component has no use cases, '
         'Then the check names that component', () {
       // Given
-      final incomplete = {...ComponentUseCases.all}..remove('DsCard');
+      final incomplete = {...ComponentUseCases.all}..remove(DsCard.info);
 
       // When
       final missing = CatalogDirectory.missingComponents(
@@ -120,8 +120,7 @@ void main() {
       'gate', () {
     final files = {
       ..._repositoryFiles(),
-      'pale.json': File('../test/fixtures/pale.json')
-          .readAsStringSync(),
+      'pale.json': File('../test/fixtures/pale.json').readAsStringSync(),
     };
 
     test('When the Widgetbook loads it, '
@@ -130,7 +129,7 @@ void main() {
       final brands = BrandFileLoader.fromContents(files);
 
       // When
-      final addon = DsBrandAddon(
+      final addon = BrandAddon(
         brands.selectable,
         failingContrast: brands.failingContrast,
       );
@@ -238,7 +237,7 @@ void main() {
       final brands = BrandFileLoader.fromContents(_repositoryFiles());
 
       // When
-      await tester.pumpWidget(DsWidgetbook(brands: brands));
+      await tester.pumpWidget(WidgetbookApp(brands: brands));
       await tester.pumpAndSettle();
 
       // Then

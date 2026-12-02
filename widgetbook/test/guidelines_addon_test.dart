@@ -1,7 +1,7 @@
 // Feature: The Widgetbook's Guidelines toggle turns the developer guidelines
 // overlay on and off for the use case, and starts off.
 import 'package:design_system/design_system.dart';
-import 'package:design_system_widgetbook/addons/ds_guidelines_addon.dart';
+import 'package:design_system_widgetbook/addons/guidelines_addon.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -11,7 +11,7 @@ void main() {
     test('When its field is read, Then it is a "guidelines" toggle that '
         'starts off', () {
       // Given
-      final addon = DsGuidelinesAddon();
+      final addon = GuidelinesAddon();
 
       // When
       final field = addon.fields.single;
@@ -31,7 +31,7 @@ void main() {
         tester,
       ) async {
         // Given
-        final addon = DsGuidelinesAddon();
+        final addon = GuidelinesAddon();
         late bool enabled;
         final useCase = Builder(
           builder: (context) {

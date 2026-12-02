@@ -8,9 +8,9 @@ import 'package:widgetbook/widgetbook.dart';
 /// places, so reviewers see each component outlined in its level's color and
 /// its gaps tinted. The toggle starts off, and has no effect in a release
 /// build, where the overlay never shows.
-final class DsGuidelinesAddon extends WidgetbookAddon<bool> {
+final class GuidelinesAddon extends WidgetbookAddon<bool> {
   /// Creates a guidelines addon.
-  DsGuidelinesAddon() : super(name: 'Guidelines');
+  GuidelinesAddon() : super(name: 'Guidelines');
 
   @override
   List<Field> get fields => [

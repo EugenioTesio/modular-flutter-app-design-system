@@ -5,11 +5,10 @@ include:
   - analysis_options_shared.yaml
 
 analyzer:
+  # Don't exclude widgetbook/ or lints/: in the pub workspace, an exclude
+  # here also hides their files from `dart analyze` run inside them. Each
+  # has its own analysis_options.yaml, which applies to its files.
   exclude:
-    # The Widgetbook app and the lint plugin are separate projects, analyzed
-    # on their own.
-    - widgetbook/**
-    - lints/**
     - build/**
 
 linter:

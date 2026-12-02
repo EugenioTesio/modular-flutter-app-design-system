@@ -8,13 +8,13 @@ import 'package:widgetbook/widgetbook.dart';
 /// uses for a screen with its own brand, so the Widgetbook exercises the
 /// real nested-brand path. The brightness comes from the theme addon
 /// outside it.
-final class DsBrandAddon extends WidgetbookAddon<DsBrand> {
+final class BrandAddon extends WidgetbookAddon<DsBrand> {
   /// Creates a brand addon.
   ///
   /// [brands] lists the brands to offer, the first one selected.
   /// [failingContrast] holds the brands that fail the contrast gate; they
   /// stay selectable, labelled with a warning.
-  DsBrandAddon(this.brands, {this.failingContrast = const {}})
+  BrandAddon(this.brands, {this.failingContrast = const {}})
     : assert(brands.isNotEmpty, 'The brand addon needs a brand.'),
       super(name: 'Brand');
 
