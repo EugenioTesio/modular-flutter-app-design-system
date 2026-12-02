@@ -3,7 +3,7 @@ description: >-
   Internal Widgetbook of the design system: every component in every brand,
   mode, and viewport. Local use only; never published or hosted.
 publish_to: none
-version: 0.3.0
+version: 0.4.0
 resolution: workspace
 
 environment:

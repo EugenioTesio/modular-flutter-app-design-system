@@ -5,6 +5,16 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-02
+
+Clearer names, shared component styles, and token steps in component APIs.
+**Breaking**: read Migration before upgrading. Renamed APIs keep deprecated
+aliases until 0.5.0.
+
+**Brand-schema versions accepted: 1**
+(`DsW3cBrandParser.supportedSchemaVersions`). Version 1 is unchanged from
+0.3.0: no token path was added, renamed, or removed.
+
 ### Added
 
 - `DsBrand.copyWith`, `DsBrandColors.copyWith`, and `DsTypeStyle.copyWith`,
