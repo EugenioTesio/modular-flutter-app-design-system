@@ -75,7 +75,7 @@ void main() {
 
       // Then
       expect(_buttonFill(tester), forest.colors.brand.shade600);
-      expect(tester.getSize(find.byType(DsGap)), const Size(20, 20));
+      expect(tester.getSize(find.byType(DsGap)).height, 20);
       final cardText = tester.getTopLeft(find.text('Card'));
       final card = tester.getTopLeft(find.byType(DsCard));
       expect(cardText - card, const Offset(20, 20));

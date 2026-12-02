@@ -10,33 +10,36 @@ import '../support/ds_test_brands.dart';
 void main() {
   group('Given the white-label brand', () {
     const brand = DsBrand.whiteLabel;
-    final n = brand.colors.neutral;
-    final b = brand.colors.brand;
-    final s = brand.colors.success;
-    final w = brand.colors.warning;
-    final e = brand.colors.error;
-    final i = brand.colors.info;
+    final neutral = brand.colors.neutral;
+    final brandScale = brand.colors.brand;
+    final success = brand.colors.success;
+    final warning = brand.colors.warning;
+    final error = brand.colors.error;
+    final info = brand.colors.info;
 
     final expected = <DsColorRole, (Color, Color)>{
-      DsColorRole.background: (n.shade50, n.shade900),
-      DsColorRole.surface: (n.shade0, n.shade800),
-      DsColorRole.surfaceVariant: (n.shade100, n.shade700),
-      DsColorRole.border: (n.shade300, n.shade600),
-      DsColorRole.textPrimary: (n.shade900, n.shade50),
-      DsColorRole.textSecondary: (n.shade600, n.shade300),
-      DsColorRole.textDisabled: (n.shade400, n.shade500),
-      DsColorRole.actionPrimary: (b.shade600, b.shade300),
-      DsColorRole.actionPrimaryPressed: (b.shade700, b.shade200),
-      DsColorRole.actionDisabled: (n.shade200, n.shade700),
-      DsColorRole.focus: (b.shade600, b.shade300),
-      DsColorRole.infoBackground: (i.shade100, i.shade700),
-      DsColorRole.infoForeground: (i.shade700, i.shade100),
-      DsColorRole.successBackground: (s.shade100, s.shade700),
-      DsColorRole.successForeground: (s.shade700, s.shade100),
-      DsColorRole.warningBackground: (w.shade100, w.shade700),
-      DsColorRole.warningForeground: (w.shade700, w.shade100),
-      DsColorRole.errorBackground: (e.shade100, e.shade700),
-      DsColorRole.errorForeground: (e.shade700, e.shade100),
+      DsColorRole.background: (neutral.shade50, neutral.shade900),
+      DsColorRole.surface: (neutral.shade0, neutral.shade800),
+      DsColorRole.surfaceVariant: (neutral.shade100, neutral.shade700),
+      DsColorRole.border: (neutral.shade300, neutral.shade600),
+      DsColorRole.textPrimary: (neutral.shade900, neutral.shade50),
+      DsColorRole.textSecondary: (neutral.shade600, neutral.shade300),
+      DsColorRole.textDisabled: (neutral.shade400, neutral.shade500),
+      DsColorRole.actionPrimary: (brandScale.shade600, brandScale.shade300),
+      DsColorRole.actionPrimaryPressed: (
+        brandScale.shade700,
+        brandScale.shade200,
+      ),
+      DsColorRole.actionDisabled: (neutral.shade200, neutral.shade700),
+      DsColorRole.focus: (brandScale.shade600, brandScale.shade300),
+      DsColorRole.infoBackground: (info.shade100, info.shade700),
+      DsColorRole.infoForeground: (info.shade700, info.shade100),
+      DsColorRole.successBackground: (success.shade100, success.shade700),
+      DsColorRole.successForeground: (success.shade700, success.shade100),
+      DsColorRole.warningBackground: (warning.shade100, warning.shade700),
+      DsColorRole.warningForeground: (warning.shade700, warning.shade100),
+      DsColorRole.errorBackground: (error.shade100, error.shade700),
+      DsColorRole.errorForeground: (error.shade700, error.shade100),
     };
 
     for (final MapEntry(key: role, value: (light, dark)) in expected.entries) {
@@ -61,8 +64,8 @@ void main() {
         final dark = DsTokens.resolve(brand, Brightness.dark).colors;
 
         // Then
-        expect(light.textOnAction, n.shade0);
-        expect(dark.textOnAction, n.shade900);
+        expect(light.textOnAction, neutral.shade0);
+        expect(dark.textOnAction, neutral.shade900);
       },
     );
 

@@ -33,7 +33,7 @@ final class DsW3cDesignTokensResolver {
     if (token.type != null) return token.type;
     final value = token.value;
     final match = value is String
-        ? DsW3cDesignTokensReader.alias.firstMatch(value)
+        ? DsW3cDesignTokensReader.aliasPattern.firstMatch(value)
         : null;
     return match == null ? null : _typeOf(match.group(1)!, [...stack, path]);
   }
@@ -68,7 +68,7 @@ final class DsW3cDesignTokensResolver {
 
   Object? _resolveValue(Object? value, String origin, List<String> stack) {
     if (value is String) {
-      final match = DsW3cDesignTokensReader.alias.firstMatch(value);
+      final match = DsW3cDesignTokensReader.aliasPattern.firstMatch(value);
       return match == null
           ? value
           : _resolveToken(match.group(1)!, origin, stack);

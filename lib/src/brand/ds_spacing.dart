@@ -9,7 +9,8 @@ import 'package:flutter/painting.dart';
 /// Value that names one step of the spacing scale.
 ///
 /// Use this to pick a step for [DsSpacing.all], [DsSpacing.symmetric],
-/// [DsSpacing.only], or [DsGap], so the size comes from the nearest brand.
+/// [DsSpacing.only], [DsSpacing.onlyDirectional], or [DsGap], so the size
+/// comes from the nearest brand.
 ///
 /// This is **not** a size in pixels: the size of each step comes from the
 /// brand, through `context.dsSpacing`.
@@ -170,6 +171,29 @@ final class DsSpacing {
     left: _size(left),
     top: _size(top),
     right: _size(right),
+    bottom: _size(bottom),
+  );
+
+  /// Returns insets with a step on each given side, where the start and
+  /// end sides follow the reading direction.
+  ///
+  /// Use this instead of [only] when the space belongs to the leading or
+  /// trailing edge, so it flips in right-to-left languages.
+  ///
+  /// Parameters:
+  /// * [start] - Optional step for the leading side; null means 0.
+  /// * [top] - Optional step for the top side; null means 0.
+  /// * [end] - Optional step for the trailing side; null means 0.
+  /// * [bottom] - Optional step for the bottom side; null means 0.
+  EdgeInsetsDirectional onlyDirectional({
+    DsSpacingStep? start,
+    DsSpacingStep? top,
+    DsSpacingStep? end,
+    DsSpacingStep? bottom,
+  }) => EdgeInsetsDirectional.only(
+    start: _size(start),
+    top: _size(top),
+    end: _size(end),
     bottom: _size(bottom),
   );
 

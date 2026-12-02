@@ -68,7 +68,7 @@ final class DsW3cDesignTokensFile {
 /// problems instead of stopping, so one run finds them all.
 abstract final class DsW3cDesignTokensReader {
   /// Pattern of a curly-brace reference, such as `{color.brand.600}`.
-  static final RegExp alias = RegExp(r'^\{([^{}]+)\}$');
+  static final RegExp aliasPattern = RegExp(r'^\{([^{}]+)\}$');
 
   static const Set<String> _groupProperties = {
     r'$type',
@@ -210,7 +210,7 @@ final class _DsW3cDesignTokensReaderRun {
     if (target == null) return node;
     final local = {...node}..remove(r'$extends');
     final match = target is String
-        ? DsW3cDesignTokensReader.alias.firstMatch(target)
+        ? DsW3cDesignTokensReader.aliasPattern.firstMatch(target)
         : null;
     if (match == null) {
       problem(

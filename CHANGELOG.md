@@ -11,9 +11,15 @@ semantic versioning.
   to build a variant of a brand in code without listing every value.
 - `DsW3cBrandParser.metadataKey` and `DsW3cBrandParser.metadataPath`, the
   metadata key of a brand file and the path its problems report.
+- `DsSpacing.onlyDirectional`, which returns `EdgeInsetsDirectional`
+  insets whose start and end sides follow the reading direction.
 
 ### Changed
 
+- `DsGap` takes space on the main axis only when it is a direct child of a
+  `Row`, `Column`, or other `Flex`: a gap in a `Column` is as tall as its
+  step and has no width, so it never widens the column. Elsewhere it is
+  still a square. The guidelines tint is still a square of the step.
 - `lib/src/` now follows the two token layers. Spacing, radius, border
   widths, opacities, and icon sizes moved from `tokens/` to `brand/`, next
   to the other primitives a brand file defines. The semantic mapping moved
