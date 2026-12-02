@@ -5,6 +5,11 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- `dart run melos run widgetbook:web`, which runs the Widgetbook in Chrome
+  with hot reload.
+
 ### Changed
 
 - The repository is a Melos workspace. `dart run melos check` replaces

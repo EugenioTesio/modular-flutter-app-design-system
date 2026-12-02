@@ -225,8 +225,11 @@ In a QA build, `find.bySemanticsIdentifier('login-submit')` finds the button, an
 `widgetbook/` is an internal Flutter app, separate from the package. It shows every component in every brand file, mode, and viewport.
 
 ```bash
-cd widgetbook && flutter run -d macos
+dart run melos run widgetbook:web    # in Chrome
+cd widgetbook && flutter run -d macos  # as a macOS app
 ```
+
+The web script keeps the terminal attached, so `r` hot-reloads and `q` quits.
 
 - **Catalog.** Folders follow the atomic levels, and each component is listed as `Name · status`. Each variant and state is a use case, with knobs for its parameters.
 - **Addons:**

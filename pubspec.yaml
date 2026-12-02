@@ -53,6 +53,13 @@ melos:
       description: dart analyze at the root, with the token lint plugin.
       run: dart analyze --fatal-infos
 
+    # stdio: inherit gives flutter run a real terminal, so hot reload (r) and
+    # quit (q) work.
+    widgetbook:web:
+      description: Runs the Widgetbook in Chrome.
+      run: cd widgetbook && flutter run -d chrome
+      stdio: inherit
+
     # The built-in test command can't pass --tags or --dart-define.
     test:qa:
       description: flutter test --tags qa, with DS_QA_IDENTIFIERS=true.
