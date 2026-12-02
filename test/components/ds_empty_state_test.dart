@@ -55,4 +55,32 @@ void main() {
       semantics.dispose();
     });
   });
+
+  group('Given a DsEmptyState built with the deprecated action label', () {
+    testWidgets('When its action is tapped, '
+        'Then a primary button runs onAction', (tester) async {
+      // Given
+      var taps = 0;
+      await DsA11yHarness.pump(
+        tester,
+        DsEmptyState(
+          title: 'No transfers yet',
+          // ignore: deprecated_member_use_from_same_package
+          actionLabel: 'New transfer',
+          // ignore: deprecated_member_use_from_same_package
+          onAction: () => taps++,
+        ),
+        theme: DsTheme.light(),
+      );
+
+      // When
+      await tester.tap(find.text('New transfer'));
+      await tester.pump();
+
+      // Then
+      expect(taps, 1);
+      final button = tester.widget<DsButton>(find.byType(DsButton));
+      expect(button.variant, DsButtonVariant.primary);
+    });
+  });
 }

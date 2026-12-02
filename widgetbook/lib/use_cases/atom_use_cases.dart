@@ -65,6 +65,11 @@ abstract final class AtomUseCases {
       builder: (_) =>
           const _TextFieldUseCase(label: 'Password', obscureText: true),
     ),
+    WidgetbookUseCase(
+      name: 'Character counter',
+      builder: (_) =>
+          const _TextFieldUseCase(label: 'Reference', maxLength: 20),
+    ),
   ];
 
   /// Use cases of [DsLoadingIndicator].
@@ -128,6 +133,7 @@ final class _TextFieldUseCase extends StatelessWidget {
     this.errorText,
     this.enabled = true,
     this.obscureText = false,
+    this.maxLength,
   });
 
   final String label;
@@ -136,6 +142,17 @@ final class _TextFieldUseCase extends StatelessWidget {
   final String? errorText;
   final bool enabled;
   final bool obscureText;
+  final int? maxLength;
+
+  // TextInputType is not an enum, so the knob lists the common types by name.
+  static final Map<TextInputType, String> _keyboardTypes = {
+    TextInputType.text: 'text',
+    TextInputType.emailAddress: 'emailAddress',
+    TextInputType.number: 'number',
+    TextInputType.phone: 'phone',
+    TextInputType.url: 'url',
+    TextInputType.multiline: 'multiline',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -157,7 +174,32 @@ final class _TextFieldUseCase extends StatelessWidget {
           label: 'obscureText',
           initialValue: obscureText,
         ),
-        maxLength: knobs.intOrNull.input(label: 'maxLength'),
+        keyboardType: knobs.objectOrNull.dropdown(
+          label: 'keyboardType',
+          options: _TextFieldUseCase._keyboardTypes.keys.toList(),
+          labelBuilder: (value) => _TextFieldUseCase._keyboardTypes[value]!,
+        ),
+        textInputAction: knobs.objectOrNull.dropdown(
+          label: 'textInputAction',
+          options: TextInputAction.values,
+          labelBuilder: (value) => value.name,
+        ),
+        autofillHints: [
+          ?knobs.objectOrNull.dropdown(
+            label: 'autofillHints',
+            options: const [
+              AutofillHints.email,
+              AutofillHints.password,
+              AutofillHints.name,
+              AutofillHints.telephoneNumber,
+              AutofillHints.postalCode,
+            ],
+          ),
+        ],
+        maxLength: knobs.intOrNull.input(
+          label: 'maxLength',
+          initialValue: maxLength,
+        ),
         textCapitalization: knobs.object.dropdown(
           label: 'textCapitalization',
           options: TextCapitalization.values,

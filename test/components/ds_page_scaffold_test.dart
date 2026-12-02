@@ -6,8 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 import '../support/ds_a11y_harness.dart';
 import '../support/ds_component_cases.dart';
 
-Widget _app(Widget home) => MaterialApp(theme: DsTheme.light(), home: home);
-
 void main() {
   group('Given a DsPageScaffold', () {
     DsA11yHarness.describeRules(
@@ -24,7 +22,7 @@ void main() {
       );
 
       // When
-      await tester.pumpWidget(_app(page));
+      await tester.pumpWidget(_PageApp.of(page));
 
       // Then
       expect(find.text('Accounts'), findsOneWidget);
@@ -46,7 +44,7 @@ void main() {
       );
 
       // When
-      await tester.pumpWidget(_app(page));
+      await tester.pumpWidget(_PageApp.of(page));
 
       // Then
       final scaffold = tester.getRect(find.byType(DsPageScaffold));
@@ -61,7 +59,7 @@ void main() {
       // Given
       var backs = 0;
       await tester.pumpWidget(
-        _app(
+        _PageApp.of(
           DsPageScaffold(
             title: 'Details',
             body: const SizedBox(),
@@ -82,7 +80,7 @@ void main() {
         'Then the platform back button pops it', (tester) async {
       // Given
       await tester.pumpWidget(
-        _app(const DsPageScaffold(title: 'Home', body: SizedBox())),
+        _PageApp.of(const DsPageScaffold(title: 'Home', body: SizedBox())),
       );
       expect(find.byType(BackButton), findsNothing);
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
@@ -102,5 +100,38 @@ void main() {
       expect(find.text('Details'), findsNothing);
       expect(find.text('Home'), findsOneWidget);
     });
+
+    testWidgets('When it is built in dark mode, Then its title bar is flat '
+        'on the background, with the title type role in textPrimary', (
+      tester,
+    ) async {
+      // Given
+      final tokens = DsTheme.dark().extension<DsTokens>()!;
+      const page = DsPageScaffold(title: 'Accounts', body: SizedBox());
+
+      // When
+      await tester.pumpWidget(MaterialApp(theme: DsTheme.dark(), home: page));
+
+      // Then
+      final bar = tester.widget<AppBar>(find.byType(AppBar));
+      expect(bar.backgroundColor, tokens.colors.background);
+      expect(bar.foregroundColor, tokens.colors.textPrimary);
+      expect(bar.elevation, 0);
+      expect(bar.scrolledUnderElevation, 0);
+      final title = tester.widget<Text>(find.text('Accounts'));
+      final style = DefaultTextStyle.of(tester.element(find.text('Accounts')))
+          .style
+          .merge(title.style);
+      expect(style.fontSize, tokens.typography.title.fontSize);
+      expect(style.fontWeight, tokens.typography.title.fontWeight);
+      expect(style.color, tokens.colors.textPrimary);
+    });
   });
+}
+
+/// Apps the page-scaffold tests pump a page into.
+abstract final class _PageApp {
+  /// Returns an app with the white label in light mode, showing [home].
+  static Widget of(Widget home) =>
+      MaterialApp(theme: DsTheme.light(), home: home);
 }

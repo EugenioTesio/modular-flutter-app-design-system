@@ -172,7 +172,13 @@ final class _InlineMessageUseCase extends StatelessWidget {
         action: action
             ? DsButton(
                 label: 'Try again',
-                variant: DsButtonVariant.tertiary,
+                variant: knobs.object.dropdown(
+                  label: 'action variant',
+                  options: DsButtonVariant.values,
+                  // The variant that suits most messages.
+                  initialOption: DsButtonVariant.tertiary,
+                  labelBuilder: (value) => value.name,
+                ),
                 onPressed: () {},
               )
             : null,
@@ -201,7 +207,16 @@ final class _EmptyStateUseCase extends StatelessWidget {
             ? Icons.swap_horiz
             : null,
         action: action
-            ? DsButton(label: 'New transfer', onPressed: () {})
+            ? DsButton(
+                label: 'New transfer',
+                variant: knobs.object.dropdown(
+                  label: 'action variant',
+                  options: DsButtonVariant.values,
+                  initialOption: DsButtonVariant.primary,
+                  labelBuilder: (value) => value.name,
+                ),
+                onPressed: () {},
+              )
             : null,
       ),
     );

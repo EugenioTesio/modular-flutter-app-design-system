@@ -1,4 +1,5 @@
 /// @docImport '../../qa/ds_qa_identifiers.dart';
+/// @docImport '../../theme/ds_theme.dart';
 /// @docImport '../../tokens/ds_colors.dart';
 library;
 
@@ -27,7 +28,9 @@ import '../atoms/ds_button.dart';
 /// * The [body] sits inside the safe area, padded by [DsSpacing.md] on every
 ///   side. Make it scrollable when it can be taller than the screen.
 /// * The [primaryAction] is pinned at the bottom, inside the safe area, and
-///   stretched to the full width, whatever its own `expand` setting.
+///   stretched to the full width, whatever its own [DsButton.expand].
+/// * The title bar is flat, on [DsColors.background], with the title in the
+///   brand's title type role, the same style [DsTheme] gives every app bar.
 /// * Back: when [onBack] is set, the title bar shows a back button that calls
 ///   it. Otherwise the platform behavior applies: a back button appears when
 ///   the route can be popped.

@@ -40,5 +40,23 @@ void main() {
       );
       expect(spinner.color, colors.actionPrimary);
     });
+
+    testWidgets('When no size is given, '
+        'Then it has the brand md icon size', (tester) async {
+      // Given
+      const indicator = Center(
+        child: DsLoadingIndicator(semanticsLabel: 'Loading'),
+      );
+
+      // When
+      await DsA11yHarness.pump(tester, indicator, theme: DsTheme.light());
+
+      // Then
+      final medium = DsBrand.whiteLabel.iconSizes.md;
+      expect(
+        tester.getSize(find.byType(DsLoadingIndicator)),
+        Size(medium, medium),
+      );
+    });
   });
 }

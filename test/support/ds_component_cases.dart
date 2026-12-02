@@ -76,6 +76,9 @@ final class DsComponentCases {
         errorText: 'Enter an amount greater than zero.',
       ),
       'disabled': () => const DsTextField(label: 'Email', enabled: false),
+      'obscured': () => const DsTextField(label: 'Password', obscureText: true),
+      'showing a character counter': () =>
+          const DsTextField(label: 'Reference', maxLength: 20),
     },
   );
 

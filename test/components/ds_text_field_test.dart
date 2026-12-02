@@ -172,8 +172,10 @@ void main() {
         expect(input.enableSuggestions, suggestions);
       });
     }
+  });
 
-    testWidgets('When a plain field is built, '
+  group('Given a DsTextField that is not obscured', () {
+    testWidgets('When it is built with no keyboard choices, '
         'Then autocorrect and suggestions are on', (tester) async {
       // Given
       const widget = DsTextField(label: 'Name');
@@ -185,6 +187,50 @@ void main() {
       final input = tester.widget<TextField>(find.byType(TextField));
       expect(input.autocorrect, isTrue);
       expect(input.enableSuggestions, isTrue);
+    });
+  });
+
+  group('Given a DsTextField with a maximum length', () {
+    testWidgets('When the user types, '
+        'Then the counter counts up in the helper style', (tester) async {
+      // Given
+      final colors = DsTheme.light().extension<DsTokens>()!.colors;
+      await DsA11yHarness.pump(
+        tester,
+        const DsTextField(label: 'Reference', maxLength: 20),
+        theme: DsTheme.light(),
+      );
+
+      // When
+      await tester.enterText(find.byType(DsTextField), 'Rent');
+      await tester.pump();
+
+      // Then
+      final counter = find.text('4/20');
+      expect(counter, findsOneWidget);
+      final style = DefaultTextStyle.of(tester.element(counter)).style
+          .merge(tester.widget<Text>(counter).style);
+      expect(style.color, colors.textSecondary);
+    });
+  });
+
+  group('Given a DsTextField built with the deprecated hint', () {
+    testWidgets('When it is built, '
+        'Then the hint shows and hintText and hint both return it', (
+      tester,
+    ) async {
+      // Given
+      // ignore: deprecated_member_use_from_same_package
+      const field = DsTextField(label: 'Email', hint: 'name@example.com');
+
+      // When
+      await DsA11yHarness.pump(tester, field, theme: DsTheme.light());
+
+      // Then
+      expect(find.text('name@example.com'), findsOneWidget);
+      expect(field.hintText, 'name@example.com');
+      // ignore: deprecated_member_use_from_same_package
+      expect(field.hint, 'name@example.com');
     });
   });
 }

@@ -100,6 +100,22 @@ abstract final class DsQaCases {
       ),
     ),
     DsQaCase(
+      info: DsTextField.info,
+      state: 'obscured',
+      identifier: 'login-password',
+      ownLabel: 'Password',
+      build: (id) =>
+          DsTextField(label: 'Password', obscureText: true, qaIdentifier: id),
+    ),
+    DsQaCase(
+      info: DsTextField.info,
+      state: 'showing a character counter',
+      identifier: 'transfer-reference',
+      ownLabel: 'Reference',
+      build: (id) =>
+          DsTextField(label: 'Reference', maxLength: 20, qaIdentifier: id),
+    ),
+    DsQaCase(
       info: DsLoadingIndicator.info,
       state: 'spinning',
       identifier: 'accounts-loading',

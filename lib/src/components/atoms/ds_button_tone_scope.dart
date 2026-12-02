@@ -15,14 +15,17 @@ import 'package:flutter/widgets.dart';
 ///
 /// Built-in: a primary button fills with [foreground] and writes in
 /// [background]; secondary and tertiary buttons use [foreground] for their
-/// text and outline. The focus ring keeps the focus color. The pair passes
+/// text and outline. A disabled button keeps the disabled colors, and the
+/// focus ring keeps the focus color. The pair passes
 /// the contrast gate, because it is a tone's own foreground and background.
 final class DsButtonToneScope extends InheritedWidget {
   /// Creates a tone scope.
   ///
   /// Parameters:
-  /// * [foreground] - The tone's foreground color.
-  /// * [background] - The tone's background color.
+  /// * [foreground] - The tone's foreground color, which replaces the action
+  ///   color.
+  /// * [background] - The tone's background color, which replaces the
+  ///   text-on-action color.
   /// * [child] - The subtree whose buttons take the tone.
   const DsButtonToneScope({
     super.key,
@@ -31,10 +34,10 @@ final class DsButtonToneScope extends InheritedWidget {
     required super.child,
   });
 
-  /// The tone's foreground color.
+  /// Foreground color of the tone, which replaces the action color.
   final Color foreground;
 
-  /// The tone's background color.
+  /// Background color of the tone, which replaces the text-on-action color.
   final Color background;
 
   /// Returns the nearest tone scope, or null when there is none.

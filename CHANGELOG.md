@@ -28,6 +28,11 @@ semantic versioning.
   `maxLength` (with a counter in the helper style), `textCapitalization`,
   `autocorrect`, and `enableSuggestions`. Autocorrect and suggestions are
   off by default for obscured text.
+- The obscured text field and the text field with a character counter are
+  checked for accessibility and QA identifiers and have golden images. In
+  the Widgetbook, `DsTextField` has a "Character counter" use case and
+  knobs for `keyboardType`, `textInputAction`, and `autofillHints`, and the
+  inline message and empty state have a knob for their action's variant.
 
 ### Changed
 
@@ -90,12 +95,10 @@ semantic versioning.
 - `DsOpacities` is renamed `DsStateOpacities`, since it holds only
   state-layer opacities. `DsBrand.opacities` and `context.dsOpacities` keep
   their names. See Migration.
-
 - `DsTokens.resolve` and `DsTheme.forBrightness` are replaced by
   `fromBrand`, and `DsColors.role(role)` by `DsColors[role]`. See Migration.
 - `DsTextField.hint` is renamed `hintText`, like `helperText`, `errorText`,
   and Flutter's own `InputDecoration.hintText`. See Migration.
-
 - `actionLabel` and `onAction` on `DsInlineMessage` and `DsEmptyState`
   are replaced by `action`. See Migration.
 
@@ -118,6 +121,11 @@ semantic versioning.
   class is; `DsBrandParser` is meant to be extended.
 - API docs and examples no longer name a consuming project or app
   architecture.
+- The API docs of `DsButton`, `DsInlineMessage`, and `DsPageScaffold` link
+  the components and parameters they name instead of writing them as code.
+  `DsButton` now says that a disabled button in an inline message keeps
+  the disabled colors and its focus ring, and `DsPageScaffold` describes
+  its title bar.
 
 ### Migration
 

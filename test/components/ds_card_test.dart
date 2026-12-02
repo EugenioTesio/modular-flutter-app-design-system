@@ -61,7 +61,7 @@ void main() {
       expect(find.bySemanticsLabel('Savings account'), findsOneWidget);
     });
 
-    testWidgets('When padding is null, '
+    testWidgets('When no padding step is given, '
         'Then the content is inset by the brand md spacing on every side', (
       tester,
     ) async {

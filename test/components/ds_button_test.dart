@@ -6,12 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 import '../support/ds_a11y_harness.dart';
 import '../support/ds_component_cases.dart';
 
-void _noop() {}
-
-Material _materialOf(WidgetTester tester) => tester.widget<Material>(
-  find.descendant(of: find.byType(DsButton), matching: find.byType(Material)),
-);
-
 void main() {
   group('Given a DsButton', () {
     DsA11yHarness.describeRules(DsComponentCases.button.states);
@@ -33,7 +27,7 @@ void main() {
       await tester.pump();
 
       // Then
-      final material = _materialOf(tester);
+      final material = _ButtonProbe.materialOf(tester);
       expect(material.color, colors.actionDisabled);
       expect(material.textStyle!.color, colors.textDisabled);
       expect(
@@ -74,7 +68,7 @@ void main() {
       expect(tester.getSize(find.byType(DsButton)), idleSize);
       expect(find.bySemanticsLabel('Continue'), findsOneWidget);
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
-      expect(_materialOf(tester).color, colors.actionPrimary);
+      expect(_ButtonProbe.materialOf(tester).color, colors.actionPrimary);
     });
   });
 
@@ -106,10 +100,10 @@ void main() {
       for (final variant in DsButtonVariant.values) {
         await DsA11yHarness.pump(
           tester,
-          DsButton(label: 'Go', onPressed: _noop, variant: variant),
+          DsButton(label: 'Go', onPressed: _ButtonProbe.noop, variant: variant),
           theme: DsTheme.light(),
         );
-        final material = _materialOf(tester);
+        final material = _ButtonProbe.materialOf(tester);
         looks[variant] = (
           material.color,
           (material.shape! as OutlinedBorder).side,
@@ -127,7 +121,11 @@ void main() {
       tester,
     ) async {
       // Given
-      const button = DsButton(label: 'Go', onPressed: _noop, expand: true);
+      const button = DsButton(
+        label: 'Go',
+        onPressed: _ButtonProbe.noop,
+        expand: true,
+      );
 
       // When
       await DsA11yHarness.pump(tester, button, theme: DsTheme.light());
@@ -138,4 +136,66 @@ void main() {
       expect(width, screen.width - 2 * DsBrand.whiteLabel.spacing.md);
     });
   });
+
+  group('Given a DsButton inside an error DsInlineMessage', () {
+    testWidgets('When it is disabled, Then it keeps the disabled roles '
+        'instead of the tone colors', (tester) async {
+      // Given
+      final colors = DsTheme.light().extension<DsTokens>()!.colors;
+      const message = DsInlineMessage(
+        tone: DsFeedbackTone.error,
+        message: 'Offline',
+        action: DsButton(label: 'Retry', onPressed: null),
+      );
+
+      // When
+      await DsA11yHarness.pump(tester, message, theme: DsTheme.light());
+
+      // Then
+      final material = _ButtonProbe.materialOf(tester);
+      expect(material.color, colors.actionDisabled);
+      expect(material.textStyle!.color, colors.textDisabled);
+    });
+
+    testWidgets('When its outline is resolved idle and focused, Then the '
+        'outline takes the tone and the focus ring stays in the focus role', (
+      tester,
+    ) async {
+      // Given
+      final colors = DsTheme.light().extension<DsTokens>()!.colors;
+      await DsA11yHarness.pump(
+        tester,
+        const DsInlineMessage(
+          tone: DsFeedbackTone.error,
+          message: 'Offline',
+          action: DsButton(
+            label: 'Retry',
+            variant: DsButtonVariant.secondary,
+            onPressed: _ButtonProbe.noop,
+          ),
+        ),
+        theme: DsTheme.light(),
+      );
+
+      // When
+      final style = tester.widget<TextButton>(find.byType(TextButton)).style!;
+      final focused = style.side!.resolve({WidgetState.focused});
+      final idle = style.side!.resolve({});
+
+      // Then
+      expect(focused!.color, colors.focus);
+      expect(idle!.color, colors.errorForeground);
+    });
+  });
+}
+
+/// Finders and callbacks the button tests share.
+abstract final class _ButtonProbe {
+  /// Callback for buttons whose taps the test doesn't count.
+  static void noop() {}
+
+  /// Returns the Material widget that paints the button under test.
+  static Material materialOf(WidgetTester tester) => tester.widget<Material>(
+    find.descendant(of: find.byType(DsButton), matching: find.byType(Material)),
+  );
 }

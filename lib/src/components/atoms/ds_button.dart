@@ -1,6 +1,9 @@
 /// @docImport '../../brand/ds_brand.dart';
 /// @docImport '../../qa/ds_qa_identifiers.dart';
 /// @docImport '../../tokens/ds_colors.dart';
+/// @docImport '../molecules/ds_card.dart';
+/// @docImport '../molecules/ds_inline_message.dart';
+/// @docImport '../molecules/ds_list_tile.dart';
 /// @docImport '../templates/ds_page_scaffold.dart';
 library;
 
@@ -36,7 +39,7 @@ enum DsButtonVariant {
 /// and give the screen at most one [DsButtonVariant.primary] button.
 ///
 /// This is **not** a link to another screen's content: a row that opens
-/// details is a `DsListTile` or a tappable `DsCard`.
+/// details is a [DsListTile] or a tappable [DsCard].
 ///
 /// Built-in:
 /// * Every visual value comes from the nearest [DsBrand]. Colors come from
@@ -44,9 +47,11 @@ enum DsButtonVariant {
 ///   pressed), its text is [DsColors.textOnAction], and a focused button
 ///   shows a ring in [DsColors.focus]. Changing the brand restyles every
 ///   button.
-/// * Passed as the action of a `DsInlineMessage`, the button takes the
-///   message's tone colors in place of the action colors, so it reads as
-///   part of the message.
+/// * Passed as the action of a [DsInlineMessage], the button takes the
+///   message's tone colors in place of the action colors, whatever its
+///   [variant], so it reads as part of the message. A disabled button there
+///   still uses the disabled colors, and the focus ring stays
+///   [DsColors.focus].
 /// * The tap target is at least 48 × 48, and [label] is the accessible label.
 /// * When [onPressed] is null, the button is disabled: it ignores taps and
 ///   uses [DsColors.actionDisabled] and [DsColors.textDisabled].

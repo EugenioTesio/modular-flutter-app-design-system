@@ -1,5 +1,6 @@
 /// @docImport '../../qa/ds_qa_identifiers.dart';
 /// @docImport '../../tokens/ds_colors.dart';
+/// @docImport '../atoms/ds_text_field.dart';
 library;
 
 import 'package:flutter/material.dart';
@@ -21,8 +22,8 @@ import '../atoms/ds_button_tone_scope.dart';
 /// load with a "Retry" action, a warning above a form, or a confirmation
 /// after saving.
 ///
-/// This is **not** a field error: pass a field's validation message to the
-/// field's `errorText` instead, so it sits next to the input.
+/// This is **not** a field error: pass a field's validation message to
+/// [DsTextField.errorText] instead, so it sits next to the input.
 ///
 /// Built-in:
 /// * Each [DsFeedbackTone] uses its own pair of [DsColors] roles, for example
