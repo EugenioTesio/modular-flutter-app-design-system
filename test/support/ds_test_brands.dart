@@ -25,7 +25,7 @@ abstract final class DsTestBrands {
   /// Throws a [StateError] naming every problem when the file is invalid.
   static DsBrand fromFile(String fileName) {
     final json = File('widgetbook/brands/$fileName').readAsStringSync();
-    return switch (DsBrandParser.parseJson(json)) {
+    return switch (const DsW3cBrandParser().parseJson(json)) {
       DsBrandParseSuccess(:final brand) => brand,
       DsBrandParseFailure(:final exceptions) => throw StateError(
         '$fileName is not a valid brand file: ${exceptions.join('; ')}',

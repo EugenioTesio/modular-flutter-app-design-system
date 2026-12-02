@@ -1,4 +1,4 @@
-/// @docImport '../brand_file/ds_brand_parser.dart';
+/// @docImport '../brand/ds_brand_parser.dart';
 /// @docImport '../theme/ds_brand_scope.dart';
 /// @docImport '../theme/ds_theme.dart';
 library;
@@ -38,7 +38,7 @@ import 'ds_contrast_report.dart';
 /// Usage from an app test:
 /// ```dart
 /// test('Our brand file passes the contrast gate', () {
-///   final brand = switch (DsBrandParser.parseJson(brandJson)) {
+///   final brand = switch (const DsW3cBrandParser().parseJson(brandJson)) {
 ///     DsBrandParseSuccess(:final brand) => brand,
 ///     DsBrandParseFailure(:final exceptions) => throw StateError('$exceptions'),
 ///   };

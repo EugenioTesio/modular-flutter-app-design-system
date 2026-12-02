@@ -6,9 +6,9 @@ import 'package:design_system/src/theme/ds_debug_warnings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../brand_file/brand_file_fixtures.dart';
+import '../brand/impl/brand_file_fixtures.dart';
 
-DsBrand _forest() => switch (DsBrandParser.parseMap(
+DsBrand _forest() => switch (const DsW3cBrandParser().parseMap(
   BrandFileFixtures.read('sample_forest.json'),
 )) {
   DsBrandParseSuccess(:final brand) => brand,
@@ -134,7 +134,7 @@ void main() {
         'Unbundled Forest Sans',
         'system-ui',
       ]);
-      final unbundled = switch (DsBrandParser.parseMap(file)) {
+      final unbundled = switch (const DsW3cBrandParser().parseMap(file)) {
         DsBrandParseSuccess(:final brand) => brand,
         DsBrandParseFailure(:final exceptions) => throw StateError(
           exceptions.join('; '),

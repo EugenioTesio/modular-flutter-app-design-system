@@ -20,7 +20,7 @@ void main() {
           .readAsStringSync();
 
       // When
-      final result = DsBrandParser.parseJson(json);
+      final result = const DsW3cBrandParser().parseJson(json);
 
       // Then
       expect(result, isA<DsBrandParseSuccess>());
@@ -34,7 +34,7 @@ void main() {
       // When
       final failures = {
         for (final file in files)
-          if (DsBrandParser.parseJson(file.readAsStringSync())
+          if (const DsW3cBrandParser().parseJson(file.readAsStringSync())
               case DsBrandParseFailure(:final exceptions))
             file.path: exceptions.join('; '),
       };
@@ -54,7 +54,7 @@ void main() {
         for (var run = 0; run < 20; run++)
           () {
             final watch = Stopwatch()..start();
-            DsBrandParser.parseJson(json);
+            const DsW3cBrandParser().parseJson(json);
             return watch.elapsedMicroseconds;
           }(),
       ]..sort();

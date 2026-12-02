@@ -89,7 +89,7 @@ abstract final class BrandFileLoader {
     final names = contents.keys.toList()..sort();
     for (final fileName in names) {
       final watch = Stopwatch()..start();
-      final result = DsBrandParser.parseJson(contents[fileName]!);
+      final result = const DsW3cBrandParser().parseJson(contents[fileName]!);
       watch.stop();
       if (logParseTimes) {
         debugPrint(

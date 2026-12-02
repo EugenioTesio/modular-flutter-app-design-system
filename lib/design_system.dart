@@ -8,9 +8,11 @@
 ///   primitive value classes ([DsBrandColors], [DsBrandTypography],
 ///   [DsSpacing], [DsRadius], [DsBorderWidths], [DsOpacities], and
 ///   [DsIconSizes]).
-/// * **Brand files**: [DsBrandParser] parses a W3C Design Tokens file into a
-///   brand, and returns a [DsBrandParseResult]: a [DsBrandParseSuccess], or a
-///   [DsBrandParseFailure] with one [DsBrandParseException] per problem.
+/// * **Brand files**: [DsW3cBrandParser] parses a W3C Design Tokens file
+///   into a brand, and returns a [DsBrandParseResult]: a
+///   [DsBrandParseSuccess], or a [DsBrandParseFailure] with one
+///   [DsBrandParseException] per problem. Other formats extend
+///   [DsBrandParser].
 /// * **Placing a brand**: [DsTheme.light] and [DsTheme.dark] for the
 ///   top-level brand, and [DsBrandScope] for screens with their own brand.
 /// * **Reading tokens**: [DsTokens] and the getters of [DsThemeContext], such
@@ -71,8 +73,9 @@
 /// @docImport 'src/brand/ds_brand_typography.dart';
 /// @docImport 'src/brand/ds_color_scale.dart';
 /// @docImport 'src/brand/ds_type_style.dart';
-/// @docImport 'src/brand_file/ds_brand_parser.dart';
-/// @docImport 'src/brand_file/ds_brand_parse_result.dart';
+/// @docImport 'src/brand/ds_brand_parse_result.dart';
+/// @docImport 'src/brand/ds_brand_parser.dart';
+/// @docImport 'src/brand/impl/ds_w3c_brand_parser.dart';
 /// @docImport 'src/catalog/ds_component_catalog.dart';
 /// @docImport 'src/catalog/ds_component_info.dart';
 /// @docImport 'src/components/atoms/ds_button.dart';
@@ -105,11 +108,12 @@ library;
 
 export 'src/brand/ds_brand.dart';
 export 'src/brand/ds_brand_colors.dart';
+export 'src/brand/ds_brand_parse_result.dart';
+export 'src/brand/ds_brand_parser.dart';
 export 'src/brand/ds_brand_typography.dart';
 export 'src/brand/ds_color_scale.dart';
 export 'src/brand/ds_type_style.dart';
-export 'src/brand_file/ds_brand_parser.dart';
-export 'src/brand_file/ds_brand_parse_result.dart';
+export 'src/brand/impl/ds_w3c_brand_parser.dart';
 export 'src/catalog/ds_component_catalog.dart';
 export 'src/catalog/ds_component_info.dart';
 export 'src/components/atoms/ds_button.dart';

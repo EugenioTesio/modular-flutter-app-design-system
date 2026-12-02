@@ -1,27 +1,29 @@
-/// @docImport '../theme/ds_brand_scope.dart';
-/// @docImport '../theme/ds_theme.dart';
+/// @docImport '../../theme/ds_brand_scope.dart';
+/// @docImport '../../theme/ds_theme.dart';
 library;
 
 import 'package:flutter/painting.dart';
 
-import '../brand/ds_brand.dart';
-import '../brand/ds_brand_colors.dart';
-import '../brand/ds_brand_typography.dart';
-import '../brand/ds_color_scale.dart';
-import '../brand/ds_type_style.dart';
-import '../exceptions/ds_brand_parse_exception.dart';
-import '../exceptions/ds_design_tokens_exception.dart';
-import '../tokens/ds_border_widths.dart';
-import '../tokens/ds_icon_sizes.dart';
-import '../tokens/ds_opacities.dart';
-import '../tokens/ds_radius.dart';
-import '../tokens/ds_spacing.dart';
-import 'ds_brand_parse_result.dart';
+import '../../exceptions/ds_brand_parse_exception.dart';
+import '../../exceptions/ds_design_tokens_exception.dart';
+import '../../tokens/ds_border_widths.dart';
+import '../../tokens/ds_icon_sizes.dart';
+import '../../tokens/ds_opacities.dart';
+import '../../tokens/ds_radius.dart';
+import '../../tokens/ds_spacing.dart';
+import '../ds_brand.dart';
+import '../ds_brand_colors.dart';
+import '../ds_brand_parse_result.dart';
+import '../ds_brand_parser.dart';
+import '../ds_brand_typography.dart';
+import '../ds_color_scale.dart';
+import '../ds_type_style.dart';
 import 'ds_design_tokens_reader.dart';
 import 'ds_design_tokens_resolver.dart';
 import 'ds_design_tokens_value_converter.dart';
 
-/// Parser that turns a brand file into a [DsBrand].
+/// Parser that turns a brand file in the W3C Design Tokens format into a
+/// [DsBrand].
 ///
 /// Use this once you have a brand file's contents, for example at app
 /// startup, or before wrapping some screens in their own brand with
@@ -33,7 +35,8 @@ import 'ds_design_tokens_value_converter.dart';
 ///
 /// Built-in: the file uses the W3C Design Tokens format (2025.10), which
 /// Figma Variables and Tokens Studio export. The parser resolves references
-/// (`{group.token}` aliases, `$ref` pointers, `$extends`, and `$root`).
+/// (`{group.token}` aliases, `$ref` pointers, `$extends`, and `$root`). It
+/// is the design system's [DsBrandParser] for brand files.
 ///
 /// Rules:
 /// * Parsing is strict and complete. It returns a brand, or a
@@ -51,16 +54,19 @@ import 'ds_design_tokens_value_converter.dart';
 ///
 /// Usage:
 /// ```dart
-/// final brand = switch (DsBrandParser.parseJson(brandJson)) {
+/// final brand = switch (const DsW3cBrandParser().parseJson(brandJson)) {
 ///   DsBrandParseSuccess(:final brand) => brand,
 ///   DsBrandParseFailure(:final exceptions) => () {
 ///     debugPrint('Brand rejected: ${exceptions.length} problems');
 ///     return DsBrand.whiteLabel;
 ///   }(),
 /// };
-/// runApp(ShellApp(theme: DsTheme.light(brand: brand)));
+/// runApp(MaterialApp(theme: DsTheme.light(brand: brand), home: home));
 /// ```
-abstract final class DsBrandParser {
+final class DsW3cBrandParser extends DsBrandParser {
+  /// Creates a W3C Design Tokens brand parser.
+  const DsW3cBrandParser();
+
   /// Brand-schema versions this release of the design system accepts.
   static const Set<int> supportedSchemaVersions = {1};
 
@@ -101,23 +107,6 @@ abstract final class DsBrandParser {
     for (final step in ['sm', 'md', 'lg']) 'iconSize.$step': 'dimension',
   };
 
-  /// Parses a brand file from its text.
-  ///
-  /// Parameters:
-  /// * [json] - The file's contents, as JSON text.
-  ///
-  /// Returns a [DsBrandParseSuccess] with the brand, or a
-  /// [DsBrandParseFailure] with one [DsBrandParseException] per problem.
-  /// Text that is not JSON, or whose root is not an object, gives one
-  /// exception of type [DsBrandParseExceptionType.malformedFile].
-  static DsBrandParseResult parseJson(String json) {
-    final (root, problem) = DsDesignTokensReader.decode(json);
-    if (root == null) {
-      return DsBrandParseFailure([problem!]);
-    }
-    return parseMap(root);
-  }
-
   /// Parses a brand file that is already decoded from JSON.
   ///
   /// Parameters:
@@ -125,7 +114,8 @@ abstract final class DsBrandParser {
   ///
   /// Returns a [DsBrandParseSuccess] with the brand, or a
   /// [DsBrandParseFailure] with one [DsBrandParseException] per problem.
-  static DsBrandParseResult parseMap(Map<String, Object?> map) {
+  @override
+  DsBrandParseResult parseMap(Map<String, Object?> map) {
     final tokensFile = DsDesignTokensReader.read(map);
     final problems = <DsBrandParseException>[
       for (final group in tokensFile.problemGroups)

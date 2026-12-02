@@ -1,5 +1,6 @@
-// Feature: A brand file in the W3C Design Tokens format is parsed strictly:
-// it yields a brand, or one report that names every problem with its path.
+// Feature: DsW3cBrandParser parses a brand file in the W3C Design Tokens
+// format strictly: it yields a brand, or one report that names every problem
+// with its path.
 import 'dart:convert';
 import 'dart:ui' show ColorSpace;
 
@@ -34,7 +35,7 @@ void main() {
   group('Given the reference white-label file', () {
     test('When it is parsed, Then it yields the built-in white label', () {
       // Given / When
-      final result = DsBrandParser.parseMap(file);
+      final result = const DsW3cBrandParser().parseMap(file);
 
       // Then
       expect(_brand(result), DsBrand.whiteLabel);
@@ -47,12 +48,24 @@ void main() {
         final json = jsonEncode(file);
 
         // When
-        final result = DsBrandParser.parseJson(json);
+        final result = const DsW3cBrandParser().parseJson(json);
 
         // Then
         expect(_brand(result), DsBrand.whiteLabel);
       },
     );
+
+    test('When it is parsed through the DsBrandParser contract, '
+        'Then the brand is the same', () {
+      // Given
+      const DsBrandParser parser = DsW3cBrandParser();
+
+      // When
+      final result = parser.parseJson(jsonEncode(file));
+
+      // Then
+      expect(_brand(result), DsBrand.whiteLabel);
+    });
   });
 
   group('Given a file with one problem of each type', () {
@@ -62,7 +75,7 @@ void main() {
       const json = '{"color": ';
 
       // When
-      final result = DsBrandParser.parseJson(json);
+      final result = const DsW3cBrandParser().parseJson(json);
 
       // Then
       expect(_problems(result), [
@@ -75,7 +88,7 @@ void main() {
       BrandFileFixtures.remove(file, 'spacing.md');
 
       // When
-      final result = DsBrandParser.parseMap(file);
+      final result = const DsW3cBrandParser().parseMap(file);
 
       // Then
       expect(_problems(result), [
@@ -90,7 +103,7 @@ void main() {
         BrandFileFixtures.node(file, 'radius.md')[r'$type'] = 'color';
 
         // When
-        final result = DsBrandParser.parseMap(file);
+        final result = const DsW3cBrandParser().parseMap(file);
 
         // Then
         expect(_problems(result), [
@@ -109,7 +122,7 @@ void main() {
         }
 
         // When
-        final result = DsBrandParser.parseMap(file);
+        final result = const DsW3cBrandParser().parseMap(file);
 
         // Then
         expect(_problems(result), [
@@ -123,7 +136,7 @@ void main() {
       BrandFileFixtures.setValue(file, 'opacity.pressed', 1.5);
 
       // When
-      final result = DsBrandParser.parseMap(file);
+      final result = const DsW3cBrandParser().parseMap(file);
 
       // Then
       expect(_problems(result), [
@@ -139,7 +152,7 @@ void main() {
           '{font.family.missing}';
 
       // When
-      final result = DsBrandParser.parseMap(file);
+      final result = const DsW3cBrandParser().parseMap(file);
 
       // Then
       expect(_problems(result), [
@@ -154,7 +167,7 @@ void main() {
       BrandFileFixtures.setValue(file, 'spacing.lg', '{spacing.md}');
 
       // When
-      final result = DsBrandParser.parseMap(file);
+      final result = const DsW3cBrandParser().parseMap(file);
 
       // Then
       expect(_problems(result), [
@@ -172,7 +185,7 @@ void main() {
       });
 
       // When
-      final result = DsBrandParser.parseMap(file);
+      final result = const DsW3cBrandParser().parseMap(file);
 
       // Then
       expect(_problems(result), [
@@ -186,7 +199,7 @@ void main() {
       BrandFileFixtures.metadata(file)['schemaVersion'] = 2;
 
       // When
-      final result = DsBrandParser.parseMap(file);
+      final result = const DsW3cBrandParser().parseMap(file);
 
       // Then
       expect(_problems(result), [
@@ -197,7 +210,7 @@ void main() {
       ]);
       final failure = result as DsBrandParseFailure;
       expect(failure.exceptions.single.message, contains('1'));
-      expect(DsBrandParser.supportedSchemaVersions, {1});
+      expect(DsW3cBrandParser.supportedSchemaVersions, {1});
     });
   });
 
@@ -219,7 +232,7 @@ void main() {
         ..remove('name');
 
       // When
-      final result = DsBrandParser.parseMap(file);
+      final result = const DsW3cBrandParser().parseMap(file);
 
       // Then
       expect(_problems(result), [
@@ -244,7 +257,7 @@ void main() {
       file.remove(r'$extensions');
 
       // When
-      final result = DsBrandParser.parseMap(file);
+      final result = const DsW3cBrandParser().parseMap(file);
 
       // Then
       expect(_problems(result), [
@@ -262,7 +275,7 @@ void main() {
         ..['name'] = '';
 
       // When
-      final result = DsBrandParser.parseMap(file);
+      final result = const DsW3cBrandParser().parseMap(file);
 
       // Then
       expect(_problems(result), [
@@ -281,7 +294,7 @@ void main() {
       BrandFileFixtures.setValue(file, 'spacing.md', '{spacing.gutter}');
 
       // When
-      final brand = _brand(DsBrandParser.parseMap(file));
+      final brand = _brand(const DsW3cBrandParser().parseMap(file));
 
       // Then
       expect(brand.spacing.md, 24);
@@ -296,7 +309,7 @@ void main() {
       });
 
       // When
-      final brand = _brand(DsBrandParser.parseMap(file));
+      final brand = _brand(const DsW3cBrandParser().parseMap(file));
 
       // Then
       expect(brand.radius.md, 8);
@@ -315,7 +328,7 @@ void main() {
       };
 
       // When
-      final brand = _brand(DsBrandParser.parseMap(file));
+      final brand = _brand(const DsW3cBrandParser().parseMap(file));
 
       // Then
       expect(brand.spacing.md, 20);
@@ -329,7 +342,7 @@ void main() {
       BrandFileFixtures.node(file, 'spacing')[r'$extends'] = '{other}';
 
       // When
-      final result = DsBrandParser.parseMap(file);
+      final result = const DsW3cBrandParser().parseMap(file);
 
       // Then
       expect(_problems(result), [
@@ -352,7 +365,7 @@ void main() {
         );
 
         // When
-        final brand = _brand(DsBrandParser.parseMap(file));
+        final brand = _brand(const DsW3cBrandParser().parseMap(file));
 
         // Then
         expect(brand.colors.brand.shade600, const Color(0xFFFF0000));
@@ -366,7 +379,7 @@ void main() {
         BrandFileFixtures.setValue(file, 'spacing.md', '{spacing}');
 
         // When
-        final result = DsBrandParser.parseMap(file);
+        final result = const DsW3cBrandParser().parseMap(file);
 
         // Then
         expect(_problems(result), [
@@ -400,7 +413,9 @@ void main() {
       });
 
       // When
-      final scale = _brand(DsBrandParser.parseMap(file)).colors.brand;
+      final scale = _brand(const DsW3cBrandParser().parseMap(file))
+          .colors
+          .brand;
 
       // Then
       expect(scale.shade50, const Color(0xFFFF0000));
@@ -421,7 +436,7 @@ void main() {
         });
 
         // When
-        final result = DsBrandParser.parseMap(file);
+        final result = const DsW3cBrandParser().parseMap(file);
 
         // Then
         expect(_problems(result), [
@@ -439,7 +454,7 @@ void main() {
       );
 
       // When
-      final brand = _brand(DsBrandParser.parseMap(file));
+      final brand = _brand(const DsW3cBrandParser().parseMap(file));
 
       // Then
       expect(brand.spacing.md, 20);
@@ -461,7 +476,7 @@ void main() {
       );
 
       // When
-      final result = DsBrandParser.parseMap(file);
+      final result = const DsW3cBrandParser().parseMap(file);
 
       // Then
       expect(_problems(result), [
@@ -485,7 +500,8 @@ void main() {
       (display[r'$value']! as Map<String, Object?>)['fontWeight'] = 950;
 
       // When
-      final typography = _brand(DsBrandParser.parseMap(file)).typography;
+      final typography = _brand(const DsW3cBrandParser().parseMap(file))
+          .typography;
 
       // Then
       expect(typography.body.fontFamily, 'Inter');
@@ -504,7 +520,7 @@ void main() {
           ..remove('letterSpacing');
 
         // When
-        final result = DsBrandParser.parseMap(file);
+        final result = const DsW3cBrandParser().parseMap(file);
 
         // Then
         expect(_problems(result), [
@@ -535,7 +551,7 @@ void main() {
       BrandFileFixtures.node(file, 'color')['bad.name'] = {r'$value': 1};
 
       // When
-      final result = DsBrandParser.parseMap(file);
+      final result = const DsW3cBrandParser().parseMap(file);
 
       // Then
       expect(_brand(result), DsBrand.whiteLabel);
@@ -552,8 +568,8 @@ void main() {
       });
 
       // When
-      final a = _brand(DsBrandParser.parseMap(file));
-      final b = _brand(DsBrandParser.parseJson(jsonEncode(other)));
+      final a = _brand(const DsW3cBrandParser().parseMap(file));
+      final b = _brand(const DsW3cBrandParser().parseJson(jsonEncode(other)));
 
       // Then
       expect(a, b);
@@ -564,7 +580,7 @@ void main() {
     for (final json in ['', '[]', 'null', '{', '"text"', '{"color": 5}']) {
       test('When "$json" is parsed, Then it fails without throwing', () {
         // Given / When
-        final result = DsBrandParser.parseJson(json);
+        final result = const DsW3cBrandParser().parseJson(json);
 
         // Then
         expect(result, isA<DsBrandParseFailure>());
@@ -582,7 +598,8 @@ void main() {
         BrandFileFixtures.remove(file, 'spacing.md');
 
         // When
-        final failure = DsBrandParser.parseMap(file) as DsBrandParseFailure;
+        final failure =
+            const DsW3cBrandParser().parseMap(file) as DsBrandParseFailure;
 
         // Then
         final text = failure.exceptions.join('\n');

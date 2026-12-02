@@ -1,4 +1,4 @@
-/// @docImport '../brand_file/ds_brand_parser.dart';
+/// @docImport '../brand/ds_brand_parser.dart';
 /// @docImport 'ds_theme_context.dart';
 library;
 

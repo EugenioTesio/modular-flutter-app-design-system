@@ -1,10 +1,11 @@
 /// @docImport '../theme/ds_brand_scope.dart';
 /// @docImport '../theme/ds_theme.dart';
 /// @docImport 'ds_brand_parser.dart';
+/// @docImport 'impl/ds_w3c_brand_parser.dart';
 library;
 
-import '../brand/ds_brand.dart';
 import '../exceptions/ds_brand_parse_exception.dart';
+import 'ds_brand.dart';
 
 /// Value that holds the outcome of parsing a brand file: a brand, or every
 /// problem found.
@@ -15,11 +16,12 @@ import '../exceptions/ds_brand_parse_exception.dart';
 /// This is **not** a general-purpose result type: the design system depends
 /// on the Flutter SDK only, so the parser has its own.
 ///
-/// Built-in: [DsBrandParser.parseJson] and [DsBrandParser.parseMap] return it.
+/// Built-in: [DsBrandParser.parseJson] and [DsBrandParser.parseMap] return
+/// it, in [DsW3cBrandParser] and in any other implementation.
 ///
 /// Usage:
 /// ```dart
-/// final brand = switch (DsBrandParser.parseJson(partnerJson)) {
+/// final brand = switch (const DsW3cBrandParser().parseJson(partnerJson)) {
 ///   DsBrandParseSuccess(:final brand) => brand,
 ///   DsBrandParseFailure() => null,
 /// };

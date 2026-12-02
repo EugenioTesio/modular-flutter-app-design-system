@@ -1,5 +1,6 @@
-/// @docImport '../brand_file/ds_brand_parser.dart';
-/// @docImport '../brand_file/ds_brand_parse_result.dart';
+/// @docImport '../brand/ds_brand_parse_result.dart';
+/// @docImport '../brand/ds_brand_parser.dart';
+/// @docImport '../brand/impl/ds_w3c_brand_parser.dart';
 library;
 
 /// Value that names why part of a brand file was rejected.
@@ -61,7 +62,7 @@ enum DsBrandParseExceptionType {
 ///
 /// Usage:
 /// ```dart
-/// switch (DsBrandParser.parseJson(brandJson)) {
+/// switch (const DsW3cBrandParser().parseJson(brandJson)) {
 ///   case DsBrandParseSuccess(:final brand):
 ///     runApp(ShellApp(brand: brand));
 ///   case DsBrandParseFailure(:final exceptions):

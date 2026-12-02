@@ -100,12 +100,13 @@ abstract final class _GateFixtures {
   }
 
   /// Returns the brand of a valid brand file's [json].
-  static DsBrand parse(String json) => switch (DsBrandParser.parseJson(json)) {
-    DsBrandParseSuccess(:final brand) => brand,
-    DsBrandParseFailure(:final exceptions) => throw StateError(
-      exceptions.join('; '),
-    ),
-  };
+  static DsBrand parse(String json) =>
+      switch (const DsW3cBrandParser().parseJson(json)) {
+        DsBrandParseSuccess(:final brand) => brand,
+        DsBrandParseFailure(:final exceptions) => throw StateError(
+          exceptions.join('; '),
+        ),
+      };
 
   /// Returns a violation's identity, without its measured ratio.
   static (Brightness, DsColorRole, DsColorRole, double) key(

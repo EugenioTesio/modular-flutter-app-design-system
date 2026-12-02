@@ -1,6 +1,4 @@
-import 'dart:convert';
-
-import '../exceptions/ds_brand_parse_exception.dart';
+import '../../exceptions/ds_brand_parse_exception.dart';
 
 /// One token of a file in the W3C Design Tokens Format Module 2025.10,
 /// before its references are resolved.
@@ -79,42 +77,6 @@ abstract final class DsDesignTokensReader {
     r'$deprecated',
     r'$extends',
   };
-
-  /// Decodes [json] into a map.
-  ///
-  /// Parameters:
-  /// * [json] - The file's text.
-  ///
-  /// Returns the decoded root object, or a malformedFile problem when the
-  /// text is not JSON or its root is not an object.
-  static (Map<String, Object?>?, DsBrandParseException?) decode(String json) {
-    final Object? decoded;
-    try {
-      decoded = jsonDecode(json);
-    } on FormatException catch (error) {
-      final at = error.offset == null ? '' : ' (at character ${error.offset})';
-      return (
-        null,
-        DsBrandParseException(
-          path: '',
-          type: DsBrandParseExceptionType.malformedFile,
-          message: 'The file is not valid JSON$at.',
-        ),
-      );
-    }
-    final root = asObject(decoded);
-    if (root == null) {
-      return (
-        null,
-        const DsBrandParseException(
-          path: '',
-          type: DsBrandParseExceptionType.malformedFile,
-          message: 'The root of the file must be a JSON object.',
-        ),
-      );
-    }
-    return (root, null);
-  }
 
   /// Returns [value] as a map with string keys, or null when it isn't one.
   ///

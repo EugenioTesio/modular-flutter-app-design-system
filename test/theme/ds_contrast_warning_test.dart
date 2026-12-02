@@ -26,12 +26,13 @@ abstract final class _WarningFixtures {
   );
 
   /// Returns the brand of a valid brand file's [json].
-  static DsBrand parse(String json) => switch (DsBrandParser.parseJson(json)) {
-    DsBrandParseSuccess(:final brand) => brand,
-    DsBrandParseFailure(:final exceptions) => throw StateError(
-      exceptions.join('; '),
-    ),
-  };
+  static DsBrand parse(String json) =>
+      switch (const DsW3cBrandParser().parseJson(json)) {
+        DsBrandParseSuccess(:final brand) => brand,
+        DsBrandParseFailure(:final exceptions) => throw StateError(
+          exceptions.join('; '),
+        ),
+      };
 
   /// An app that places [brand] at the top level, in light and dark mode.
   static Widget app(DsBrand brand, {Widget? home}) => MaterialApp(

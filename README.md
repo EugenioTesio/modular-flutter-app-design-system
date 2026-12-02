@@ -63,7 +63,7 @@ Tokens come in two layers. A **brand** holds the primitive values. The design sy
 
 ```mermaid
 flowchart LR
-  file["Brand file<br/>(W3C Design Tokens JSON)"] --> parser["DsBrandParser"]
+  file["Brand file<br/>(W3C Design Tokens JSON)"] --> parser["DsW3cBrandParser"]
   parser --> brand["DsBrand<br/>primitive tokens"]
   white["DsBrand.whiteLabel<br/>(built in)"] --> brand
   brand --> mapping["Semantic mapping<br/>light / dark"]
@@ -117,11 +117,12 @@ A brand is data, not code.
 
 - **The white label is built in.** `DsBrand.whiteLabel` is the default brand, and the fallback whenever nothing else is placed.
 - **Brands come from brand files in a standard format.** A brand file is a JSON file in the [W3C Design Tokens (DTCG)](https://www.designtokens.org/) format, version 2025.10. It's an open standard, not a format invented here. Figma exports it from its Variables, Tokens Studio exports it with its DTCG setting, and many other design and token tools read and write it. A designer exports the brand from their usual tool and drops the file in, with no conversion step. Brand-schema version 1 requires 59 token paths. [doc/brand-files.md](doc/brand-files.md) is the guide for designers: the format, the required tokens, the export settings that work, and how to preview a brand.
-- **Parsing never throws.** `DsBrandParser.parseJson` returns a `DsBrandParseSuccess` with the brand, or a `DsBrandParseFailure` that lists every problem, each with its token path and type.
+- **Parsing never throws.** `DsW3cBrandParser().parseJson` returns a `DsBrandParseSuccess` with the brand, or a `DsBrandParseFailure` that lists every problem, each with its token path and type.
+- **Other formats plug in.** `DsW3cBrandParser` extends `DsBrandParser`, the contract every brand parser follows. To read another format, extend `DsBrandParser` and implement `parseMap`; the shared `parseJson` decodes the text and rejects a file that isn't a JSON object.
 - **The app's root brands the whole app**, and can switch brands at runtime. The switch is instant, with no animated blend between brands, and keeps every screen's state.
 
 ```dart
-final brand = switch (DsBrandParser.parseJson(brandJson)) {
+final brand = switch (const DsW3cBrandParser().parseJson(brandJson)) {
   DsBrandParseSuccess(:final brand) => brand,
   DsBrandParseFailure() => DsBrand.whiteLabel,
 };
@@ -323,7 +324,7 @@ Use ds-component-builder to create DsBadge, an atom that shows a short label in 
 
 **Deprecations.** A deprecated element carries `@Deprecated('Use <replacement>. Removed in <version>.')`, so your code shows a warning where it uses it. It stays for at least one minor release before it is removed, and the changelog's Migration section shows how to move off it. For example, `DsBrand.standard` is deprecated in favor of `DsBrand.whiteLabel` and is removed in 0.3.0.
 
-**Brand-schema versions.** Every brand file declares a `schemaVersion`. `DsBrandParser.supportedSchemaVersions` lists the versions a release reads, and its changelog entry repeats them. Adding, renaming, or removing a required token bumps the schema version, and the changelog lists the token paths that changed. A file with an unsupported version is rejected with a message that names the supported ones. `0.2.0` reads version 1.
+**Brand-schema versions.** Every brand file declares a `schemaVersion`. `DsW3cBrandParser.supportedSchemaVersions` lists the versions a release reads, and its changelog entry repeats them. Adding, renaming, or removing a required token bumps the schema version, and the changelog lists the token paths that changed. A file with an unsupported version is rejected with a message that names the supported ones. `0.2.0` reads version 1.
 
 ## Developing
 

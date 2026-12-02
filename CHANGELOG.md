@@ -7,11 +7,19 @@ semantic versioning.
 
 ### Added
 
+- `DsBrandParser` is now a contract that other brand-file formats can
+  extend: an implementation writes `parseMap`, and the shared `parseJson`
+  decodes the text and rejects a file that isn't a JSON object.
 - `dart run melos run widgetbook:web`, which runs the Widgetbook in Chrome
   with hot reload.
 
 ### Changed
 
+- **Breaking**: brand files in the W3C Design Tokens format are parsed by
+  `DsW3cBrandParser`, an instance of `DsBrandParser`, instead of static
+  methods on `DsBrandParser`. `supportedSchemaVersions` moved with it. The
+  parser files moved from `lib/src/brand_file/` to `lib/src/brand/`, with
+  the W3C implementation in `lib/src/brand/impl/`. See Migration.
 - The repository is a Melos workspace. `dart run melos check` replaces
   `tool/check.sh`, and runs the same checks with Melos's built-in
   `analyze` and `test` commands, plus the `analyze:root`, `test:qa`, and
@@ -20,6 +28,26 @@ semantic versioning.
   resolves them all. The lint plugin moves to analyzer 13.3.0 so that its
   tests resolve with the Flutter SDK's flutter_test. No API or behavior
   change.
+
+### Migration
+
+**Parsing a brand file.** Call the W3C parser instead of the static
+methods.
+
+```dart
+// Before
+final result = DsBrandParser.parseJson(brandJson);
+final fromMap = DsBrandParser.parseMap(decodedFile);
+final versions = DsBrandParser.supportedSchemaVersions;
+
+// After
+final result = const DsW3cBrandParser().parseJson(brandJson);
+final fromMap = const DsW3cBrandParser().parseMap(decodedFile);
+final versions = DsW3cBrandParser.supportedSchemaVersions;
+```
+
+Code that only needs some parser can take a `DsBrandParser` and be given
+`const DsW3cBrandParser()`.
 
 ## [0.2.0] - 2026-12-01
 
