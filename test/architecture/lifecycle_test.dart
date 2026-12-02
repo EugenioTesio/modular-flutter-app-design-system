@@ -113,30 +113,6 @@ void main() {
       expect(problems, isEmpty);
     });
   });
-
-  group('Given the 0.1.0 brand name DsBrand.standard', () {
-    test('When it is read, Then it is deprecated in favor of '
-        'DsBrand.whiteLabel and removed in 0.3.0', () {
-      // Given
-      final source = File('lib/src/brand/ds_brand.dart').readAsStringSync();
-
-      // When
-      // ignore: deprecated_member_use_from_same_package
-      const standard = DsBrand.standard;
-
-      // Then
-      expect(standard, same(DsBrand.whiteLabel));
-      expect(
-        source,
-        matches(
-          RegExp(
-            r"@Deprecated\('Use DsBrand\.whiteLabel\. Removed in 0\.3\.0\.'\)"
-            r'\s*static const DsBrand standard = whiteLabel;',
-          ),
-        ),
-      );
-    });
-  });
 }
 
 /// Source patterns the lifecycle tests read.

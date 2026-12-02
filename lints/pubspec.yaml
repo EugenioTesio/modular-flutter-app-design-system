@@ -3,7 +3,7 @@ description: >-
   Analyzer plugin that keeps code on the design system's tokens: it reports
   literal colors, spacing, and component values, and primitive colors in
   components. Dev-only; never a runtime dependency.
-version: 0.2.0
+version: 0.3.0
 publish_to: none
 resolution: workspace
 

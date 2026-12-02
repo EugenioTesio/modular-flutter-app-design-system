@@ -27,7 +27,7 @@ dependencies:
   design_system:
     git:
       url: https://github.com/EugenioTesio/modular-flutter-app-design-system.git
-      ref: v0.2.0
+      ref: v0.3.0
 ```
 
 Then import its single library:
@@ -193,7 +193,7 @@ plugins:
     git:
       url: https://github.com/EugenioTesio/modular-flutter-app-design-system.git
       path: lints
-      ref: v0.2.0
+      ref: v0.3.0
 ```
 
 A local checkout works too, with `path:` pointing at its `lints/` folder.
@@ -322,9 +322,9 @@ Use ds-component-builder to create DsBadge, an atom that shows a short label in 
 | `stable` | Settled. It changes only as semantic versioning allows. |
 | `deprecated` | On its way out. Its documentation names the replacement and the release that removes it. |
 
-**Deprecations.** A deprecated element carries `@Deprecated('Use <replacement>. Removed in <version>.')`, so your code shows a warning where it uses it. It stays for at least one minor release before it is removed, and the changelog's Migration section shows how to move off it. For example, `DsBrand.standard` is deprecated in favor of `DsBrand.whiteLabel` and is removed in 0.3.0.
+**Deprecations.** A deprecated element carries `@Deprecated('Use <replacement>. Removed in <version>.')`, so your code shows a warning where it uses it. It stays for at least one minor release before it is removed, and the changelog's Migration section shows how to move off it. For example, `DsBrand.standard` was deprecated in 0.2.0 in favor of `DsBrand.whiteLabel`, and 0.3.0 removed it.
 
-**Brand-schema versions.** Every brand file declares a `schemaVersion`. `DsW3cBrandParser.supportedSchemaVersions` lists the versions a release reads, and its changelog entry repeats them. Adding, renaming, or removing a required token bumps the schema version, and the changelog lists the token paths that changed. A file with an unsupported version is rejected with a message that names the supported ones. `0.2.0` reads version 1.
+**Brand-schema versions.** Every brand file declares a `schemaVersion`. `DsW3cBrandParser.supportedSchemaVersions` lists the versions a release reads, and its changelog entry repeats them. Adding, renaming, or removing a required token bumps the schema version, and the changelog lists the token paths that changed. A file with an unsupported version is rejected with a message that names the supported ones. `0.3.0` reads version 1.
 
 ## Developing
 

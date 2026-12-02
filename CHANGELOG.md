@@ -5,6 +5,14 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-02
+
+Brand parsers as a contract. **Breaking**: read Migration before upgrading.
+
+**Brand-schema versions accepted: 1**
+(`DsW3cBrandParser.supportedSchemaVersions`). Version 1 is unchanged from
+0.2.0.
+
 ### Added
 
 - `DsBrandParser` is now a contract that other brand-file formats can
@@ -29,6 +37,10 @@ semantic versioning.
   tests resolve with the Flutter SDK's flutter_test. No API or behavior
   change.
 
+### Removed
+
+- `DsBrand.standard`, deprecated in 0.2.0. Use `DsBrand.whiteLabel`.
+
 ### Migration
 
 **Parsing a brand file.** Call the W3C parser instead of the static
@@ -48,6 +60,17 @@ final versions = DsW3cBrandParser.supportedSchemaVersions;
 
 Code that only needs some parser can take a `DsBrandParser` and be given
 `const DsW3cBrandParser()`.
+
+**`DsBrand.standard`.** It no longer compiles. It was the same brand as the
+white label.
+
+```dart
+// Before
+DsTheme.light(brand: DsBrand.standard);
+
+// After
+DsTheme.light(brand: DsBrand.whiteLabel); // or DsTheme.light()
+```
 
 ## [0.2.0] - 2026-12-01
 
