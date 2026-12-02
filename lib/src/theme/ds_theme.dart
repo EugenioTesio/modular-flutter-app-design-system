@@ -11,7 +11,7 @@ import 'ds_debug_warnings.dart';
 /// Factory for the [ThemeData] of a brand in light or dark mode: how the App
 /// Shell places the top-level brand.
 ///
-/// Use this once, in the App Shell's `MaterialApp`: `theme:
+/// Use this once, in the app's `MaterialApp`: `theme:
 /// DsTheme.light(brand: brand)` and `darkTheme: DsTheme.dark(brand:
 /// brand)`, with the same brand for both.
 ///
@@ -36,7 +36,7 @@ import 'ds_debug_warnings.dart';
 /// * Light and dark mode come from the app's `themeMode`, never from the
 ///   brand.
 ///
-/// Usage from the App Shell:
+/// Usage:
 /// ```dart
 /// MaterialApp.router(
 ///   theme: DsTheme.light(brand: brand),

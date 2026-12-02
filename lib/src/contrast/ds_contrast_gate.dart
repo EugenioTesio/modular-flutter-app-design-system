@@ -14,7 +14,7 @@ import 'ds_contrast_report.dart';
 /// Check that measures every semantic color pair of a brand, in light and
 /// dark mode, against its required WCAG contrast.
 ///
-/// Use this in the tests of an App Shell or micro app that ships its own
+/// Use this in the tests of any app or feature that ships its own
 /// brand file, so a color change that makes text unreadable fails the build.
 ///
 /// This is **not** a parser check: [DsBrandParser] accepts a brand that
@@ -35,7 +35,7 @@ import 'ds_contrast_report.dart';
 /// `textDisabled` and `actionDisabled` are exempt, as WCAG exempts inactive
 /// components. A release that adds a pair lists it in the changelog.
 ///
-/// Usage from a host test:
+/// Usage from an app test:
 /// ```dart
 /// test('Our brand file passes the contrast gate', () {
 ///   final brand = switch (DsBrandParser.parseJson(brandJson)) {

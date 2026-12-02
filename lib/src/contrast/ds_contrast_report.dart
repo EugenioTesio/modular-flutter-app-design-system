@@ -24,7 +24,7 @@ import '../tokens/ds_color_role.dart';
 ///   order of the gate's pair table.
 /// * Two reports with the same brand id and violations are equal.
 ///
-/// Usage from a host test:
+/// Usage from an app test:
 /// ```dart
 /// final report = DsContrastGate.check(brand);
 /// expect(report.violations, isEmpty, reason: report.violations.join('\n'));
@@ -76,7 +76,7 @@ final class DsContrastReport {
 /// * [ratio] is the WCAG contrast ratio, rounded to two decimals.
 /// * [toString] reads `light · textOnAction on actionPrimary · 2.31 < 4.5`.
 ///
-/// Usage from a host test:
+/// Usage from an app test:
 /// ```dart
 /// for (final violation in DsContrastGate.check(brand).violations) {
 ///   print(violation); // light · focus on surface · 1.82 < 3.0

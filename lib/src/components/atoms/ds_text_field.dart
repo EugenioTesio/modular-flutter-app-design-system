@@ -12,7 +12,7 @@ import '../../theme/ds_theme_context.dart';
 /// Widget that lets the user enter text: the design system's text field.
 ///
 /// Use this for every text input, such as a sign-in form or a transfer
-/// amount. Validate in the micro app and pass the message in [errorText].
+/// amount. Validate in your screen and pass the message in [errorText].
 ///
 /// This is **not** a form: it holds no validation rules. Keep the rules and
 /// the [TextEditingController] in the screen's state.
@@ -28,7 +28,7 @@ import '../../theme/ds_theme_context.dart';
 ///
 /// **Status**: stable.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// DsTextField(
 ///   label: 'Amount',

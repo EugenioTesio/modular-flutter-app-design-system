@@ -35,12 +35,12 @@ import 'ds_typography.dart';
 /// * Brand and mode switches are instant. [lerp] never interpolates: it
 ///   returns these tokens before the middle of a theme animation and the
 ///   target tokens from the middle on, so no frame mixes two brands.
-/// * The App Shell turns off the app's theme animation
+/// * The app turns off its theme animation
 ///   (`themeAnimationStyle: AnimationStyle.noAnimation`). If an animation
 ///   runs anyway, debug builds print one warning per run.
 /// * Two token sets for the same brand and mode are equal.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// final tokens = context.dsTokens;
 /// final isDark = tokens.brightness == Brightness.dark;

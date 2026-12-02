@@ -27,7 +27,7 @@ import '../../tokens/ds_spacing.dart';
 ///
 /// **Status**: stable.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// DsListTile(
 ///   title: account.name,

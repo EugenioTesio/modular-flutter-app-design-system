@@ -24,7 +24,7 @@ import '../tokens/ds_spacing.dart';
 ///   is tinted, so reviewers can see which spacing comes from tokens. The
 ///   tint never changes its size, and release builds never show it.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// Column(
 ///   children: [

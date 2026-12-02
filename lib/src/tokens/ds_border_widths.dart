@@ -19,7 +19,7 @@ import 'package:flutter/foundation.dart';
 ///
 /// Rules: both widths are at least 0. The white label uses 1 and 2.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// DecoratedBox(
 ///   decoration: BoxDecoration(

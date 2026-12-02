@@ -51,7 +51,7 @@ enum DsButtonVariant {
 ///
 /// **Status**: stable.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// DsButton(
 ///   label: 'Transfer',

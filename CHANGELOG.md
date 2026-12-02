@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes to the `design_system` package. The package follows
-semantic versioning; Foundations' changelog states which version it delivers.
+semantic versioning.
 
 ## [Unreleased]
 
@@ -71,7 +71,7 @@ contain" in `doc/brand-files.md`.
 - Semantic colors come straight from the brand's scales, in light and
   dark. The design system no longer adjusts brand colors to reach
   contrast. The contrast gate reports a failing brand instead.
-- Brand and mode switches are instant. The App Shell passes
+- Brand and mode switches are instant. The app passes
   `themeAnimationStyle: AnimationStyle.noAnimation` to `MaterialApp`, and
   `DsTokens.lerp` snaps instead of blending.
 - `DsTheme.light`, `DsTheme.dark`, and the new `DsTheme.forBrightness` build
@@ -196,7 +196,7 @@ DsLoadingIndicator(semanticsLabel: 'Loading', size: context.dsIconSizes.lg);
 ```
 
 **Instant brand and mode switches.** Turn off the theme animation in the
-App Shell, so a switch shows the new brand in one frame.
+app's `MaterialApp`, so a switch shows the new brand in one frame.
 
 ```dart
 // Before
@@ -226,7 +226,7 @@ Moved to its own repository. No API or behavior change.
 
 ## 0.1.0
 
-First interim release, delivered through Foundations.
+First interim release.
 
 - Primitive tokens: `DsPalette` (neutral, success, warning, and error
   scales), `DsSpacing` (4 · 8 · 12 · 16 · 24 · 32 · 48), and `DsRadius`

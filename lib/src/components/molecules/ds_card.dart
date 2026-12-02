@@ -29,7 +29,7 @@ import '../../tokens/ds_spacing.dart';
 ///
 /// **Status**: stable.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// DsCard(
 ///   onTap: () => navigator.push('/accounts/details/${account.id}'),

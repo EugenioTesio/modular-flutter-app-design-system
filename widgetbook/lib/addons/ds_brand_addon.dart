@@ -4,9 +4,10 @@ import 'package:widgetbook/widgetbook.dart';
 
 /// Widgetbook addon that switches the brand of every use case.
 ///
-/// It wraps each use case in a [DsBrandScope], the same widget a micro app
-/// uses, so the Widgetbook exercises the real nested-brand path. The
-/// brightness comes from the theme addon outside it.
+/// It wraps each use case in a [DsBrandScope], the same widget an app
+/// uses for a screen with its own brand, so the Widgetbook exercises the
+/// real nested-brand path. The brightness comes from the theme addon
+/// outside it.
 final class DsBrandAddon extends WidgetbookAddon<DsBrand> {
   /// Creates a brand addon.
   ///

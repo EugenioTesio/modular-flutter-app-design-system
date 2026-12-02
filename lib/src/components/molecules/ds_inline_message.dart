@@ -48,7 +48,7 @@ enum DsMessageTone {
 ///
 /// **Status**: stable.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// DsInlineMessage(
 ///   tone: DsMessageTone.error,

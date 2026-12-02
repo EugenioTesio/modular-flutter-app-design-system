@@ -1,7 +1,7 @@
 name: design_system
 description: >-
-  Interim design system for the modular Flutter app: tokens, light and dark
-  themes, and accessible components. Delivered through Foundations.
+  A multi-brand Flutter design system: brands from W3C Design Tokens files,
+  semantic tokens, light and dark themes, and accessible atomic components.
 version: 0.2.0
 publish_to: none
 

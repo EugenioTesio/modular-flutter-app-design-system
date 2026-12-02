@@ -2,27 +2,41 @@
   <img src="doc/images/cover.svg" width="100%" alt="design_system cover: the same accounts screen in the blue white-label brand and the green Forest brand, with the developer guidelines overlay outlining atoms, molecules, and the template, next to the tagline Multi-brand, Atomic, Accessible, a W3C Design Tokens (DTCG) badge, and a ribbon of primitive color scales mapped to semantic tokens.">
 </p>
 
-# modular-flutter-app-design-system
+# design_system
 
-The design system of the modular Flutter app. It ships brands, tokens, light and dark themes, and accessible components that always draw with the nearest brand. The package is `design_system`, and its single public library is `package:design_system/design_system.dart`.
+A multi-brand Flutter design system for any app, from a single codebase to a modular one. It ships brands, tokens, light and dark themes, and accessible components that always draw with the nearest brand. The package is `design_system`, and its single public library is `package:design_system/design_system.dart`.
 
 What it gives you:
 
 - **[Atomic components](#atomic-design)**: atoms, molecules, organisms, and templates, each declaring its level and lifecycle status.
 - **[Two layers of tokens](#tokens-primitives-and-semantics)**: brands hold primitive values, and components read only semantic ones.
-- **[Multi-branding](#multi-branding)**: a brand is a JSON file in the W3C Design Tokens standard, which Figma and many other tools export. The App Shell can switch brands at runtime, instantly.
-- **[A brand for one screen](#rebranding-one-screen)**: a micro app can wrap its own screens in another brand, and the nearest brand wins.
+- **[Multi-branding](#multi-branding)**: a brand is a JSON file in the W3C Design Tokens standard, which Figma and many other tools export. An app can switch brands at runtime, instantly.
+- **[A brand for one screen](#rebranding-one-screen)**: any screen or section can carry its own brand, and the nearest brand wins.
 - **[Guardrails](#guardrails)**: a contrast gate for every brand, and lint rules that reject literal colors and sizes.
 - **[Auditing tools](#auditing-tools)**: a guidelines overlay that outlines components by level, and opt-in identifiers for UI automation.
 - **[A Widgetbook](#widgetbook)** with every component in every brand, mode, and viewport.
 - **[Tests you can trust](#testing)**: golden images of every state, brand, and mode, an accessibility harness, and one command that checks everything.
 - **[A component agent](#building-components-with-an-agent)** that builds and reviews components against the same checklist as human reviewers.
 
-## How consumers get it
+## Installing
 
-Micro apps and the App Shell don't depend on this package directly. They depend on [Foundations](https://github.com/EugenioTesio/modular-flutter-app-foundations), which pins one release of this package through a git tag and re-exports its public library unchanged. Importing `package:foundations/foundations.dart` is enough to use every component.
+Add the package from git, pinned to a release tag, in your app's `pubspec.yaml`:
 
-Releases are tagged `vX.Y.Z` and follow semantic versioning. [CHANGELOG.md](CHANGELOG.md) lists what each release changed.
+```yaml
+dependencies:
+  design_system:
+    git:
+      url: https://github.com/EugenioTesio/modular-flutter-app-design-system.git
+      ref: v0.2.0
+```
+
+Then import its single library:
+
+```dart
+import 'package:design_system/design_system.dart';
+```
+
+The package depends at runtime on the Flutter SDK only. Releases are tagged `vX.Y.Z` and follow semantic versioning. [CHANGELOG.md](CHANGELOG.md) lists what each release changed.
 
 ## Atomic design
 
@@ -104,7 +118,7 @@ A brand is data, not code.
 - **The white label is built in.** `DsBrand.whiteLabel` is the default brand, and the fallback whenever nothing else is placed.
 - **Brands come from brand files in a standard format.** A brand file is a JSON file in the [W3C Design Tokens (DTCG)](https://www.designtokens.org/) format, version 2025.10. It's an open standard, not a format invented here. Figma exports it from its Variables, Tokens Studio exports it with its DTCG setting, and many other design and token tools read and write it. A designer exports the brand from their usual tool and drops the file in, with no conversion step. Brand-schema version 1 requires 59 token paths. [doc/brand-files.md](doc/brand-files.md) is the guide for designers: the format, the required tokens, the export settings that work, and how to preview a brand.
 - **Parsing never throws.** `DsBrandParser.parseJson` returns a `DsBrandParseSuccess` with the brand, or a `DsBrandParseFailure` that lists every problem, each with its token path and type.
-- **The App Shell brands the whole app**, and can switch brands at runtime. The switch is instant, with no animated blend between brands, and keeps every screen's state.
+- **The app's root brands the whole app**, and can switch brands at runtime. The switch is instant, with no animated blend between brands, and keeps every screen's state.
 
 ```dart
 final brand = switch (DsBrandParser.parseJson(brandJson)) {
@@ -122,7 +136,7 @@ MaterialApp(
 
 ## Rebranding one screen
 
-A micro app can give one screen, or a group of screens, its own brand, such as a co-branded partner section. It wraps them in `DsBrandScope`:
+An app can give one screen, or a group of screens, its own brand, such as a co-branded partner section. It wraps them in `DsBrandScope`:
 
 ```dart
 final class PartnerOffersPage extends StatelessWidget {
@@ -143,7 +157,7 @@ final class PartnerOffersPage extends StatelessWidget {
 - **The nearest brand wins.** A scope inside another scope replaces it for its subtree, at any depth.
 - **Dialogs, bottom sheets, and menus** opened from inside the scope keep its brand.
 - **Light and dark mode come from the app.** The scope follows the app's mode when it changes.
-- **The App Shell can change its brand** without touching the scoped screen.
+- **The app can change its top-level brand** without touching the scoped screen.
 - **No component takes a brand parameter.** A test fails any component constructor that would accept a brand or a token.
 
 ## Guardrails
@@ -181,7 +195,7 @@ plugins:
       ref: v0.2.0
 ```
 
-From inside the container checkout, `path: ../design-system/lints` works too.
+A local checkout works too, with `path:` pointing at its `lints/` folder.
 
 ## Auditing tools
 
@@ -291,11 +305,11 @@ Use ds-component-builder to create DsBadge, an atom that shows a short label in 
 - **It finishes with proof.** It runs `tool/check.sh`, and reports each checklist item as pass or fail, with the file and line.
 - **It refuses shortcuts.** It declines a brand parameter, literal values, primitive colors in a component, and new tokens or roles added silently, and it proposes the compliant alternative instead.
 - **It reviews.** "Review DsCard" returns the checklist for an existing component, without changing files unless asked.
-- **A hook asks for its review.** Whenever Claude edits or writes a file in `lib/src/components/`, a hook in [.claude/settings.json](.claude/settings.json) reminds it to have the agent review and fix that component once its edits are done. The hook skips the agent's own edits. It works in sessions started in this repository, and in sessions started in the container repository, which forwards it and links the agent. It needs `jq`.
+- **A hook asks for its review.** Whenever Claude edits or writes a file in `lib/src/components/`, a hook in [.claude/settings.json](.claude/settings.json) reminds it to have the agent review and fix that component once its edits are done. The hook skips the agent's own edits. It works in sessions started in this repository, and a parent repository that includes this one as a git submodule can forward it. It needs `jq`.
 
 ## Versions and lifecycle
 
-**Versions.** Releases follow semantic versioning and are tagged `vX.Y.Z`. Before 1.0, a minor release (`0.2.0` → `0.3.0`) may break the API, and a patch release (`0.2.0` → `0.2.1`) never does. From 1.0, only a major release breaks. Every release has a [CHANGELOG.md](CHANGELOG.md) entry with Added, Changed, Deprecated, Removed, and Fixed, and a **Migration** section with before and after code whenever something breaks. Foundations states which release it delivers, and a Foundations release that adopts a breaking one is breaking too.
+**Versions.** Releases follow semantic versioning and are tagged `vX.Y.Z`. Before 1.0, a minor release (`0.2.0` → `0.3.0`) may break the API, and a patch release (`0.2.0` → `0.2.1`) never does. From 1.0, only a major release breaks. Every release has a [CHANGELOG.md](CHANGELOG.md) entry with Added, Changed, Deprecated, Removed, and Fixed, and a **Migration** section with before and after code whenever something breaks.
 
 **Component statuses.** Every component declares its status in `info.status` and on a `**Status**:` line of its documentation, and the Widgetbook shows it next to the name.
 
@@ -311,7 +325,7 @@ Use ds-component-builder to create DsBadge, an atom that shows a short label in 
 
 ## Developing
 
-The package depends at runtime on the Flutter SDK only.
+To work on the package itself:
 
 ```bash
 flutter pub get
@@ -329,7 +343,13 @@ flutter test
 | `tool/` | `check.sh` |
 | `.claude/` | The component agent and its review hook |
 
-To try a local change in Foundations before it is released, add a git-ignored `pubspec_overrides.yaml` to the Foundations checkout that points `design_system` to this repository's folder.
+To try an unreleased change in an app, add a git-ignored `pubspec_overrides.yaml` to the app that points `design_system` to a local checkout of this repository:
+
+```yaml
+dependency_overrides:
+  design_system:
+    path: ../design-system
+```
 
 ## Conventions
 

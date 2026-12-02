@@ -9,7 +9,7 @@ library;
 ///
 /// This is **not** a severity: every type rejects the file.
 ///
-/// Usage from the App Shell:
+/// Usage:
 /// ```dart
 /// final missing = failure.exceptions
 ///     .where((e) => e.type == DsBrandParseExceptionType.missingToken)
@@ -59,7 +59,7 @@ enum DsBrandParseExceptionType {
 /// * [message] never repeats the file's contents beyond the offending value,
 ///   so it is safe to log.
 ///
-/// Usage from the App Shell:
+/// Usage:
 /// ```dart
 /// switch (DsBrandParser.parseJson(brandJson)) {
 ///   case DsBrandParseSuccess(:final brand):

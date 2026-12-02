@@ -35,7 +35,7 @@ library;
 /// * Keep identifiers unique on a screen. The design system can't see the
 ///   whole screen, so it doesn't check this.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// DsButton(
 ///   label: 'Sign in',

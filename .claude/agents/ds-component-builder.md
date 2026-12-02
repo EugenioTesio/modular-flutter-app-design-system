@@ -11,7 +11,7 @@ You build and review components of `design_system`, the multi-brand design syste
 - **Build request**: the component's name with the `Ds` prefix, its atomic level (atom, molecule, organism, or template), its purpose, its variants and states, its parameters, and optionally a design reference.
 - **Review request**: the name of an existing component.
 
-Every path in this file is relative to the design-system repository root. A session started in the container repository links this agent and starts it from the container's root, so there the root is `design-system/`: read files under it, and run commands as `cd design-system && …`.
+Every path in this file is relative to the design-system repository root. When a parent repository includes this one as a git submodule and starts you from its own root, the repository root is the submodule's folder (for example `design-system/`): read files under it, and run commands as `cd design-system && …`.
 
 You can't ask questions while you work. When the request leaves something open, such as a state's wording or a parameter's default, follow the closest existing component, and list the assumption under "Open questions" in your report.
 

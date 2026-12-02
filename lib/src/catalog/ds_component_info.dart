@@ -11,7 +11,7 @@ import 'package:flutter/foundation.dart';
 /// This is **not** a measure of importance: a template can be as small as an
 /// atom in code.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// final isAtom = DsButton.info.level == DsComponentLevel.atom;
 /// ```
@@ -44,7 +44,7 @@ enum DsComponentLevel {
 /// * A [deprecated] component names its replacement and the version that
 ///   removes it, and stays for at least one minor release.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// assert(DsButton.info.status == DsComponentStatus.stable);
 /// ```
@@ -73,7 +73,7 @@ enum DsComponentStatus {
 ///
 /// Rules: a [DsComponentStatus.deprecated] component names [removedIn].
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// final info = DsButton.info;
 /// debugPrint('${info.name} (${info.status.name}) since ${info.since}');

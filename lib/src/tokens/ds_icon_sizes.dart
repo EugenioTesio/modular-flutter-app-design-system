@@ -18,7 +18,7 @@ import 'package:flutter/foundation.dart';
 ///
 /// Rules: every size is at least 0. The white label uses 18, 24, and 48.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// Icon(Icons.account_balance, size: context.dsIconSizes.lg)
 /// ```

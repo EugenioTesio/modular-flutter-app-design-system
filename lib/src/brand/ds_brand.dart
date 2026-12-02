@@ -24,9 +24,9 @@ import 'ds_type_style.dart';
 /// Value that holds a complete brand: every primitive token the design
 /// system draws with.
 ///
-/// Use this to place a brand in the widget tree: the App Shell passes one to
-/// [DsTheme.light] and [DsTheme.dark] at startup, and a micro app can wrap
-/// its screens in another with [DsBrandScope]. Every component below then
+/// Use this to place a brand in the widget tree: the app passes one to
+/// [DsTheme.light] and [DsTheme.dark] at startup, and can wrap some of its
+/// screens in another with [DsBrandScope]. Every component below then
 /// draws with the nearest brand.
 ///
 /// This is **not** something components take as a parameter: they read the
@@ -46,7 +46,7 @@ import 'ds_type_style.dart';
 ///   unique.
 /// * [toString] shows only [id], so logs never dump a brand's values.
 ///
-/// Usage from the App Shell:
+/// Usage:
 /// ```dart
 /// MaterialApp.router(
 ///   theme: DsTheme.light(brand: brand),

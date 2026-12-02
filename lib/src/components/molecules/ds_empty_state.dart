@@ -31,7 +31,7 @@ import '../atoms/ds_button.dart';
 ///
 /// **Status**: stable.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// DsEmptyState(
 ///   icon: Icons.receipt_long,

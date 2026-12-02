@@ -4,7 +4,7 @@ import 'package:widgetbook/widgetbook.dart';
 
 /// Widgetbook addon that turns the developer guidelines overlay on and off.
 ///
-/// It wraps each use case in a [DsGuidelines], the same widget the App Shell
+/// It wraps each use case in a [DsGuidelines], the same widget an app
 /// places, so reviewers see each component outlined in its level's color and
 /// its gaps tinted. The toggle starts off, and has no effect in a release
 /// build, where the overlay never shows.

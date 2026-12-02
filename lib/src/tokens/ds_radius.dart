@@ -19,7 +19,7 @@ import 'package:flutter/foundation.dart';
 /// Rules: every step is at least 0. The white label's scale is 4 · 8 · 16,
 /// plus 999 for [pill].
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// ClipRRect(
 ///   borderRadius: BorderRadius.circular(context.dsRadius.lg),

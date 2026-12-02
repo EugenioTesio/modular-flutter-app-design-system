@@ -1,14 +1,14 @@
 # Design System
 
-This repository holds `design_system`, the design system of the modular Flutter app. Micro apps and the App Shell get it through Foundations, which pins one release and re-exports `package:design_system/design_system.dart` unchanged, so everything that library exports is public API that micro app developers read.
+This repository holds `design_system`, a multi-brand Flutter design system. Any Flutter app can depend on it, whether it is a single codebase or split into modules, so its documentation never assumes a particular app architecture. Everything exported from `package:design_system/design_system.dart` is public API that app developers read.
 
-The conventions below are copied verbatim from the container repository's `CLAUDE.md`. In this repository, "public API" means everything exported from `package:design_system/design_system.dart`.
+Keep every document agnostic: README, API docs, the checklist, and the brand-file guide name no consuming project, package, or architecture. Write "the app", "a screen", or "app developers".
 
-## Conventions (required in every module)
+## Conventions
 
 ### Public API documentation
 
-Every public declaration a micro app can use has a proper dartdoc comment, written in the same change as the code. That covers everything exported from `package:foundations/foundations.dart`, and later the public surfaces of Core and each micro app. The style follows the user's reference classes (`WebviewNavigationHandler` and `PageReadyHandler` in their `flutter-safe-webview` package) on top of Effective Dart.
+Every public declaration an app can use has a proper dartdoc comment, written in the same change as the code. That covers everything exported from `package:design_system/design_system.dart`. The style follows the user's reference classes (`WebviewNavigationHandler` and `PageReadyHandler` in their `flutter-safe-webview` package) on top of Effective Dart.
 
 **Classes, contracts, enums, typedefs, and extensions** use this shape, in this order. Skip a paragraph only when it has nothing to say.
 
@@ -17,21 +17,21 @@ The role noun is, for example, "Contract that…", "Value that…", "Exception r
 ```dart
 /// <Role noun> that <does what>.
 ///
-/// Use this when/to <situation in which a micro app reaches for it>.
+/// Use this when/to <situation in which an app developer reaches for it>.
 ///
 /// This is **not** <the thing it is easily confused with>.
 ///
-/// Built-in: <who implements or wires it, for example Core or the host, and what happens automatically>.
+/// Built-in: <what the design system wires or does automatically>.
 ///
 /// <Rules, behaviors, and edge cases, as prose or a bullet list.>
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// <a short, realistic example>
 /// ```
 ```
 
-- The label line ("Usage from a micro app:", "Usage from a provider:", "Examples:") sits directly above the code block, with no blank line between them. Always tag the fence with a language (`dart`, `json`, `text`).
+- The label line ("Usage:", "Usage from a test:", "Examples:") sits directly above the code block, with no blank line between them. Always tag the fence with a language (`dart`, `json`, `text`).
 
 **Constructors** start "Creates a/an <thing>." and list every parameter:
 
@@ -112,4 +112,4 @@ These rules add to the conventions above, in this repository only.
 ### Delegation
 
 - Delegate component work to the `ds-component-builder` agent (`.claude/agents/ds-component-builder.md`): creating a component, extending one, or reviewing one against `doc/component-checklist.md`.
-- A `PostToolUse` hook (`.claude/settings.json`, which runs `.claude/hooks/ds-component-review.sh`) enforces this. After every Edit or Write of a file in `lib/src/components/`, it reminds you to have `ds-component-builder` review that component and fix what it finds. Run the review once per component, after your last edit to it, and leave the fixes to the agent. The hook skips the agent's own edits, so its fixes don't ask for another review. Edits made through Bash don't trigger it, so edit component files with Edit or Write. Sessions started in the container repository run this hook too, and start the agent from `design-system/`.
+- A `PostToolUse` hook (`.claude/settings.json`, which runs `.claude/hooks/ds-component-review.sh`) enforces this. After every Edit or Write of a file in `lib/src/components/`, it reminds you to have `ds-component-builder` review that component and fix what it finds. Run the review once per component, after your last edit to it, and leave the fixes to the agent. The hook skips the agent's own edits, so its fixes don't ask for another review. Edits made through Bash don't trigger it, so edit component files with Edit or Write. A parent repository that includes this one as a git submodule can forward this hook to its own sessions; there, the agent works from the submodule's folder.

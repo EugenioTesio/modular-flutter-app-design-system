@@ -1,8 +1,8 @@
-/// Library of the design system of the modular Flutter app: brands, tokens,
-/// and accessible components that draw with the nearest brand.
+/// Library of a multi-brand Flutter design system: brands, tokens, and
+/// accessible components that draw with the nearest brand.
 ///
-/// Use this through `package:foundations/foundations.dart`, which re-exports
-/// it unchanged. Micro apps never import it directly. It provides:
+/// Use this as the single design system import of an app, whether it is
+/// one codebase or split into modules. It provides:
 ///
 /// * **Brands**: [DsBrand], with the built-in [DsBrand.whiteLabel], and its
 ///   primitive value classes ([DsBrandColors], [DsBrandTypography],
@@ -12,7 +12,7 @@
 ///   brand, and returns a [DsBrandParseResult]: a [DsBrandParseSuccess], or a
 ///   [DsBrandParseFailure] with one [DsBrandParseException] per problem.
 /// * **Placing a brand**: [DsTheme.light] and [DsTheme.dark] for the
-///   top-level brand, and [DsBrandScope] for a micro app's own screens.
+///   top-level brand, and [DsBrandScope] for screens with their own brand.
 /// * **Reading tokens**: [DsTokens] and the getters of [DsThemeContext], such
 ///   as `context.dsColors`, `context.dsTypography`, and `context.dsSpacing`,
 ///   plus [DsGap] for gaps between children.
@@ -40,9 +40,9 @@
 /// guidelines, and lays out at twice the default text size on a 320-wide
 /// screen.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
-/// import 'package:foundations/foundations.dart';
+/// import 'package:design_system/design_system.dart';
 ///
 /// final class SignInScreen extends StatelessWidget {
 ///   const SignInScreen({super.key, required this.onSubmit});

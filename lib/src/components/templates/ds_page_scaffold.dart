@@ -14,7 +14,7 @@ import '../atoms/ds_button.dart';
 /// Widget that lays out a whole screen: a title bar, a padded body, and an
 /// optional primary action pinned at the bottom.
 ///
-/// Use this as the root widget of every micro app screen, so screens share
+/// Use this as the root widget of every app screen, so screens share
 /// one structure, padding, and back behavior.
 ///
 /// This is **not** a navigation shell: tabs or a side menu shared by several
@@ -33,7 +33,7 @@ import '../atoms/ds_button.dart';
 ///
 /// **Status**: stable.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// DsPageScaffold(
 ///   title: 'New transfer',

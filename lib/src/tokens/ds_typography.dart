@@ -22,7 +22,7 @@ import '../brand/ds_brand_typography.dart';
 /// scale. A font family that the app doesn't bundle falls back to the
 /// platform font. The styles scale with the user's text size setting.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// final typography = context.dsTypography;
 /// return Text(

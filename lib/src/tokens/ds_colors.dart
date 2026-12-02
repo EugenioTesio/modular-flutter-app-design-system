@@ -31,7 +31,7 @@ import 'ds_color_role.dart';
 /// * Whether a brand reaches the other contrast minimums is checked, never
 ///   corrected.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// final colors = context.dsColors;
 /// return Text(

@@ -14,7 +14,7 @@ import 'package:flutter/painting.dart';
 /// This is **not** a size in pixels: the size of each step comes from the
 /// brand, through `context.dsSpacing`.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// Padding(
 ///   padding: context.dsSpacing.all(DsSpacingStep.md),
@@ -60,7 +60,7 @@ enum DsSpacingStep {
 /// Rules: every step is at least 0. The white label's scale is
 /// 4 · 8 · 12 · 16 · 24 · 32 · 48.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// final spacing = context.dsSpacing;
 /// return Padding(

@@ -11,13 +11,13 @@ import 'ds_theme.dart';
 /// Widget that places a brand over part of the widget tree, so every design
 /// system component below draws with it.
 ///
-/// Use this when a micro app needs its own look for one screen or a group of
-/// screens, such as a partner section with co-branded colors. Wrap the
+/// Use this when part of an app needs its own look for one screen or a
+/// group of screens, such as a partner section with co-branded colors. Wrap the
 /// screen, or the shared layout of the group, once the brand is parsed.
 ///
-/// This is **not** how the App Shell places the top-level brand: it passes
+/// This is **not** how the app places its top-level brand: it passes
 /// [DsTheme.light] and [DsTheme.dark] to `MaterialApp`. It is also **not** a
-/// loader: where and when the brand file is fetched is up to the micro app,
+/// loader: where and when the brand file is fetched is up to the app,
 /// and [DsBrandParser] turns its contents into a [DsBrand].
 ///
 /// Built-in: it builds a [Theme] for [brand], so components read it through
@@ -32,14 +32,14 @@ import 'ds_theme.dart';
 ///   `showMenu`) use its brand.
 /// * Light and dark mode come from the app: the scope uses the brightness of
 ///   the enclosing [Theme], and follows it when it changes.
-/// * Replacing the App Shell's brand leaves the scope's brand in place.
+/// * Replacing the app's top-level brand leaves the scope's brand in place.
 ///   Changing [brand] shows the new brand on the next frame, with no
 ///   animation and no lost state.
 /// * The scope keeps the enclosing theme's platform, visual density,
 ///   tap-target size, page transitions, and the app's own theme extensions.
 ///   Everything the brand defines is replaced.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// final class PartnerOffersPage extends StatelessWidget {
 ///   const PartnerOffersPage({super.key, required this.partnerBrand});

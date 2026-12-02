@@ -22,7 +22,7 @@ import 'ds_component_info.dart';
 /// Rules: the list is in level order, atoms first, and holds one entry per
 /// public component.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// final stable = DsComponentCatalog.all
 ///     .where((info) => info.status == DsComponentStatus.stable)

@@ -19,7 +19,7 @@ import 'package:flutter/foundation.dart';
 /// Rules: every value is between 0 and 1. The white label uses 0.08 for
 /// [hovered] and 0.12 for [focused] and [pressed].
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// InkWell(
 ///   onTap: onTap,

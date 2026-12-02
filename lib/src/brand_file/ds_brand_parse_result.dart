@@ -12,12 +12,12 @@ import '../exceptions/ds_brand_parse_exception.dart';
 /// Use this with an exhaustive `switch`, so the code handles both the brand
 /// and the failure.
 ///
-/// This is **not** Foundations' result type: the design system can't depend
-/// on Foundations, so the parser has its own.
+/// This is **not** a general-purpose result type: the design system depends
+/// on the Flutter SDK only, so the parser has its own.
 ///
 /// Built-in: [DsBrandParser.parseJson] and [DsBrandParser.parseMap] return it.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// final brand = switch (DsBrandParser.parseJson(partnerJson)) {
 ///   DsBrandParseSuccess(:final brand) => brand,
@@ -36,7 +36,7 @@ sealed class DsBrandParseResult {
 /// This is **not** a check of contrast: a parsed brand may still fail the
 /// contrast checks.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// if (result case DsBrandParseSuccess(:final brand)) {
 ///   partnerBrand = brand;
@@ -63,7 +63,7 @@ final class DsBrandParseSuccess extends DsBrandParseResult {
 ///
 /// Rules: [exceptions] is never empty, and is ordered by path, then by type.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// if (result case DsBrandParseFailure(:final exceptions)) {
 ///   debugPrint('Partner brand rejected: ${exceptions.length} problems');

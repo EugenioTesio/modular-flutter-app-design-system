@@ -21,9 +21,9 @@ import 'ds_debug_warnings.dart';
 /// visual value: `context.dsColors`, `context.dsTypography`,
 /// `context.dsSpacing`, and so on.
 ///
-/// This is **not** a way to change the brand: the App Shell places the
-/// top-level brand with [DsTheme], and a micro app wraps its screens in
-/// another brand with [DsBrandScope].
+/// This is **not** a way to change the brand: the app places the
+/// top-level brand with [DsTheme], and wraps screens that need another
+/// brand in [DsBrandScope].
 ///
 /// Built-in:
 /// * The getters read the [DsTokens] of the nearest [Theme], and register a
@@ -33,7 +33,7 @@ import 'ds_debug_warnings.dart';
 ///   ambient mode, and debug builds print one warning per run. Release
 ///   builds print nothing.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// @override
 /// Widget build(BuildContext context) {

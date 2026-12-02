@@ -9,7 +9,7 @@ library;
 /// This is **not** a color: [DsColors] resolves each role for the nearest
 /// brand and the current mode.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// final color = context.dsColors.role(DsColorRole.textSecondary);
 /// ```

@@ -24,7 +24,7 @@ import '../../theme/ds_theme_context.dart';
 ///
 /// **Status**: stable.
 ///
-/// Usage from a micro app:
+/// Usage:
 /// ```dart
 /// if (accounts == null) {
 ///   return const Center(

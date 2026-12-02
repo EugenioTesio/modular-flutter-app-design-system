@@ -23,9 +23,9 @@ import 'ds_design_tokens_value_converter.dart';
 
 /// Parser that turns a brand file into a [DsBrand].
 ///
-/// Use this once you have a brand file's contents, for example in the App
-/// Shell at startup, or in a micro app before it wraps its screens in its
-/// own brand with [DsBrandScope]. Where the file comes from is the caller's choice: bundled
+/// Use this once you have a brand file's contents, for example at app
+/// startup, or before wrapping some screens in their own brand with
+/// [DsBrandScope]. Where the file comes from is the caller's choice: bundled
 /// assets, the network, or a cache.
 ///
 /// This is **not** a loader: it never reads files, assets, or the network.
@@ -49,7 +49,7 @@ import 'ds_design_tokens_value_converter.dart';
 /// * Problem messages never repeat the file's contents beyond the offending
 ///   value, so they are safe to log.
 ///
-/// Usage from the App Shell:
+/// Usage:
 /// ```dart
 /// final brand = switch (DsBrandParser.parseJson(brandJson)) {
 ///   DsBrandParseSuccess(:final brand) => brand,

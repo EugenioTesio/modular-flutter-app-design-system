@@ -14,7 +14,7 @@ import 'ds_guidelines_mode.dart';
 /// on, every component is outlined in the color of its atomic level, and
 /// the gaps that come from [DsGap] are tinted, so you can see at a glance
 /// what is a component, at which level, and which spacing comes from
-/// tokens. The App Shell can place it at startup, for example from a debug
+/// tokens. The app can place it at startup, for example from a debug
 /// menu, and the Widgetbook's Guidelines toggle places it around each use
 /// case.
 ///
@@ -38,7 +38,7 @@ import 'ds_guidelines_mode.dart';
 ///   atoms, blue for molecules, orange for organisms, and green for
 ///   templates ([DsComponentInfo.level]).
 ///
-/// Usage from the App Shell:
+/// Usage:
 /// ```dart
 /// MaterialApp(
 ///   theme: DsTheme.light(brand: brand),
