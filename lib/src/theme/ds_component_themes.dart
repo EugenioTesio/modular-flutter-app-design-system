@@ -51,6 +51,7 @@ abstract final class DsComponentThemes {
       ),
       hintStyle: typography.body.copyWith(color: supportColor),
       helperStyle: typography.caption.copyWith(color: supportColor),
+      counterStyle: typography.caption.copyWith(color: supportColor),
       errorStyle: typography.caption.copyWith(color: colors.errorForeground),
       border: outline(colors.border, thin),
       enabledBorder: outline(colors.textSecondary, thin),

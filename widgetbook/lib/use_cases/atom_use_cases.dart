@@ -157,6 +157,21 @@ final class _TextFieldUseCase extends StatelessWidget {
           label: 'obscureText',
           initialValue: obscureText,
         ),
+        maxLength: knobs.intOrNull.input(label: 'maxLength'),
+        textCapitalization: knobs.object.dropdown(
+          label: 'textCapitalization',
+          options: TextCapitalization.values,
+          initialOption: TextCapitalization.none,
+          labelBuilder: (value) => value.name,
+        ),
+        autocorrect: knobs.booleanOrNull(
+          label: 'autocorrect',
+          defaultToNull: true,
+        ),
+        enableSuggestions: knobs.booleanOrNull(
+          label: 'enableSuggestions',
+          defaultToNull: true,
+        ),
       ),
     );
   }

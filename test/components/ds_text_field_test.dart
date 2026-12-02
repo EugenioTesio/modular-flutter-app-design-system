@@ -1,6 +1,7 @@
 // Feature: DsTextField labels, guides, and reports errors accessibly.
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/ds_a11y_harness.dart';
@@ -81,6 +82,109 @@ void main() {
       // Then
       expect(changes, ['a@b.co']);
       expect(find.bySemanticsLabel('Email'), findsOneWidget);
+    });
+  });
+
+  group('Given a DsTextField with the keyboard and autofill options', () {
+    testWidgets('When it is built, Then each option reaches the input', (
+      tester,
+    ) async {
+      // Given
+      final focusNode = FocusNode();
+      addTearDown(focusNode.dispose);
+      final formatter = FilteringTextInputFormatter.digitsOnly;
+
+      // When
+      await DsA11yHarness.pump(
+        tester,
+        DsTextField(
+          label: 'Postal code',
+          focusNode: focusNode,
+          autofillHints: const [AutofillHints.postalCode],
+          inputFormatters: [formatter],
+          maxLength: 5,
+          textCapitalization: TextCapitalization.characters,
+        ),
+        theme: DsTheme.light(),
+      );
+
+      // Then
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.focusNode, same(focusNode));
+      expect(field.autofillHints, [AutofillHints.postalCode]);
+      expect(field.inputFormatters, [formatter]);
+      expect(field.maxLength, 5);
+      expect(field.textCapitalization, TextCapitalization.characters);
+      expect(find.text('0/5'), findsOneWidget);
+    });
+
+    testWidgets('When the user types letters into a digits-only field, '
+        'Then only the digits stay', (tester) async {
+      // Given
+      await DsA11yHarness.pump(
+        tester,
+        DsTextField(
+          label: 'Postal code',
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+        ),
+        theme: DsTheme.light(),
+      );
+
+      // When
+      await tester.enterText(find.byType(DsTextField), 'a1b2');
+
+      // Then
+      expect(find.text('12'), findsOneWidget);
+    });
+  });
+
+  group('Given an obscured DsTextField', () {
+    for (final (name, field, autocorrect, suggestions) in [
+      (
+        'with no keyboard choices',
+        const DsTextField(label: 'Password', obscureText: true),
+        false,
+        false,
+      ),
+      (
+        'with suggestions turned back on',
+        const DsTextField(
+          label: 'Password',
+          obscureText: true,
+          enableSuggestions: true,
+        ),
+        false,
+        true,
+      ),
+    ]) {
+      testWidgets('When it is built $name, '
+          'Then autocorrect is $autocorrect and suggestions are '
+          '$suggestions', (tester) async {
+        // Given
+        final widget = field;
+
+        // When
+        await DsA11yHarness.pump(tester, widget, theme: DsTheme.light());
+
+        // Then
+        final input = tester.widget<TextField>(find.byType(TextField));
+        expect(input.autocorrect, autocorrect);
+        expect(input.enableSuggestions, suggestions);
+      });
+    }
+
+    testWidgets('When a plain field is built, '
+        'Then autocorrect and suggestions are on', (tester) async {
+      // Given
+      const widget = DsTextField(label: 'Name');
+
+      // When
+      await DsA11yHarness.pump(tester, widget, theme: DsTheme.light());
+
+      // Then
+      final input = tester.widget<TextField>(find.byType(TextField));
+      expect(input.autocorrect, isTrue);
+      expect(input.enableSuggestions, isTrue);
     });
   });
 }

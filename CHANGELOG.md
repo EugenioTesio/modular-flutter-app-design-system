@@ -13,6 +13,10 @@ semantic versioning.
   metadata key of a brand file and the path its problems report.
 - `DsSpacing.onlyDirectional`, which returns `EdgeInsetsDirectional`
   insets whose start and end sides follow the reading direction.
+- `DsTextField` takes `focusNode`, `autofillHints`, `inputFormatters`,
+  `maxLength` (with a counter in the helper style), `textCapitalization`,
+  `autocorrect`, and `enableSuggestions`. Autocorrect and suggestions are
+  off by default for obscured text.
 
 ### Changed
 
