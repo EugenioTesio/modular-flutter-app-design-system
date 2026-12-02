@@ -1,6 +1,6 @@
 // Feature: The contrast gate checks every semantic color pair of a brand in
 // both modes, and reports every failing pair with its mode, roles, ratio,
-// and required ratio (data-model.md, Contrast gate pairs).
+// and required ratio.
 import 'dart:io';
 
 import 'package:design_system/design_system.dart';
@@ -11,8 +11,8 @@ import '../support/ds_test_brands.dart';
 
 /// Brands and the pair table the tests below use.
 abstract final class _GateFixtures {
-  /// The pair table of data-model.md: each foreground, its backgrounds, and
-  /// the minimum ratio.
+  /// The expected pair table: each foreground, its backgrounds, and the
+  /// minimum ratio.
   static const List<(DsColorRole, List<DsColorRole>, double)> pairs = [
     (
       DsColorRole.textPrimary,

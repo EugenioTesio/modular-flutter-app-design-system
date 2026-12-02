@@ -1,5 +1,4 @@
-// Feature: Golden comparison tolerates cross-platform rendering
-// (contracts/golden-tests.md, Comparator).
+// Feature: Golden comparison tolerates cross-platform rendering.
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;

@@ -1,4 +1,5 @@
-# Static analysis for the design system. `flutter analyze` must report 0 issues.
+# Static analysis for the design system. `dart analyze` must report 0 issues;
+# `flutter analyze` doesn't run the lint plugin below, so it misses its reports.
 include: package:flutter_lints/flutter.yaml
 
 analyzer:

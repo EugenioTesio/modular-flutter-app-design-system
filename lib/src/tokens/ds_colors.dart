@@ -46,15 +46,22 @@ final class DsColors {
   ///
   /// Parameters:
   /// * [background] - Background color of a page.
-  /// * [surface] - Color of raised content on the page, such as cards, fields, and sheets.
-  /// * [surfaceVariant] - Color of secondary surfaces, such as a selected row or a grouped area.
+  /// * [surface] - Color of raised content on the page, such as cards,
+  ///   fields, and sheets.
+  /// * [surfaceVariant] - Color of secondary surfaces, such as a selected row
+  ///   or a grouped area.
   /// * [border] - Color of borders and dividers.
-  /// * [textPrimary] - Color of primary text on [background], [surface], and [surfaceVariant].
-  /// * [textSecondary] - Color of supporting text, such as subtitles, hints, and helper text, on [background], [surface], and [surfaceVariant].
+  /// * [textPrimary] - Color of primary text on [background], [surface], and
+  ///   [surfaceVariant].
+  /// * [textSecondary] - Color of supporting text, such as subtitles, hints,
+  ///   and helper text, on [background], [surface], and [surfaceVariant].
   /// * [textDisabled] - Color of text and icons in disabled controls.
-  /// * [textOnAction] - Color of text and icons on [actionPrimary] and [actionPrimaryPressed].
-  /// * [actionPrimary] - Color of the primary action: the primary button fill, and the text of secondary and tertiary buttons.
-  /// * [actionPrimaryPressed] - Color of the primary action while it is pressed.
+  /// * [textOnAction] - Color of text and icons on [actionPrimary] and
+  ///   [actionPrimaryPressed].
+  /// * [actionPrimary] - Color of the primary action: the primary button
+  ///   fill, and the text of secondary and tertiary buttons.
+  /// * [actionPrimaryPressed] - Color of the primary action while it is
+  ///   pressed.
   /// * [actionDisabled] - Fill color of disabled controls.
   /// * [focus] - Color of the focus ring around the focused control.
   /// * [infoBackground] - Background color of information messages.
@@ -64,7 +71,9 @@ final class DsColors {
   /// * [warningBackground] - Background color of warning messages.
   /// * [warningForeground] - Color of text and icons on [warningBackground].
   /// * [errorBackground] - Background color of error messages.
-  /// * [errorForeground] - Color of text and icons on [errorBackground], and of error text, such as a field's error, on [background] and [surface].
+  /// * [errorForeground] - Color of text and icons on [errorBackground], and
+  ///   of error text, such as a field's error, on [background] and
+  ///   [surface].
   const DsColors({
     required this.background,
     required this.surface,
@@ -103,7 +112,8 @@ final class DsColors {
   /// Color of primary text on [background], [surface], and [surfaceVariant].
   final Color textPrimary;
 
-  /// Color of supporting text, such as subtitles, hints, and helper text, on [background], [surface], and [surfaceVariant].
+  /// Color of supporting text, such as subtitles, hints, and helper text, on
+  /// [background], [surface], and [surfaceVariant].
   final Color textSecondary;
 
   /// Color of text and icons in disabled controls.
@@ -112,7 +122,8 @@ final class DsColors {
   /// Color of text and icons on [actionPrimary] and [actionPrimaryPressed].
   final Color textOnAction;
 
-  /// Color of the primary action: the primary button fill, and the text of secondary and tertiary buttons.
+  /// Color of the primary action: the primary button fill, and the text of
+  /// secondary and tertiary buttons.
   final Color actionPrimary;
 
   /// Color of the primary action while it is pressed.
@@ -145,7 +156,8 @@ final class DsColors {
   /// Background color of error messages.
   final Color errorBackground;
 
-  /// Color of text and icons on [errorBackground], and of error text, such as a field's error, on [background] and [surface].
+  /// Color of text and icons on [errorBackground], and of error text, such as
+  /// a field's error, on [background] and [surface].
   final Color errorForeground;
 
   /// Returns the color of [role].

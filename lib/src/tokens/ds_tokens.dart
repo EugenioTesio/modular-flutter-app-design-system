@@ -145,7 +145,7 @@ final class DsTokens extends ThemeExtension<DsTokens> {
     if (t > 0 && t < 1) {
       DsDebugWarnings.warnOnce(
         #dsThemeAnimation,
-        'Design system: a theme animation is running, so brand and mode '
+        'a theme animation is running, so brand and mode '
         "switches aren't instant. Pass themeAnimationStyle: "
         'AnimationStyle.noAnimation to MaterialApp.',
       );

@@ -32,8 +32,10 @@
 ///   atomic level. Neither changes what end users see, and the overlay is
 ///   always off in release builds.
 ///
-/// This is **not** a widget library to extend by subclassing: every class is
-/// `final`, so screens compose components instead.
+/// This is **not** a widget library to extend by subclassing: every
+/// component and value class is `final`, so screens compose components
+/// instead. The one class meant to be extended is [DsBrandParser], for a
+/// brand-file format the design system doesn't ship.
 ///
 /// Built-in: no component takes a brand. Each one reads every color, text
 /// style, spacing, radius, border width, opacity, and icon size from the

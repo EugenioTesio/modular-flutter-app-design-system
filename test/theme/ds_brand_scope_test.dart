@@ -1,4 +1,4 @@
-// Feature: A micro app wraps one screen, or a group of screens, in its own
+// Feature: An app wraps one screen, or a group of screens, in its own
 // brand. Every component inside uses the nearest brand, overlays keep it,
 // and it follows the app's light or dark mode.
 import 'package:design_system/design_system.dart';
@@ -64,9 +64,9 @@ void main() {
   final forest = DsTestBrands.forest;
   final red = DsTestBrands.variant(id: 'red', brandScale: _redScale);
 
-  group('Given the App Shell brand and a screen wrapped in Forest', () {
+  group("Given the app's top-level brand and a screen wrapped in Forest", () {
     testWidgets('When both render, '
-        'Then components inside use Forest and outside use the App Shell '
+        'Then components inside use Forest and outside use the top-level '
         'brand', (tester) async {
       // Given
       DsTokens? inside;
@@ -218,7 +218,7 @@ void main() {
       expect(read?.colors.actionPrimary, forest.colors.brand.shade300);
     });
 
-    testWidgets('When the App Shell replaces its top-level brand, '
+    testWidgets('When the app replaces its top-level brand, '
         'Then the screen keeps Forest', (tester) async {
       // Given
       DsTokens? read;
@@ -293,7 +293,7 @@ void main() {
     });
   });
 
-  group('Given an App Shell theme with its own platform and extension', () {
+  group('Given an app theme with its own platform and extension', () {
     testWidgets('When a scope places Forest, '
         'Then the scope keeps the platform and the app extension', (
       tester,

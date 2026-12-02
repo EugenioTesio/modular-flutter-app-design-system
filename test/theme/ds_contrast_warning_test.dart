@@ -75,8 +75,8 @@ void main() {
   setUp(DsDebugWarnings.debugReset);
 
   group('Given a brand that fails the contrast gate', () {
-    testWidgets('When the App Shell places it at the top level and the app '
-        'rebuilds, Then one warning names every failing pair', (tester) async {
+    testWidgets('When the app places it at the top level and rebuilds, '
+        'Then one warning names every failing pair', (tester) async {
       // Given
       final brand = _WarningFixtures.pale;
 
@@ -97,7 +97,7 @@ void main() {
       }
     });
 
-    testWidgets('When a micro app places it with DsBrandScope, '
+    testWidgets('When a screen places it with DsBrandScope, '
         'Then one warning names the failing pairs', (tester) async {
       // Given
       final brand = _WarningFixtures.pale;

@@ -1,5 +1,4 @@
-// Feature: DsLoadingIndicator announces what is loading (contracts/
-// design-system.md, D3, D4, and D6; data-model.md Design System row "Atoms").
+// Feature: DsLoadingIndicator announces what is loading.
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

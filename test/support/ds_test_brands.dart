@@ -83,9 +83,9 @@ abstract final class DsTestBrands {
 
   /// A spacing scale that differs from the white label's at every step.
   static const DsSpacing wideSpacing = DsSpacing(
-    xxs: 4,
-    xs: 8,
-    sm: 12,
+    xxs: 6,
+    xs: 10,
+    sm: 14,
     md: 20,
     lg: 28,
     xl: 36,

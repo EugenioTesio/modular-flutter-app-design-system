@@ -64,12 +64,12 @@ enum DsBrandParseExceptionType {
 /// ```dart
 /// switch (const DsW3cBrandParser().parseJson(brandJson)) {
 ///   case DsBrandParseSuccess(:final brand):
-///     runApp(ShellApp(brand: brand));
+///     runApp(MyApp(brand: brand));
 ///   case DsBrandParseFailure(:final exceptions):
 ///     for (final exception in exceptions) {
 ///       debugPrint('$exception');
 ///     }
-///     runApp(const ShellApp(brand: DsBrand.whiteLabel));
+///     runApp(const MyApp(brand: DsBrand.whiteLabel));
 /// }
 /// ```
 final class DsBrandParseException implements Exception {

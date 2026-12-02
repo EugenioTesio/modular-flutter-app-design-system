@@ -1,6 +1,4 @@
-// Feature: DsTextField labels, guides, and reports errors accessibly
-// (contracts/design-system.md, D1–D5 and D7; data-model.md Design System row
-// "Atoms").
+// Feature: DsTextField labels, guides, and reports errors accessibly.
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

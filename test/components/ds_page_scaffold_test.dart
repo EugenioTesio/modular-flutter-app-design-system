@@ -1,5 +1,4 @@
-// Feature: DsPageScaffold lays out every screen the same way (contracts/
-// design-system.md, D1–D4; data-model.md Design System row "Templates").
+// Feature: DsPageScaffold lays out every screen the same way.
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

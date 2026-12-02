@@ -15,8 +15,9 @@ workspace:
   - widgetbook
   - lints
 
-# Runtime dependencies are limited to the Flutter SDK (FR-056), so this package
-# can move to its own repository without changes.
+# The only runtime dependency is the Flutter SDK, so an app that depends on
+# design_system pulls in nothing else. test/architecture/package_rules_test.dart
+# checks this.
 dependencies:
   flutter:
     sdk: flutter

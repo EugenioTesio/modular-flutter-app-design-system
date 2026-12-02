@@ -1,6 +1,4 @@
-// Feature: DsButton is accessible in every variant and state
-// (contracts/design-system.md, D1–D6 and D8; data-model.md Design System row
-// "Atoms").
+// Feature: DsButton is accessible in every variant and state.
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

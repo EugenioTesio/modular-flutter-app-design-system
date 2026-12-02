@@ -18,7 +18,7 @@ import '../atoms/ds_button.dart';
 /// one structure, padding, and back behavior.
 ///
 /// This is **not** a navigation shell: tabs or a side menu shared by several
-/// screens belong in a route group's layout.
+/// screens belong in the app's own layout around those screens.
 ///
 /// Built-in:
 /// * The page uses [DsColors.background], and the title bar shows [title]

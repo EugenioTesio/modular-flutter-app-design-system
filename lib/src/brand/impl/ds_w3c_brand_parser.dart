@@ -252,6 +252,7 @@ final class DsW3cBrandParser extends DsBrandParser {
             path.startsWith('$required.'),
       );
 
+  /// Returns [problems] without repeats, ordered by path, then by type.
   static List<DsBrandParseException> _sorted(
     List<DsBrandParseException> problems,
   ) {
@@ -259,7 +260,10 @@ final class DsW3cBrandParser extends DsBrandParser {
     return [
       for (final problem in problems)
         if (seen.add((problem.path, problem.type))) problem,
-    ]..sort((a, b) => a.path.compareTo(b.path));
+    ]..sort((a, b) {
+      final byPath = a.path.compareTo(b.path);
+      return byPath != 0 ? byPath : a.type.index.compareTo(b.type.index);
+    });
   }
 
   static DsBrand _brand(String id, String name, Map<String, Object> values) {

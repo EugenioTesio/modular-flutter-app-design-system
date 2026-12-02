@@ -250,6 +250,23 @@ void main() {
     });
   });
 
+  group('Given a required token that is a bare number, not a token object', () {
+    test('When it is parsed, '
+        'Then its two problems share the path and are ordered by type', () {
+      // Given
+      BrandFileFixtures.node(file, 'spacing')['md'] = 16;
+
+      // When
+      final result = const DsW3cBrandParser().parseMap(file);
+
+      // Then
+      expect(_problems(result), [
+        ('spacing.md', DsBrandParseExceptionType.missingToken),
+        ('spacing.md', DsBrandParseExceptionType.invalidValue),
+      ]);
+    });
+  });
+
   group('Given metadata problems', () {
     test('When the metadata is missing, '
         'Then id, name, and schemaVersion are each a missingToken', () {

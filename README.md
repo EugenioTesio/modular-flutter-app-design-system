@@ -78,7 +78,7 @@ Primitive tokens are the raw values of a brand. Components never read them direc
 
 | Group | Values |
 |-------|--------|
-| Colors (`DsBrandColors`) | Six scales: `brand`, `neutral`, `success`, `warning`, `error`, and `info`. Each has shades 0 and 50–900. |
+| Colors (`DsBrandColors`) | Six scales: `brand` with shades 50–900, `neutral` with shades 0 and 50–900, and `success`, `warning`, `error`, and `info` with shades 100, 500, and 700. |
 | Typography (`DsBrandTypography`) | Seven roles: `display`, `headline`, `title`, `body`, `bodyStrong`, `label`, and `caption` |
 | Spacing (`DsSpacing`) | `xxs`, `xs`, `sm`, `md`, `lg`, `xl`, and `xxl` |
 | Radius (`DsRadius`) | `sm`, `md`, `lg`, and `pill` |

@@ -49,7 +49,7 @@ Other tokens in the file, such as shadows or extra colors, are ignored.
 
 ## Export settings that work
 
-- **Colors**: export sRGB, or include the `hex` fallback. Colors in other color spaces without `hex` are rejected.
+- **Colors**: export `srgb`, `hsl`, `hwb`, or `display-p3`. sRGB, HSL, and HWB colors are read at 8 bits per channel, like a hex color, and Display P3 colors keep their color space. A color in any other space needs the `hex` fallback, or it is rejected.
 - **Sizes**: use `px`. `rem` also works and counts as 16 px.
 - **Types**: set `$type` on each group, as the reference file does. A token with no type is rejected; types are never guessed.
 - **References**: aliases such as `"{font.family.base}"` are fine, as are `$ref` pointers, `$extends`, and `$root`. A reference to something that doesn't exist, or a loop of references, is rejected.
@@ -62,7 +62,7 @@ A brand file holds one set of colors. The design system derives the light and da
 ## Previewing a brand
 
 1. Drop the file into `widgetbook/brands/`.
-2. Restart the Widgetbook (`cd widgetbook && flutter run -d macos`).
+2. Restart the Widgetbook: `dart run melos run widgetbook:web` opens it in Chrome, and `cd widgetbook && flutter run -d macos` runs it as a macOS app.
 3. Pick the brand in the brand switcher, and look at every component in light and dark mode.
 
 If the file has problems, the brand is left out of the switcher, and "Brand files" lists each problem with its token path, its type, and what to fix.

@@ -128,6 +128,7 @@ void main() {
       expect(read.first.brightness, Brightness.light);
       expect(read.last.brightness, Brightness.dark);
       expect(printed, hasLength(1));
+      expect(printed.single, startsWith('design_system: '));
       expect(printed.single, contains('DsTheme'));
     });
   });

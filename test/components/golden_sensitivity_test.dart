@@ -1,5 +1,5 @@
-// Feature: A real visual change is caught
-// (contracts/golden-tests.md, Required tests; quickstart V6).
+// Feature: A real visual change is caught, even with the 5% golden
+// tolerance.
 //
 // The primary-color list holds the images where the primary-action color
 // fills a large area. Each of them must fail when the Forest brand's

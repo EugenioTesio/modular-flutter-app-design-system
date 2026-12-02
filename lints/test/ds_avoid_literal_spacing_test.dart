@@ -1,6 +1,5 @@
 // Feature: ds_avoid_literal_spacing reports literal spacing and radius values
-// in lib/ code and suggests the spacing helpers instead
-// (contracts/lint-rules.md).
+// in lib/ code and suggests the spacing helpers instead.
 import 'package:design_system_lints/src/rules/ds_avoid_literal_spacing.dart';
 import 'package:test/test.dart';
 

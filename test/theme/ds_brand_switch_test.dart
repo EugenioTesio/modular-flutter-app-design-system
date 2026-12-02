@@ -1,4 +1,4 @@
-// Feature: The App Shell brands the whole app from a brand file, and replacing
+// Feature: An app brands itself from a brand file at its root, and replacing
 // the brand at runtime updates every component on the next frame, with no
 // animation and no lost state.
 import 'package:design_system/design_system.dart';
@@ -67,7 +67,7 @@ void main() {
 
   setUp(DsDebugWarnings.debugReset);
 
-  group('Given the App Shell placed the Forest brand from its file', () {
+  group('Given the app placed the Forest brand from its file', () {
     testWidgets('When the screen renders, '
         'Then every component uses Forest tokens', (tester) async {
       // Given / When

@@ -1,6 +1,4 @@
-// Feature: DsInlineMessage shows each tone in its own roles (contracts/
-// design-system.md, D1–D4 and D9; data-model.md Design System row
-// "Molecules").
+// Feature: DsInlineMessage shows each tone in its own roles.
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

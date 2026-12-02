@@ -1,5 +1,5 @@
 // Feature: ds_avoid_literal_color reports literal colors in lib/ code and
-// suggests a semantic color instead (contracts/lint-rules.md).
+// suggests a semantic color instead.
 import 'package:design_system_lints/src/rules/ds_avoid_literal_color.dart';
 import 'package:test/test.dart';
 

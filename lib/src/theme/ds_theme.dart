@@ -8,8 +8,8 @@ import '../contrast/ds_contrast_gate.dart';
 import '../tokens/ds_tokens.dart';
 import 'ds_debug_warnings.dart';
 
-/// Factory for the [ThemeData] of a brand in light or dark mode: how the App
-/// Shell places the top-level brand.
+/// Factory for the [ThemeData] of a brand in light or dark mode: how an app
+/// places its top-level brand.
 ///
 /// Use this once, in the app's `MaterialApp`: `theme:
 /// DsTheme.light(brand: brand)` and `darkTheme: DsTheme.dark(brand:
@@ -191,7 +191,7 @@ abstract final class DsTheme {
     final report = DsContrastGate.check(brand);
     if (report.passed) return null;
     return [
-      'design_system: brand "${brand.id}" fails the contrast gate in '
+      'brand "${brand.id}" fails the contrast gate in '
           '${report.violations.length} pair(s). It renders exactly as its '
           'file specifies; change the brand file\'s colors to fix:',
       for (final violation in report.violations) '  $violation',

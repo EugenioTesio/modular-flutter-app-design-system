@@ -80,7 +80,7 @@ final class DsBrandParseFailure extends DsBrandParseResult {
   const DsBrandParseFailure(this.exceptions)
     : assert(exceptions.length > 0, 'A failed parse has an exception.');
 
-  /// One exception for each problem found in the file, ordered by path;
-  /// never empty.
+  /// One exception for each problem found in the file, ordered by path, then
+  /// by type; never empty.
   final List<DsBrandParseException> exceptions;
 }

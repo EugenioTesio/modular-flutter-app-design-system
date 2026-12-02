@@ -5,6 +5,27 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- Every debug warning now starts with the same `design_system: ` prefix,
+  held in one place. One warning used to start with "Design system:".
+
+### Fixed
+
+- `DsBrandParseFailure.exceptions` is now ordered by path, then by type, as
+  documented. It used to be ordered by path only, so two problems on the
+  same token could come in either order.
+- The README listed shades 0 and 50–900 for every color scale. Only
+  `neutral` has shade 0, and the feedback scales have 100, 500, and 700.
+- The brand-file guide said colors in other color spaces need a `hex`
+  fallback. `srgb`, `hsl`, `hwb`, and `display-p3` are converted; `hex` is
+  the fallback for any other space. The guide also lists the Widgetbook's
+  web command.
+- The library doc said every class is `final`. Every component and value
+  class is; `DsBrandParser` is meant to be extended.
+- API docs and examples no longer name a consuming project or app
+  architecture.
+
 ## [0.3.0] - 2026-12-02
 
 Brand parsers as a contract. **Breaking**: read Migration before upgrading.

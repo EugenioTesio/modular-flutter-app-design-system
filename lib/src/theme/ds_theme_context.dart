@@ -56,7 +56,7 @@ extension DsThemeContext on BuildContext {
     if (tokens != null) return tokens;
     DsDebugWarnings.warnOnce(
       #dsNoBrand,
-      'Design system: no brand was placed above a component, so it uses the '
+      'no brand was placed above a component, so it uses the '
       'white label. Build the app theme with DsTheme.light() and '
       'DsTheme.dark().',
     );

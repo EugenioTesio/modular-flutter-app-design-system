@@ -1,5 +1,5 @@
 // Feature: ds_avoid_primitive_color reports reads of a brand's primitive
-// color scales in design system components only (contracts/lint-rules.md).
+// color scales in design system components only.
 import 'package:design_system_lints/src/rules/ds_avoid_primitive_color.dart';
 import 'package:test/test.dart';
 
