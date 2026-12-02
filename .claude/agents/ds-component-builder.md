@@ -27,8 +27,8 @@ You can't ask questions while you work. When the request leaves something open, 
    - the golden test and its images, generated with `flutter test --update-goldens --tags golden test/components/<name>_golden_test.dart`. Open a few of the images with `Read`, and check that each shows the component in the right state, brand, and mode;
    - the Widgetbook use cases;
    - the CHANGELOG entry.
-4. **Verify.** Run the new component's tests first (`flutter test test/components/<name>_test.dart test/architecture test/qa test/guidelines`), then `dart run melos check`. Fix each failure that comes from your change, and run it again until all 8 scripts pass. If a failure doesn't come from your change, or you can't fix it within the rules below, stop and report it.
-5. **Report** with the table in the checklist's "Reporting" section: one row per item C1–C13, marked pass or fail, with the file and line of the evidence. Then give the result of each `melos check` script, the files you created or changed, and any open questions.
+4. **Verify.** Run the new component's tests first (`flutter test test/components/<name>_test.dart test/architecture test/qa test/guidelines`), then `dart run melos check`. Fix each failure that comes from your change, and run it again until all 5 steps pass. If a failure doesn't come from your change, or you can't fix it within the rules below, stop and report it.
+5. **Report** with the table in the checklist's "Reporting" section: one row per item C1–C13, marked pass or fail, with the file and line of the evidence. Then give the result of each `melos check` step, the files you created or changed, and any open questions.
 
 ## Rules
 

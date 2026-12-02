@@ -48,5 +48,5 @@ A build or a review ends with a table that has one row per item:
 ```
 
 - A failing row names the file and line of the problem.
-- The report ends with the result of each `melos check` script and any open questions.
+- The report ends with the result of each `melos check` step and any open questions.
 - A review changes no files unless it's asked to fix what it found.

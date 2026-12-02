@@ -249,18 +249,15 @@ The repository is a [Melos](https://pub.dev/packages/melos) workspace, and Melos
 dart run melos check
 ```
 
-With Melos activated globally (`dart pub global activate melos`), `melos check` does the same. It first runs `melos bootstrap`, then eight scripts, and stops at the first one that fails, naming it:
+With Melos activated globally (`dart pub global activate melos`), `melos check` does the same. It first runs `melos bootstrap`, then five steps, and stops at the first one that fails, naming it:
 
 1. `analyze:root`: `dart analyze` at the root, with the token lint;
-2. `analyze:widgetbook`: `flutter analyze` in `widgetbook/`;
-3. `analyze:lints`: `dart analyze` in `lints/`;
-4. `test:root`: `flutter test` at the root, for behavior, accessibility, goldens, and architecture;
-5. `test:qa`: the `qa` tests, with the QA switch on;
-6. `test:lints`: the lint rules' own tests;
-7. `test:widgetbook`: the Widgetbook's tests, including catalog coverage;
-8. `doc:check`: `dart doc --dry-run`, which must report 0 warnings.
+2. `melos analyze --fatal-infos`, for `widgetbook/` and `lints/`. It skips the root package, because the built-in command doesn't run the token lint;
+3. `melos test`: every package's tests, with `flutter test` for the root and the Widgetbook, and `dart test` for `lints/`;
+4. `test:qa`: the `qa` tests, with the QA switch on. The built-in test command can't pass `--tags` or `--dart-define`;
+5. `doc:check`: `dart doc --dry-run`, which must report 0 warnings.
 
-Each script also runs on its own, such as `dart run melos run test:root`. The scripts are defined under `melos:` in the root `pubspec.yaml`.
+Each step also runs on its own, such as `dart run melos test` or `dart run melos run test:qa`. The scripts are defined under `melos:` in the root `pubspec.yaml`.
 
 ### Golden tests
 

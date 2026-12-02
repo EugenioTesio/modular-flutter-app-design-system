@@ -41,38 +41,22 @@ melos:
       steps:
         - bootstrap
         - analyze:root
-        - analyze:widgetbook
-        - analyze:lints
-        - test:root
+        # The built-in analyze doesn't run the token lint plugin, so it skips
+        # the root package, which analyze:root covers.
+        - dart run melos analyze --fatal-infos --ignore=design_system
+        # The built-in test runs flutter test or dart test in every package.
+        - dart run melos test
         - test:qa
-        - test:lints
-        - test:widgetbook
         - doc:check
 
     analyze:root:
       description: dart analyze at the root, with the token lint plugin.
       run: dart analyze --fatal-infos
-    analyze:widgetbook:
-      description: flutter analyze in widgetbook/.
-      run: cd widgetbook && flutter analyze --fatal-infos
-    analyze:lints:
-      description: dart analyze in lints/.
-      run: cd lints && dart analyze --fatal-infos
 
-    test:root:
-      description: >-
-        flutter test at the root, with the golden images and the accessibility
-        harness.
-      run: flutter test
+    # The built-in test command can't pass --tags or --dart-define.
     test:qa:
       description: flutter test --tags qa, with DS_QA_IDENTIFIERS=true.
       run: flutter test --dart-define=DS_QA_IDENTIFIERS=true --tags qa
-    test:lints:
-      description: dart test in lints/.
-      run: cd lints && dart test
-    test:widgetbook:
-      description: flutter test in widgetbook/, with the catalog coverage check.
-      run: cd widgetbook && flutter test
 
     # `dart doc --dry-run` exits 0 even with warnings, so the script fails
     # unless the summary line reports 0 warnings and 0 errors.

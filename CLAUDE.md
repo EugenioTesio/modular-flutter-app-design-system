@@ -109,7 +109,7 @@ These rules add to the conventions above, in this repository only.
 
 ### Before finishing
 
-- Run `dart run melos check`. Every one of its 8 scripts must pass. It stops at the first failing script and names it.
+- Run `dart run melos check`. Every one of its 5 steps must pass. It stops at the first failing step and names it.
 
 ### Delegation
 
