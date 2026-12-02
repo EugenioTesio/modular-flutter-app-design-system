@@ -4,6 +4,7 @@ description: >-
   mode, and viewport. Local use only; never published or hosted.
 publish_to: none
 version: 0.2.0
+resolution: workspace
 
 environment:
   sdk: ^3.13.0

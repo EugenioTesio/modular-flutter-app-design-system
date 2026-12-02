@@ -5,14 +5,19 @@ description: >-
   components. Dev-only; never a runtime dependency.
 version: 0.2.0
 publish_to: none
+resolution: workspace
 
 environment:
   sdk: ^3.13.0
 
+# Pinned together, on analyzer 13 rather than the latest 14: test runners
+# that accept analyzer 14 need a newer test_api than the Flutter SDK's
+# flutter_test pins, and this package shares one resolution with the
+# design_system workspace.
 dependencies:
-  analysis_server_plugin: 0.3.26
-  analyzer: 14.7.0
+  analysis_server_plugin: 0.3.18
+  analyzer: 13.3.0
 
 dev_dependencies:
-  analyzer_testing: 0.4.5
+  analyzer_testing: 0.3.2
   test: ^1.26.0

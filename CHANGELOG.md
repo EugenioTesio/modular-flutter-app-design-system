@@ -5,6 +5,16 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- The repository is a Melos workspace. `dart run melos check` replaces
+  `tool/check.sh`, and runs the same eight checks as named scripts, such
+  as `analyze:root` and `test:qa`. The root package, `widgetbook/`, and
+  `lints/` share one dependency resolution, and `dart run melos bootstrap`
+  resolves them all. The lint plugin moves to analyzer 13.3.0 so that its
+  tests resolve with the Flutter SDK's flutter_test. No API or behavior
+  change.
+
 ## [0.2.0] - 2026-12-01
 
 Multi-brand theming. **Breaking**: read Migration before upgrading.

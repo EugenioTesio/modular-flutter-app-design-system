@@ -9,6 +9,12 @@ environment:
   sdk: ^3.13.0
   flutter: ">=3.47.0"
 
+# The Widgetbook and the lint plugin share one dependency resolution with
+# this package. Apps that depend on design_system ignore this field.
+workspace:
+  - widgetbook
+  - lints
+
 # Runtime dependencies are limited to the Flutter SDK (FR-056), so this package
 # can move to its own repository without changes.
 dependencies:
@@ -19,4 +25,60 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  melos: 8.10.1
   yaml: ^3.1.4
+
+# Repository scripts, run with `melos run <name>` or `melos <name>`.
+melos:
+  useRootAsPackage: true
+
+  scripts:
+    check:
+      description: >-
+        Resolves every package with melos bootstrap, then runs every analysis,
+        test, and documentation check of the repository, in order, and stops
+        at the first one that fails.
+      steps:
+        - bootstrap
+        - analyze:root
+        - analyze:widgetbook
+        - analyze:lints
+        - test:root
+        - test:qa
+        - test:lints
+        - test:widgetbook
+        - doc:check
+
+    analyze:root:
+      description: dart analyze at the root, with the token lint plugin.
+      run: dart analyze --fatal-infos
+    analyze:widgetbook:
+      description: flutter analyze in widgetbook/.
+      run: cd widgetbook && flutter analyze --fatal-infos
+    analyze:lints:
+      description: dart analyze in lints/.
+      run: cd lints && dart analyze --fatal-infos
+
+    test:root:
+      description: >-
+        flutter test at the root, with the golden images and the accessibility
+        harness.
+      run: flutter test
+    test:qa:
+      description: flutter test --tags qa, with DS_QA_IDENTIFIERS=true.
+      run: flutter test --dart-define=DS_QA_IDENTIFIERS=true --tags qa
+    test:lints:
+      description: dart test in lints/.
+      run: cd lints && dart test
+    test:widgetbook:
+      description: flutter test in widgetbook/, with the catalog coverage check.
+      run: cd widgetbook && flutter test
+
+    # `dart doc --dry-run` exits 0 even with warnings, so the script fails
+    # unless the summary line reports 0 warnings and 0 errors.
+    doc:check:
+      description: dart doc --dry-run at the root, with 0 warnings.
+      run: >-
+        out=$(dart doc --dry-run 2>&1) || { echo "$out"; exit 1; };
+        echo "$out" | tail -n 1;
+        echo "$out" | grep -q '^Found 0 warnings and 0 errors\.$'

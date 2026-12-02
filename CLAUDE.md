@@ -73,10 +73,12 @@ These rules add to the conventions above, in this repository only.
 ### Layout
 
 - The package is at the root. `widgetbook/` (the internal Widgetbook app) and `lints/` (the `design_system_lints` analyzer plugin) are separate projects with their own `pubspec.yaml`.
+- The root, `widgetbook/`, and `lints/` form one pub workspace with one `pubspec.lock`, managed with Melos. `dart run melos bootstrap` resolves all three.
+- `lints/` pins `analyzer` 13.3.0, with the matching `analysis_server_plugin` 0.3.18 and `analyzer_testing` 0.3.2. The `test` releases that accept `analyzer` 14 need a newer `test_api` than the Flutter SDK's `flutter_test` pins, so the workspace couldn't resolve with them. Move the three together, and only to versions whose `test` still resolves with `flutter_test`.
 - `widgetbook/brands/` is the only brands folder. The package's tests read it by path.
-- `doc/component-checklist.md` is the checklist every component meets, and `tool/check.sh` is the one command that verifies the repository.
+- `doc/component-checklist.md` is the checklist every component meets, and `dart run melos check` is the one command that verifies the repository. Its scripts live under `melos:` in the root `pubspec.yaml`.
 - Use `dart analyze` at the root. `flutter analyze` doesn't run the lint plugin, so it misses the token reports.
-- The test tags are `golden` and `qa`, listed under "Test tags" in `README.md`. There is no `dart_test.yaml`, so the runner warns about undeclared tags; ignore that warning. A new tag gets a row in that table, and `tool/check.sh` names it in its own command if it needs one.
+- The test tags are `golden` and `qa`, listed under "Test tags" in `README.md`. There is no `dart_test.yaml`, so the runner warns about undeclared tags; ignore that warning. A new tag gets a row in that table, and the Melos script that needs it names it in its own command.
 
 ### Tokens
 
@@ -107,7 +109,7 @@ These rules add to the conventions above, in this repository only.
 
 ### Before finishing
 
-- Run `tool/check.sh`. Every one of its 8 steps must pass. It stops at the first failing step and names it.
+- Run `dart run melos check`. Every one of its 8 scripts must pass. It stops at the first failing script and names it.
 
 ### Delegation
 

@@ -35,23 +35,30 @@ final class DsRuleFixture extends AnalysisRuleTest {
     );
   }
 
+  /// Writes the package config of the package under test.
+  ///
+  /// It replaces the default package, which is always named `test`, with
+  /// `design_system`, and adds the Flutter stub.
+  ///
+  /// Parameters:
+  /// * [config] - Packages to add alongside `design_system` and `flutter`.
   @override
-  void writeTestPackageConfig2({
-    PackageConfigFileBuilder? config,
-    String? languageVersion,
-  }) {
+  void writeTestPackageConfig(PackageConfigFileBuilder config) {
     const flutterRoot = '/packages/ds_flutter_stub';
     for (final MapEntry(key: file, value: content)
         in DsRuleFixture._flutter.entries) {
       newFile('$flutterRoot/lib/$file', content);
     }
-    final withFlutter = (config ?? PackageConfigFileBuilder()).copy()
+    final packages = config.copy()
+      ..add(
+        name: 'design_system',
+        rootFolder: getFolder(testPackageRootPath),
+        languageVersion: testPackageLanguageVersion,
+      )
       ..add(name: 'flutter', rootFolder: getFolder(flutterRoot));
-    writePackageConfig2(
-      testPackageRootPath,
-      config: withFlutter,
-      languageVersion: languageVersion,
-      packageName: 'design_system',
+    writePackageConfig(
+      '$testPackageRootPath/.dart_tool/package_config.json',
+      packages,
     );
   }
 

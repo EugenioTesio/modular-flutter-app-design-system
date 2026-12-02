@@ -2,7 +2,7 @@
 
 Every new component has to meet each item below before it is merged, and a review of an existing component reports the same items. The `ds-component-builder` agent and human reviewers both use this file, so it's the only copy of the checklist.
 
-`<Name>` is the class name, such as `DsBadge`. `<name>` is its snake-case form, such as `ds_badge`, and `<level>` is the folder of its atomic level: `atoms`, `molecules`, `organisms`, or `templates`. "Checked by" names what fails when the item is missed. `tool/check.sh` runs every check except review.
+`<Name>` is the class name, such as `DsBadge`. `<name>` is its snake-case form, such as `ds_badge`, and `<level>` is the folder of its atomic level: `atoms`, `molecules`, `organisms`, or `templates`. "Checked by" names what fails when the item is missed. `dart run melos check` runs every check except review.
 
 ## Items
 
@@ -48,5 +48,5 @@ A build or a review ends with a table that has one row per item:
 ```
 
 - A failing row names the file and line of the problem.
-- The report ends with the result of each `tool/check.sh` step and any open questions.
+- The report ends with the result of each `melos check` script and any open questions.
 - A review changes no files unless it's asked to fix what it found.

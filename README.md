@@ -243,22 +243,24 @@ A test (`widgetbook/test/`) checks that every component in the catalog has at le
 
 ### One command
 
-Before you finish a change, run the whole check:
+The repository is a [Melos](https://pub.dev/packages/melos) workspace, and Melos is a dev dependency. Before you finish a change, run the whole check:
 
 ```bash
-tool/check.sh
+dart run melos check
 ```
 
-It resolves dependencies, then runs eight steps, and stops at the first one that fails, naming it:
+With Melos activated globally (`dart pub global activate melos`), `melos check` does the same. It first runs `melos bootstrap`, then eight scripts, and stops at the first one that fails, naming it:
 
-1. `dart analyze` at the root, with the token lint;
-2. `flutter analyze` in `widgetbook/`;
-3. `dart analyze` in `lints/`;
-4. `flutter test` at the root: behavior, accessibility, goldens, and architecture;
-5. the `qa` tests, with the QA switch on;
-6. the lint rules' own tests;
-7. the Widgetbook's tests, including catalog coverage;
-8. `dart doc --dry-run`, which must report 0 warnings.
+1. `analyze:root`: `dart analyze` at the root, with the token lint;
+2. `analyze:widgetbook`: `flutter analyze` in `widgetbook/`;
+3. `analyze:lints`: `dart analyze` in `lints/`;
+4. `test:root`: `flutter test` at the root, for behavior, accessibility, goldens, and architecture;
+5. `test:qa`: the `qa` tests, with the QA switch on;
+6. `test:lints`: the lint rules' own tests;
+7. `test:widgetbook`: the Widgetbook's tests, including catalog coverage;
+8. `doc:check`: `dart doc --dry-run`, which must report 0 warnings.
+
+Each script also runs on its own, such as `dart run melos run test:root`. The scripts are defined under `melos:` in the root `pubspec.yaml`.
 
 ### Golden tests
 
@@ -285,7 +287,7 @@ The repository uses two test tags, and there is no `dart_test.yaml`. The tags ar
 | `golden` | Golden image comparisons, through `DsGoldenMatrix.describeGoldens` | `flutter test --tags golden` |
 | `qa` | QA identifier checks, which skip themselves unless the QA switch is on | `flutter test --dart-define=DS_QA_IDENTIFIERS=true --tags qa` |
 
-`tool/check.sh` names the tags it needs in its own commands. Because the tags aren't declared in a `dart_test.yaml`, a run that loads tagged tests prints "Warning: A tag was used that wasn't specified in dart_test.yaml.", followed by the tests that use it. That's expected and harmless. A misspelled tag gives no error, though: the test just drops out of `--tags` runs, so copy the tag from this table. Add a row here when you add a tag.
+The `check` scripts name the tags they need in their own commands. Because the tags aren't declared in a `dart_test.yaml`, a run that loads tagged tests prints "Warning: A tag was used that wasn't specified in dart_test.yaml.", followed by the tests that use it. That's expected and harmless. A misspelled tag gives no error, though: the test just drops out of `--tags` runs, so copy the tag from this table. Add a row here when you add a tag.
 
 ## Building components with an agent
 
@@ -302,7 +304,7 @@ In Claude Code, the `ds-component-builder` agent ([.claude/agents/ds-component-b
 Use ds-component-builder to create DsBadge, an atom that shows a short label in info, success, warning, or error tones.
 ```
 
-- **It finishes with proof.** It runs `tool/check.sh`, and reports each checklist item as pass or fail, with the file and line.
+- **It finishes with proof.** It runs `dart run melos check`, and reports each checklist item as pass or fail, with the file and line.
 - **It refuses shortcuts.** It declines a brand parameter, literal values, primitive colors in a component, and new tokens or roles added silently, and it proposes the compliant alternative instead.
 - **It reviews.** "Review DsCard" returns the checklist for an existing component, without changing files unless asked.
 - **A hook asks for its review.** Whenever Claude edits or writes a file in `lib/src/components/`, a hook in [.claude/settings.json](.claude/settings.json) reminds it to have the agent review and fix that component once its edits are done. The hook skips the agent's own edits. It works in sessions started in this repository, and a parent repository that includes this one as a git submodule can forward it. It needs `jq`.
@@ -328,10 +330,12 @@ Use ds-component-builder to create DsBadge, an atom that shows a short label in 
 To work on the package itself:
 
 ```bash
-flutter pub get
+dart run melos bootstrap
 dart analyze
 flutter test
 ```
+
+The root package, `widgetbook/`, and `lints/` form one pub workspace, so `melos bootstrap` resolves all three at once into one `pubspec.lock`. The lint plugin pins `analyzer` 13.3.0, the newest one whose `test` runner resolves alongside the Flutter SDK's `flutter_test`.
 
 | Folder | What it holds |
 |--------|---------------|
@@ -340,7 +344,6 @@ flutter test
 | `lints/` | `design_system_lints`, the analyzer plugin |
 | `test/` | Behavior, accessibility, golden, QA, guidelines, and architecture tests |
 | `doc/` | The brand-file guide, the component checklist, and images |
-| `tool/` | `check.sh` |
 | `.claude/` | The component agent and its review hook |
 
 To try an unreleased change in an app, add a git-ignored `pubspec_overrides.yaml` to the app that points `design_system` to a local checkout of this repository:
