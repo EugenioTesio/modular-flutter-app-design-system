@@ -2,7 +2,7 @@ name: design_system
 description: >-
   A multi-brand Flutter design system: brands from W3C Design Tokens files,
   semantic tokens, light and dark themes, and accessible atomic components.
-version: 0.3.0
+version: 0.4.0
 publish_to: none
 
 environment:
