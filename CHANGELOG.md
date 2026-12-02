@@ -206,10 +206,9 @@ warning where it's used.
   )
   ```
 
-- Pass a step to `DsCard.padding` and `DsLoadingIndicator.size`. A card
-  with uneven padding can wrap its child in `Padding` with
-  `context.dsSpacing.symmetric(...)` and use `DsSpacingStep.xxs` or the
-  step of its smallest side.
+- Pass a step to `DsCard.padding` and `DsLoadingIndicator.size`. For a
+  card with uneven padding, pass the step of its narrowest side and wrap
+  the child in a `Padding` with `context.dsSpacing.only(...)` for the rest.
 
   ```dart
   // Before
