@@ -24,6 +24,9 @@ semantic versioning.
 
 ### Changed
 
+- **Breaking** (lints): corner radii are reported by a new rule,
+  `ds_avoid_literal_radius`, instead of `ds_avoid_literal_spacing`, so each
+  rule name says what it checks. See Migration.
 - The contrast gate checks three more pairs at 4.5:1, which the components
   and docs already relied on: `textSecondary` on `surfaceVariant`, and
   `errorForeground` on `background` and `surface`. The white label and the
@@ -140,6 +143,27 @@ warning where it's used.
 
   // After
   DsTextField(label: 'Email', hintText: 'name@example.com')
+  ```
+
+- If `analysis_options.yaml` switches off `ds_avoid_literal_spacing`
+  under the plugin's `diagnostics:`, add the same line for
+  `ds_avoid_literal_radius` to keep corner radii unreported too.
+
+  ```yaml
+  # Before
+  plugins:
+    design_system_lints:
+      path: ../design-system/lints
+      diagnostics:
+        ds_avoid_literal_spacing: false
+
+  # After
+  plugins:
+    design_system_lints:
+      path: ../design-system/lints
+      diagnostics:
+        ds_avoid_literal_spacing: false
+        ds_avoid_literal_radius: false
   ```
 
 ## [0.3.0] - 2026-12-02

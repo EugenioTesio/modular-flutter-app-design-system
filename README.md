@@ -174,12 +174,13 @@ The repository's tests run the gate on every file in `widgetbook/brands/`. In de
 
 ### Token lint
 
-`lints/` holds `design_system_lints`, an analyzer plugin with four rules:
+`lints/` holds `design_system_lints`, an analyzer plugin with five rules:
 
 | Rule | Where it applies | What it reports |
 |------|------------------|-----------------|
 | `ds_avoid_literal_color` | All `lib/` code | `Color(...)` literals, `Colors.*`, and `CupertinoColors.*` (`Colors.transparent` is allowed) |
-| `ds_avoid_literal_spacing` | All `lib/` code | Number literals in `EdgeInsets`, `SizedBox` sizes, `Row`/`Column`/`Wrap` spacing, and corner radii |
+| `ds_avoid_literal_spacing` | All `lib/` code | Number literals in `EdgeInsets`, `SizedBox` sizes, and `Row`/`Column`/`Wrap` spacing |
+| `ds_avoid_literal_radius` | All `lib/` code | Number literals in `BorderRadius.circular` and `Radius.circular` |
 | `ds_avoid_literal_component_value` | Components only | Literal icon sizes, border widths, and opacities |
 | `ds_avoid_primitive_color` | Components only | Reads of the brand's primitive color scales |
 
