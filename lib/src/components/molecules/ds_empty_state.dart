@@ -10,7 +10,7 @@ import '../../guidelines/ds_guidelines_frame.dart';
 import '../../layout/ds_gap.dart';
 import '../../qa/ds_qa_semantics.dart';
 import '../../theme/ds_theme_context.dart';
-import '../../tokens/ds_spacing.dart';
+import '../../brand/ds_spacing.dart';
 import '../atoms/ds_button.dart';
 
 /// Widget that fills an area that has no content yet, and suggests what to

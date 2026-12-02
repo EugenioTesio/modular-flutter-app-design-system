@@ -7,6 +7,17 @@ semantic versioning.
 
 ### Changed
 
+- `lib/src/` now follows the two token layers. Spacing, radius, border
+  widths, opacities, and icon sizes moved from `tokens/` to `brand/`, next
+  to the other primitives a brand file defines. The semantic mapping moved
+  from `theme/` to `tokens/`, the debug-warning helper to `debug/`, the W3C
+  parser from `brand/impl/` to `brand/w3c/`, and `ds_color_scale.dart` is
+  now `ds_color_scales.dart`. The public library is unchanged; only code
+  that imports `package:design_system/src/…` directly must update its
+  imports.
+- The sample brand file `widgetbook/brands/sample_forest.json` is now
+  `forest.json`. Every brand file is named after its brand id, and a test
+  checks it.
 - Every debug warning now starts with the same `design_system: ` prefix,
   held in one place. One warning used to start with "Design system:".
 

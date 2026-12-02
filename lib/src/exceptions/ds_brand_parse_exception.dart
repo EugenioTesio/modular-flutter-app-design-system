@@ -1,6 +1,6 @@
 /// @docImport '../brand/ds_brand_parse_result.dart';
 /// @docImport '../brand/ds_brand_parser.dart';
-/// @docImport '../brand/impl/ds_w3c_brand_parser.dart';
+/// @docImport '../brand/w3c/ds_w3c_brand_parser.dart';
 library;
 
 /// Value that names why part of a brand file was rejected.

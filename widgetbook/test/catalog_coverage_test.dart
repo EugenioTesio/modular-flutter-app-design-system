@@ -120,7 +120,7 @@ void main() {
       'gate', () {
     final files = {
       ..._repositoryFiles(),
-      'pale_brand.json': File('../test/contrast/fixtures/pale_brand.json')
+      'pale.json': File('../test/fixtures/pale.json')
           .readAsStringSync(),
     };
 
@@ -141,7 +141,7 @@ void main() {
       expect(addon.label(pale), '⚠ Pale');
       expect(addon.label(DsBrand.whiteLabel), 'White label');
       final file = brands.files.singleWhere(
-        (file) => file.fileName == 'pale_brand.json',
+        (file) => file.fileName == 'pale.json',
       );
       expect(file.contrast!.passed, isFalse);
     });
@@ -155,7 +155,7 @@ void main() {
       addTearDown(tester.view.reset);
       final brands = BrandFileLoader.fromContents(files);
       final file = brands.files.singleWhere(
-        (file) => file.fileName == 'pale_brand.json',
+        (file) => file.fileName == 'pale.json',
       );
       final brandFiles =
           CatalogDirectory.build(
@@ -193,7 +193,7 @@ void main() {
     test('When two files share an id, '
         'Then the second is invalid with a duplicate-id problem', () {
       // Given
-      final forest = File('brands/sample_forest.json').readAsStringSync();
+      final forest = File('brands/forest.json').readAsStringSync();
       final files = {'a_forest.json': forest, 'b_forest.json': forest};
 
       // When

@@ -16,7 +16,7 @@ abstract final class BrandFileFixtures {
   /// Returns a fresh, decoded copy of a file in `widgetbook/brands/`.
   ///
   /// Parameters:
-  /// * [fileName] - The file's name, such as `sample_forest.json`.
+  /// * [fileName] - The file's name, such as `forest.json`.
   static Map<String, Object?> read(String fileName) =>
       jsonDecode(File('widgetbook/brands/$fileName').readAsStringSync())
           as Map<String, Object?>;

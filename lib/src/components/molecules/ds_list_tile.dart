@@ -9,7 +9,7 @@ import '../../catalog/ds_component_info.dart';
 import '../../guidelines/ds_guidelines_frame.dart';
 import '../../qa/ds_qa_semantics.dart';
 import '../../theme/ds_theme_context.dart';
-import '../../tokens/ds_spacing.dart';
+import '../../brand/ds_spacing.dart';
 
 /// Widget that shows one row of a list: a title, an optional subtitle, and
 /// optional leading and trailing widgets.

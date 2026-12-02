@@ -1,7 +1,7 @@
 // Feature: DsTokens carries one brand's resolved tokens for one mode, and a
 // brand or mode switch never shows values between two brands.
 import 'package:design_system/design_system.dart';
-import 'package:design_system/src/theme/ds_debug_warnings.dart';
+import 'package:design_system/src/debug/ds_debug_warnings.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 

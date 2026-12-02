@@ -7,14 +7,14 @@ library;
 import 'package:flutter/material.dart';
 
 import '../brand/ds_brand.dart';
-import '../theme/ds_debug_warnings.dart';
-import '../theme/ds_semantic_mapping.dart';
-import 'ds_border_widths.dart';
+import '../debug/ds_debug_warnings.dart';
+import 'ds_semantic_mapping.dart';
+import '../brand/ds_border_widths.dart';
 import 'ds_colors.dart';
-import 'ds_icon_sizes.dart';
-import 'ds_opacities.dart';
-import 'ds_radius.dart';
-import 'ds_spacing.dart';
+import '../brand/ds_icon_sizes.dart';
+import '../brand/ds_opacities.dart';
+import '../brand/ds_radius.dart';
+import '../brand/ds_spacing.dart';
 import 'ds_typography.dart';
 
 /// Value that holds every resolved token of one brand in one mode, carried

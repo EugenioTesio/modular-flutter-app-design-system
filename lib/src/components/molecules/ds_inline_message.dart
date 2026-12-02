@@ -9,7 +9,7 @@ import '../../guidelines/ds_guidelines_frame.dart';
 import '../../layout/ds_gap.dart';
 import '../../qa/ds_qa_semantics.dart';
 import '../../theme/ds_theme_context.dart';
-import '../../tokens/ds_spacing.dart';
+import '../../brand/ds_spacing.dart';
 
 /// Value that sets the meaning, and so the colors and icon, of a
 /// [DsInlineMessage].

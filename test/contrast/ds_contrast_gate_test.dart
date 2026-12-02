@@ -42,9 +42,8 @@ abstract final class _GateFixtures {
   ];
 
   /// The pale fixture: the white label with a pale brand 600.
-  static DsBrand get pale => _GateFixtures.parse(
-    File('test/contrast/fixtures/pale_brand.json').readAsStringSync(),
-  );
+  static DsBrand get pale =>
+      _GateFixtures.parse(File('test/fixtures/pale.json').readAsStringSync());
 
   /// A brand whose every color is the same gray, so every pair measures
   /// 1.00 and fails.

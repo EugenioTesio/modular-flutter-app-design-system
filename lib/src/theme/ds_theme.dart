@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import '../brand/ds_brand.dart';
 import '../contrast/ds_contrast_gate.dart';
 import '../tokens/ds_tokens.dart';
-import 'ds_debug_warnings.dart';
+import '../debug/ds_debug_warnings.dart';
 
 /// Factory for the [ThemeData] of a brand in light or dark mode: how an app
 /// places its top-level brand.

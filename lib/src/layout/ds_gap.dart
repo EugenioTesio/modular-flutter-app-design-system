@@ -7,7 +7,7 @@ import '../guidelines/ds_guidelines.dart';
 import '../guidelines/ds_guidelines_colors.dart';
 import '../guidelines/ds_guidelines_mode.dart';
 import '../theme/ds_theme_context.dart';
-import '../tokens/ds_spacing.dart';
+import '../brand/ds_spacing.dart';
 
 /// Widget that leaves a square gap of one spacing step of the nearest
 /// brand.

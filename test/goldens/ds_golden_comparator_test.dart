@@ -6,7 +6,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'ds_golden_comparator.dart';
+import '../support/ds_golden_comparator.dart';
 
 /// Builds the PNG images the comparisons use.
 abstract final class _TestImages {

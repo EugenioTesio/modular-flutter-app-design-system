@@ -14,7 +14,7 @@ final class WidgetbookBrandFile {
     this.contrast,
   });
 
-  /// The file's name, such as `sample_forest.json`.
+  /// The file's name, such as `forest.json`.
   final String fileName;
 
   /// Optional brand the file describes; null when the file is invalid.

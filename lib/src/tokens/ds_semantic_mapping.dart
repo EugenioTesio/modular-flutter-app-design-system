@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../brand/ds_brand.dart';
 import '../contrast/ds_contrast.dart';
-import '../tokens/ds_colors.dart';
+import 'ds_colors.dart';
 
 /// Helper that maps a brand's primitive colors to the semantic roles of one
 /// mode.

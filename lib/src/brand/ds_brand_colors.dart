@@ -4,7 +4,7 @@ library;
 
 import 'package:flutter/foundation.dart';
 
-import 'ds_color_scale.dart';
+import 'ds_color_scales.dart';
 
 /// Value that holds every color scale of a brand: its primitive colors.
 ///

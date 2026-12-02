@@ -1,5 +1,5 @@
 /// @docImport '../brand/ds_brand.dart';
-/// @docImport '../brand/ds_color_scale.dart';
+/// @docImport '../brand/ds_color_scales.dart';
 /// @docImport '../theme/ds_theme.dart';
 /// @docImport '../theme/ds_theme_context.dart';
 library;

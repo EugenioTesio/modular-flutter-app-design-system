@@ -59,7 +59,7 @@ Object scale(DsBrandColors colors) => colors.brand;
     test('When the same reads are in a file outside src/components/, '
         'Then nothing is reported', () async {
       // Given
-      final path = t.pathOf('lib/src/theme/ds_semantic_mapping.dart');
+      final path = t.pathOf('lib/src/tokens/ds_semantic_mapping.dart');
       t.newFile(path, reads);
 
       // When / Then

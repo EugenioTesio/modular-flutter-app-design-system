@@ -1,5 +1,5 @@
 /// @docImport '../../tokens/ds_colors.dart';
-/// @docImport '../../tokens/ds_icon_sizes.dart';
+/// @docImport '../../brand/ds_icon_sizes.dart';
 /// @docImport 'ds_button.dart';
 /// @docImport '../../qa/ds_qa_identifiers.dart';
 library;

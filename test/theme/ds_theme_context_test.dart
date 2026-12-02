@@ -1,7 +1,7 @@
 // Feature: Components read tokens from the nearest brand above them, and fall
 // back to the white label, with one debug warning, when there is none.
 import 'package:design_system/design_system.dart';
-import 'package:design_system/src/theme/ds_debug_warnings.dart';
+import 'package:design_system/src/debug/ds_debug_warnings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

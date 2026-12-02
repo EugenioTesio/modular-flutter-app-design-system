@@ -4,7 +4,7 @@
 import 'dart:io';
 
 import 'package:design_system/design_system.dart';
-import 'package:design_system/src/theme/ds_debug_warnings.dart';
+import 'package:design_system/src/debug/ds_debug_warnings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -14,13 +14,13 @@ import '../support/ds_test_brands.dart';
 abstract final class _WarningFixtures {
   /// The pale fixture: the white label with a pale brand 600.
   static DsBrand get pale => _WarningFixtures.parse(
-    File('test/contrast/fixtures/pale_brand.json').readAsStringSync(),
+    File('test/fixtures/pale.json').readAsStringSync(),
   );
 
   /// Another failing brand with the pale fixture's id: the same file with a
   /// different display name.
   static DsBrand get paleTwin => _WarningFixtures.parse(
-    File('test/contrast/fixtures/pale_brand.json')
+    File('test/fixtures/pale.json')
         .readAsStringSync()
         .replaceFirst('"Pale"', '"Pale twin"'),
   );

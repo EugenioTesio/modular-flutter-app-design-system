@@ -11,7 +11,7 @@ abstract final class DsTestBrands {
   /// and dark mode.
   static final List<DsBrand> all = [
     fromFile('white_label.json'),
-    fromFile('sample_forest.json'),
+    fromFile('forest.json'),
   ];
 
   /// The Forest sample brand.
@@ -20,7 +20,7 @@ abstract final class DsTestBrands {
   /// Returns the brand of a file in `widgetbook/brands/`.
   ///
   /// Parameters:
-  /// * [fileName] - The file's name, such as `sample_forest.json`.
+  /// * [fileName] - The file's name, such as `forest.json`.
   ///
   /// Throws a [StateError] naming every problem when the file is invalid.
   static DsBrand fromFile(String fileName) {

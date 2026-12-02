@@ -8,7 +8,7 @@ import '../../catalog/ds_component_info.dart';
 import '../../guidelines/ds_guidelines_frame.dart';
 import '../../qa/ds_qa_semantics.dart';
 import '../../theme/ds_theme_context.dart';
-import '../../tokens/ds_spacing.dart';
+import '../../brand/ds_spacing.dart';
 import '../atoms/ds_button.dart';
 
 /// Widget that lays out a whole screen: a title bar, a padded body, and an

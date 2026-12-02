@@ -1,7 +1,7 @@
 /// @docImport '../theme/ds_brand_scope.dart';
 /// @docImport '../theme/ds_theme.dart';
 /// @docImport 'ds_brand_parser.dart';
-/// @docImport 'impl/ds_w3c_brand_parser.dart';
+/// @docImport 'w3c/ds_w3c_brand_parser.dart';
 library;
 
 import '../exceptions/ds_brand_parse_exception.dart';

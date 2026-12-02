@@ -1,5 +1,6 @@
 // Feature: The repository's brand files stay valid: the reference file
-// mirrors the built-in white label, and parsing stays fast.
+// mirrors the built-in white label, each file is named after its brand id,
+// and parsing stays fast.
 import 'dart:io';
 
 import 'package:design_system/design_system.dart';
@@ -43,11 +44,28 @@ void main() {
       expect(failures, isEmpty);
     });
 
-    test('When sample_forest.json is parsed 20 times, '
+    test('When every brand file is parsed, '
+        'Then each file is named after its brand id', () {
+      // Given
+      expect(files, isNotEmpty);
+
+      // When
+      final mismatches = {
+        for (final file in files)
+          if (const DsW3cBrandParser().parseJson(file.readAsStringSync())
+              case DsBrandParseSuccess(:final brand))
+            if (file.uri.pathSegments.last != '${brand.id}.json')
+              file.uri.pathSegments.last: brand.id,
+      };
+
+      // Then
+      expect(mismatches, isEmpty);
+    });
+
+    test('When forest.json is parsed 20 times, '
         'Then the median parse takes under 100 ms', () {
       // Given
-      final json = File('widgetbook/brands/sample_forest.json')
-          .readAsStringSync();
+      final json = File('widgetbook/brands/forest.json').readAsStringSync();
 
       // When
       final durations = [

@@ -8,7 +8,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'brand_file_fixtures.dart';
+import '../../fixtures/brand_file_fixtures.dart';
 
 typedef _Problem = (String path, DsBrandParseExceptionType type);
 
