@@ -78,7 +78,7 @@ These rules add to the conventions above, in this repository only.
 - `widgetbook/brands/` is the only brands folder. The package's tests read it by path.
 - `doc/component-checklist.md` is the checklist every component meets, and `dart run melos check` is the one command that verifies the repository. Its scripts live under `melos:` in the root `pubspec.yaml`.
 - Use `dart analyze` at the root. `flutter analyze` doesn't run the lint plugin, so it misses the token reports.
-- The test tags are `golden` and `qa`, listed under "Test tags" in `README.md`. There is no `dart_test.yaml`, so the runner warns about undeclared tags; ignore that warning. A new tag gets a row in that table, and the Melos script that needs it names it in its own command.
+- The test tags are `golden` and `qa`, listed under "Test tags" in `README.md`. There is no `dart_test.yaml`, so the runner warns about undeclared tags; ignore that warning. A new tag gets a row in that table. If `melos check` must run its tests with extra flags, as with `qa`, add a script under `melos:` in `pubspec.yaml` and a step that calls it.
 
 ### Tokens
 

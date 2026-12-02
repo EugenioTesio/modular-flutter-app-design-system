@@ -284,7 +284,7 @@ The repository uses two test tags, and there is no `dart_test.yaml`. The tags ar
 | `golden` | Golden image comparisons, through `DsGoldenMatrix.describeGoldens` | `flutter test --tags golden` |
 | `qa` | QA identifier checks, which skip themselves unless the QA switch is on | `flutter test --dart-define=DS_QA_IDENTIFIERS=true --tags qa` |
 
-The `check` scripts name the tags they need in their own commands. Because the tags aren't declared in a `dart_test.yaml`, a run that loads tagged tests prints "Warning: A tag was used that wasn't specified in dart_test.yaml.", followed by the tests that use it. That's expected and harmless. A misspelled tag gives no error, though: the test just drops out of `--tags` runs, so copy the tag from this table. Add a row here when you add a tag.
+In `melos check`, only the `test:qa` step passes a tag. The golden images run with the rest of the tests in `melos test`. Because the tags aren't declared in a `dart_test.yaml`, a run that loads tagged tests prints "Warning: A tag was used that wasn't specified in dart_test.yaml.", followed by the tests that use it. That's expected and harmless. A misspelled tag gives no error, though: the test just drops out of `--tags` runs, so copy the tag from this table. Add a row here when you add a tag.
 
 ## Building components with an agent
 
