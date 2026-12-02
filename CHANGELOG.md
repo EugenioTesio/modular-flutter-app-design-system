@@ -76,6 +76,8 @@ semantic versioning.
 
 - `DsTokens.resolve` and `DsTheme.forBrightness` are replaced by
   `fromBrand`, and `DsColors.role(role)` by `DsColors[role]`. See Migration.
+- `DsTextField.hint` is renamed `hintText`, like `helperText`, `errorText`,
+  and Flutter's own `InputDecoration.hintText`. See Migration.
 
 ### Fixed
 
@@ -128,6 +130,16 @@ warning where it's used.
   final tokens = DsTokens.fromBrand(brand, Brightness.dark);
   final theme = DsTheme.fromBrand(brand, brightness);
   final color = context.dsColors[DsColorRole.textSecondary];
+  ```
+
+- Pass the text field's example as `hintText`.
+
+  ```dart
+  // Before
+  DsTextField(label: 'Email', hint: 'name@example.com')
+
+  // After
+  DsTextField(label: 'Email', hintText: 'name@example.com')
   ```
 
 ## [0.3.0] - 2026-12-02

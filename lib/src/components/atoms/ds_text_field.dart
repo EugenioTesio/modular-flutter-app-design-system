@@ -52,7 +52,8 @@ final class DsTextField extends StatelessWidget {
   ///   Localize it.
   /// * [controller] - Optional controller that holds the text. When null,
   ///   the field keeps its own text.
-  /// * [hint] - Optional example shown while the field is empty.
+  /// * [hintText] - Optional example shown while the field is empty.
+  /// * [hint] - Former name of [hintText]; pass one or the other.
   /// * [helperText] - Optional guidance shown below the field.
   /// * [errorText] - Optional error message. When not null, it replaces
   ///   [helperText] and shows the error state.
@@ -89,7 +90,8 @@ final class DsTextField extends StatelessWidget {
     super.key,
     required this.label,
     this.controller,
-    this.hint,
+    String? hintText,
+    @Deprecated('Use hintText. Removed in 0.5.0.') String? hint,
     this.helperText,
     this.errorText,
     this.obscureText = false,
@@ -106,7 +108,11 @@ final class DsTextField extends StatelessWidget {
     this.autocorrect,
     this.enableSuggestions,
     this.qaIdentifier,
-  });
+  }) : assert(
+         hintText == null || hint == null,
+         'Pass hintText or the deprecated hint, not both.',
+       ),
+       hintText = hintText ?? hint;
 
   /// Metadata of this component: atom, stable since 0.1.0.
   static const DsComponentInfo info = DsComponentInfo(
@@ -123,7 +129,11 @@ final class DsTextField extends StatelessWidget {
   final TextEditingController? controller;
 
   /// Optional example shown while the field is empty.
-  final String? hint;
+  final String? hintText;
+
+  /// Former name of [hintText].
+  @Deprecated('Use hintText. Removed in 0.5.0.')
+  String? get hint => hintText;
 
   /// Optional guidance shown below the field.
   final String? helperText;
@@ -206,7 +216,7 @@ final class DsTextField extends StatelessWidget {
       style: context.dsTypography.body.copyWith(color: textColor),
       decoration: InputDecoration(
         labelText: label,
-        hintText: hint,
+        hintText: hintText,
         helperText: helperText,
         errorText: errorText,
         helperMaxLines: 3,

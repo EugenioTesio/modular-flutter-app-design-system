@@ -62,4 +62,18 @@ void main() {
       expect(tone, DsFeedbackTone.error);
     });
   });
+
+  group('Given a DsTextField built with the deprecated hint', () {
+    test('When its hint is read, Then it is the hintText', () {
+      // Given
+      const field = DsTextField(label: 'Email', hint: 'name@example.com');
+
+      // When
+      final hint = field.hintText;
+
+      // Then
+      expect(hint, 'name@example.com');
+      expect(field.hint, hint);
+    });
+  });
 }

@@ -68,7 +68,7 @@ final class DsComponentCases {
       'labeled': () => const DsTextField(label: 'Email'),
       'showing a hint and helper text': () => const DsTextField(
         label: 'Email',
-        hint: 'name@example.com',
+        hintText: 'name@example.com',
         helperText: 'We send the receipt to this address.',
       ),
       'showing an error': () => const DsTextField(

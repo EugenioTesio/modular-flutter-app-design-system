@@ -47,7 +47,7 @@ abstract final class AtomUseCases {
     WidgetbookUseCase(
       name: 'Hint and helper',
       builder: (_) => const _TextFieldUseCase(
-        hint: 'name@example.com',
+        hintText: 'name@example.com',
         helperText: 'We send the receipt here.',
       ),
     ),
@@ -123,7 +123,7 @@ final class _ButtonUseCase extends StatelessWidget {
 final class _TextFieldUseCase extends StatelessWidget {
   const _TextFieldUseCase({
     this.label = 'Email',
-    this.hint,
+    this.hintText,
     this.helperText,
     this.errorText,
     this.enabled = true,
@@ -131,7 +131,7 @@ final class _TextFieldUseCase extends StatelessWidget {
   });
 
   final String label;
-  final String? hint;
+  final String? hintText;
   final String? helperText;
   final String? errorText;
   final bool enabled;
@@ -143,7 +143,7 @@ final class _TextFieldUseCase extends StatelessWidget {
     return UseCaseFrame(
       child: DsTextField(
         label: knobs.string(label: 'label', initialValue: label),
-        hint: knobs.stringOrNull(label: 'hint', initialValue: hint),
+        hintText: knobs.stringOrNull(label: 'hintText', initialValue: hintText),
         helperText: knobs.stringOrNull(
           label: 'helperText',
           initialValue: helperText,
