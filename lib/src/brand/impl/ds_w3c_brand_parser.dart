@@ -5,7 +5,7 @@ library;
 import 'package:flutter/painting.dart';
 
 import '../../exceptions/ds_brand_parse_exception.dart';
-import '../../exceptions/ds_design_tokens_exception.dart';
+import '../../exceptions/ds_w3c_design_tokens_exception.dart';
 import '../../tokens/ds_border_widths.dart';
 import '../../tokens/ds_icon_sizes.dart';
 import '../../tokens/ds_opacities.dart';
@@ -18,9 +18,9 @@ import '../ds_brand_parser.dart';
 import '../ds_brand_typography.dart';
 import '../ds_color_scale.dart';
 import '../ds_type_style.dart';
-import 'ds_design_tokens_reader.dart';
-import 'ds_design_tokens_resolver.dart';
-import 'ds_design_tokens_value_converter.dart';
+import 'ds_w3c_design_tokens_reader.dart';
+import 'ds_w3c_design_tokens_resolver.dart';
+import 'ds_w3c_design_tokens_value_converter.dart';
 
 /// Parser that turns a brand file in the W3C Design Tokens format into a
 /// [DsBrand].
@@ -116,14 +116,14 @@ final class DsW3cBrandParser extends DsBrandParser {
   /// [DsBrandParseFailure] with one [DsBrandParseException] per problem.
   @override
   DsBrandParseResult parseMap(Map<String, Object?> map) {
-    final tokensFile = DsDesignTokensReader.read(map);
+    final tokensFile = DsW3cDesignTokensReader.read(map);
     final problems = <DsBrandParseException>[
       for (final group in tokensFile.problemGroups)
         if (group.any((problem) => _onRequiredPath(problem.path))) ...group,
     ];
     final (id, name) = _readMetadata(map, problems);
 
-    final references = DsDesignTokensResolver(tokensFile);
+    final references = DsW3cDesignTokensResolver(tokensFile);
     final values = <String, Object>{};
     for (final MapEntry(key: path, value: expectedType) in _required.entries) {
       if (!tokensFile.tokens.containsKey(path)) {
@@ -151,7 +151,7 @@ final class DsW3cBrandParser extends DsBrandParser {
       }
       try {
         values[path] = _convert(path, expectedType, references.resolve(path));
-      } on DsDesignTokensException catch (error) {
+      } on DsW3cDesignTokensException catch (error) {
         problems.addAll(error.exceptions);
       }
     }
@@ -165,13 +165,13 @@ final class DsW3cBrandParser extends DsBrandParser {
   static Object _convert(String path, String type, Object? value) {
     switch (type) {
       case 'color':
-        return DsDesignTokensValueConverter.color(value, path);
+        return DsW3cDesignTokensValueConverter.color(value, path);
       case 'typography':
-        return DsDesignTokensValueConverter.typeStyle(value, path);
+        return DsW3cDesignTokensValueConverter.typeStyle(value, path);
       case 'number':
-        final number = DsDesignTokensValueConverter.number(value, path);
+        final number = DsW3cDesignTokensValueConverter.number(value, path);
         if (path.startsWith('opacity.') && (number < 0 || number > 1)) {
-          throw DsDesignTokensException.single(
+          throw DsW3cDesignTokensException.single(
             path,
             DsBrandParseExceptionType.invalidValue,
             'An opacity must be from 0 to 1, not $number.',
@@ -179,7 +179,7 @@ final class DsW3cBrandParser extends DsBrandParser {
         }
         return number;
       default:
-        return DsDesignTokensValueConverter.dimension(value, path);
+        return DsW3cDesignTokensValueConverter.dimension(value, path);
     }
   }
 
@@ -187,9 +187,9 @@ final class DsW3cBrandParser extends DsBrandParser {
     Map<String, Object?> map,
     List<DsBrandParseException> problems,
   ) {
-    final extensions = DsDesignTokensReader.asObject(map[r'$extensions']);
+    final extensions = DsW3cDesignTokensReader.asObject(map[r'$extensions']);
     final metadata =
-        DsDesignTokensReader.asObject(extensions?[_metadataKey]) ?? {};
+        DsW3cDesignTokensReader.asObject(extensions?[_metadataKey]) ?? {};
     void add(String field, DsBrandParseExceptionType type, String message) =>
         problems.add(
           DsBrandParseException(

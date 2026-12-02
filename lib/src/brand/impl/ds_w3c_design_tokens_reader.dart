@@ -4,14 +4,14 @@ import '../../exceptions/ds_brand_parse_exception.dart';
 /// before its references are resolved.
 ///
 /// This is internal to the design system and is not exported.
-final class DsDesignToken {
+final class DsW3cDesignToken {
   /// Creates a token.
   ///
   /// Parameters:
   /// * [path] - The token's dot path.
   /// * [type] - Optional `$type`, its own or inherited from a group.
   /// * [value] - The raw `$value`.
-  const DsDesignToken({
+  const DsW3cDesignToken({
     required this.path,
     required this.type,
     required this.value,
@@ -31,7 +31,7 @@ final class DsDesignToken {
 /// and groups.
 ///
 /// This is internal to the design system and is not exported.
-final class DsDesignTokensFile {
+final class DsW3cDesignTokensFile {
   /// Creates a read design-tokens file.
   ///
   /// Parameters:
@@ -40,7 +40,7 @@ final class DsDesignTokensFile {
   /// * [groups] - The dot path of every group; the root group is `''`.
   /// * [problemGroups] - Structural problems. Problems in one group belong
   ///   together, such as every member of one cycle.
-  const DsDesignTokensFile({
+  const DsW3cDesignTokensFile({
     required this.root,
     required this.tokens,
     required this.groups,
@@ -51,7 +51,7 @@ final class DsDesignTokensFile {
   final Map<String, Object?> root;
 
   /// Every token, by dot path.
-  final Map<String, DsDesignToken> tokens;
+  final Map<String, DsW3cDesignToken> tokens;
 
   /// The dot path of every group; the root group is `''`.
   final Set<String> groups;
@@ -66,7 +66,7 @@ final class DsDesignTokensFile {
 ///
 /// This is internal to the design system and is not exported. It records
 /// problems instead of stopping, so one run finds them all.
-abstract final class DsDesignTokensReader {
+abstract final class DsW3cDesignTokensReader {
   /// Pattern of a curly-brace reference, such as `{color.brand.600}`.
   static final RegExp alias = RegExp(r'^\{([^{}]+)\}$');
 
@@ -97,10 +97,10 @@ abstract final class DsDesignTokensReader {
   ///
   /// Parameters:
   /// * [root] - The decoded file.
-  static DsDesignTokensFile read(Map<String, Object?> root) {
-    final reader = _DsDesignTokensReaderRun(root);
+  static DsW3cDesignTokensFile read(Map<String, Object?> root) {
+    final reader = _DsW3cDesignTokensReaderRun(root);
     reader.walkGroup(root, const [], null);
-    return DsDesignTokensFile(
+    return DsW3cDesignTokensFile(
       root: root,
       tokens: reader.tokens,
       groups: reader.groups,
@@ -109,12 +109,12 @@ abstract final class DsDesignTokensReader {
   }
 }
 
-/// One run of [DsDesignTokensReader.read].
-final class _DsDesignTokensReaderRun {
-  _DsDesignTokensReaderRun(this.root);
+/// One run of [DsW3cDesignTokensReader.read].
+final class _DsW3cDesignTokensReaderRun {
+  _DsW3cDesignTokensReaderRun(this.root);
 
   final Map<String, Object?> root;
-  final Map<String, DsDesignToken> tokens = {};
+  final Map<String, DsW3cDesignToken> tokens = {};
   final Set<String> groups = {''};
   final List<List<DsBrandParseException>> problemGroups = [];
 
@@ -143,7 +143,7 @@ final class _DsDesignTokensReaderRun {
       if (key == r'$root') {
         walkNode(value, [...segments, r'$root'], type);
       } else if (key.startsWith(r'$')) {
-        if (!DsDesignTokensReader._groupProperties.contains(key)) {
+        if (!DsW3cDesignTokensReader._groupProperties.contains(key)) {
           problem(
             path,
             DsBrandParseExceptionType.invalidValue,
@@ -164,7 +164,7 @@ final class _DsDesignTokensReaderRun {
 
   void walkNode(Object? value, List<String> segments, String? inheritedType) {
     final path = segments.join('.');
-    final node = DsDesignTokensReader.asObject(value);
+    final node = DsW3cDesignTokensReader.asObject(value);
     if (node == null) {
       problem(
         path,
@@ -193,7 +193,7 @@ final class _DsDesignTokensReaderRun {
         r'$type must be text.',
       );
     }
-    tokens[path] = DsDesignToken(
+    tokens[path] = DsW3cDesignToken(
       path: path,
       type: ownType is String ? ownType : inheritedType,
       value: node[r'$value'],
@@ -210,7 +210,7 @@ final class _DsDesignTokensReaderRun {
     if (target == null) return node;
     final local = {...node}..remove(r'$extends');
     final match = target is String
-        ? DsDesignTokensReader.alias.firstMatch(target)
+        ? DsW3cDesignTokensReader.alias.firstMatch(target)
         : null;
     if (match == null) {
       problem(
@@ -236,7 +236,7 @@ final class _DsDesignTokensReaderRun {
       ]);
       return local;
     }
-    final base = DsDesignTokensReader.asObject(lookup(targetPath));
+    final base = DsW3cDesignTokensReader.asObject(lookup(targetPath));
     if (base == null) {
       problem(
         path,
@@ -263,7 +263,7 @@ final class _DsDesignTokensReaderRun {
   Object? lookup(String path) {
     Object? current = root;
     for (final segment in path.split('.')) {
-      final object = DsDesignTokensReader.asObject(current);
+      final object = DsW3cDesignTokensReader.asObject(current);
       if (object == null) return null;
       current = object[segment];
     }
@@ -276,8 +276,8 @@ final class _DsDesignTokensReaderRun {
   ) {
     final merged = {...base};
     for (final MapEntry(:key, :value) in local.entries) {
-      final baseChild = DsDesignTokensReader.asObject(merged[key]);
-      final localChild = DsDesignTokensReader.asObject(value);
+      final baseChild = DsW3cDesignTokensReader.asObject(merged[key]);
+      final localChild = DsW3cDesignTokensReader.asObject(value);
       final bothGroups =
           baseChild != null &&
           localChild != null &&

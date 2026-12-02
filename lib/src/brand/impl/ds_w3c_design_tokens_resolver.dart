@@ -1,5 +1,5 @@
-import '../../exceptions/ds_design_tokens_exception.dart';
-import 'ds_design_tokens_reader.dart';
+import '../../exceptions/ds_w3c_design_tokens_exception.dart';
+import 'ds_w3c_design_tokens_reader.dart';
 import '../../exceptions/ds_brand_parse_exception.dart';
 
 /// Resolver of the references in a file in the W3C Design Tokens Format
@@ -7,15 +7,15 @@ import '../../exceptions/ds_brand_parse_exception.dart';
 /// objects, followed in chains, with cycle detection.
 ///
 /// This is internal to the design system and is not exported.
-final class DsDesignTokensResolver {
+final class DsW3cDesignTokensResolver {
   /// Creates a resolver.
   ///
   /// Parameters:
-  /// * [tokensFile] - The file read by [DsDesignTokensReader].
-  DsDesignTokensResolver(this.tokensFile);
+  /// * [tokensFile] - The file read by [DsW3cDesignTokensReader].
+  DsW3cDesignTokensResolver(this.tokensFile);
 
   /// The file whose references are resolved.
-  final DsDesignTokensFile tokensFile;
+  final DsW3cDesignTokensFile tokensFile;
 
   /// Returns the type of the token at [path]: its own or inherited `$type`,
   /// or, for an alias with neither, the type of the token it names.
@@ -33,7 +33,7 @@ final class DsDesignTokensResolver {
     if (token.type != null) return token.type;
     final value = token.value;
     final match = value is String
-        ? DsDesignTokensReader.alias.firstMatch(value)
+        ? DsW3cDesignTokensReader.alias.firstMatch(value)
         : null;
     return match == null ? null : _typeOf(match.group(1)!, [...stack, path]);
   }
@@ -44,7 +44,7 @@ final class DsDesignTokensResolver {
   /// Parameters:
   /// * [path] - The token's dot path.
   ///
-  /// Throws a [DsDesignTokensException] with an unresolvedReference problem
+  /// Throws a [DsW3cDesignTokensException] with an unresolvedReference problem
   /// at [path] when a reference names nothing or names a group, and with one
   /// circularReference problem per member when references form a cycle.
   Object? resolve(String path) => _resolveToken(path, path, const []);
@@ -57,7 +57,7 @@ final class DsDesignTokensResolver {
       final what = tokensFile.groups.contains(path)
           ? 'a group, not a token'
           : 'nothing in the file';
-      throw DsDesignTokensException.single(
+      throw DsW3cDesignTokensException.single(
         origin,
         DsBrandParseExceptionType.unresolvedReference,
         'The reference "{$path}" names $what.',
@@ -68,7 +68,7 @@ final class DsDesignTokensResolver {
 
   Object? _resolveValue(Object? value, String origin, List<String> stack) {
     if (value is String) {
-      final match = DsDesignTokensReader.alias.firstMatch(value);
+      final match = DsW3cDesignTokensReader.alias.firstMatch(value);
       return match == null
           ? value
           : _resolveToken(match.group(1)!, origin, stack);
@@ -76,7 +76,7 @@ final class DsDesignTokensResolver {
     if (value is List) {
       return [for (final item in value) _resolveValue(item, origin, stack)];
     }
-    final object = DsDesignTokensReader.asObject(value);
+    final object = DsW3cDesignTokensReader.asObject(value);
     if (object == null) return value;
     if (object.length == 1 && object.containsKey(r'$ref')) {
       return _resolvePointer(object[r'$ref'], origin, stack);
@@ -89,7 +89,7 @@ final class DsDesignTokensResolver {
 
   Object? _resolvePointer(Object? pointer, String origin, List<String> stack) {
     if (pointer is! String || !pointer.startsWith('#')) {
-      throw DsDesignTokensException.single(
+      throw DsW3cDesignTokensException.single(
         origin,
         DsBrandParseExceptionType.unresolvedReference,
         r'A $ref must be a JSON Pointer within the file, such as "#/a/b".',
@@ -100,7 +100,7 @@ final class DsDesignTokensResolver {
     if (cycleStart >= 0) throw _cycle(stack.sublist(cycleStart));
     final (found, target) = _lookupPointer(pointer);
     if (!found) {
-      throw DsDesignTokensException.single(
+      throw DsW3cDesignTokensException.single(
         origin,
         DsBrandParseExceptionType.unresolvedReference,
         r'The $ref "'
@@ -124,7 +124,7 @@ final class DsDesignTokensResolver {
         }
         current = current[index];
       } else {
-        final object = DsDesignTokensReader.asObject(current);
+        final object = DsW3cDesignTokensReader.asObject(current);
         if (object == null || !object.containsKey(segment)) {
           return (false, null);
         }
@@ -146,8 +146,8 @@ final class DsDesignTokensResolver {
     return (valueAt >= 0 ? segments.sublist(0, valueAt) : segments).join('.');
   }
 
-  static DsDesignTokensException _cycle(List<String> members) =>
-      DsDesignTokensException([
+  static DsW3cDesignTokensException _cycle(List<String> members) =>
+      DsW3cDesignTokensException([
         for (final member in members)
           DsBrandParseException(
             path: member,
