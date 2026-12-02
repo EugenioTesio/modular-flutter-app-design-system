@@ -1,4 +1,3 @@
-/// @docImport '../brand/ds_brand.dart';
 /// @docImport '../brand/ds_color_scales.dart';
 /// @docImport '../theme/ds_theme.dart';
 /// @docImport '../theme/ds_theme_context.dart';
@@ -7,7 +6,9 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import '../brand/ds_brand.dart';
 import 'ds_color_role.dart';
+import 'ds_semantic_mapping.dart';
 
 /// Value that holds the semantic color roles of one brand in one mode.
 ///
@@ -97,6 +98,18 @@ final class DsColors {
     required this.errorForeground,
   });
 
+  /// Creates the color roles of [brand] in [brightness], applying the
+  /// design system's semantic mapping.
+  ///
+  /// Use this outside the widget tree, for example in a test or a preview;
+  /// inside it, read `context.dsColors`.
+  ///
+  /// Parameters:
+  /// * [brand] - The brand whose primitive scales are mapped.
+  /// * [brightness] - The mode to map for.
+  factory DsColors.fromBrand(DsBrand brand, Brightness brightness) =>
+      DsSemanticMapping.colorsFor(brand, brightness);
+
   /// Background color of a page.
   final Color background;
 
@@ -160,11 +173,11 @@ final class DsColors {
   /// a field's error, on [background] and [surface].
   final Color errorForeground;
 
-  /// Returns the color of [role].
+  /// Returns the color of [role], for code that picks a role at runtime.
   ///
   /// Parameters:
   /// * [role] - The role to read.
-  Color role(DsColorRole role) => switch (role) {
+  Color operator [](DsColorRole role) => switch (role) {
     DsColorRole.background => background,
     DsColorRole.surface => surface,
     DsColorRole.surfaceVariant => surfaceVariant,
@@ -186,6 +199,13 @@ final class DsColors {
     DsColorRole.errorBackground => errorBackground,
     DsColorRole.errorForeground => errorForeground,
   };
+
+  /// Returns the color of [role].
+  ///
+  /// Parameters:
+  /// * [role] - The role to read.
+  @Deprecated('Use DsColors[role]. Removed in 0.5.0.')
+  Color role(DsColorRole role) => this[role];
 
   @override
   bool operator ==(Object other) =>

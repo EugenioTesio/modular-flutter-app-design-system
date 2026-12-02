@@ -46,12 +46,12 @@ void main() {
       test('When the $role role is resolved, '
           'Then light and dark use the mapped primitive steps', () {
         // Given
-        final lightColors = DsTokens.resolve(brand, Brightness.light).colors;
-        final darkColors = DsTokens.resolve(brand, Brightness.dark).colors;
+        final lightColors = DsTokens.fromBrand(brand, Brightness.light).colors;
+        final darkColors = DsTokens.fromBrand(brand, Brightness.dark).colors;
 
         // When / Then
-        expect(lightColors.role(role), light);
-        expect(darkColors.role(role), dark);
+        expect(lightColors[role], light);
+        expect(darkColors[role], dark);
       });
     }
 
@@ -60,8 +60,8 @@ void main() {
       'Then it is the neutral end with more contrast on the action color',
       () {
         // Given / When
-        final light = DsTokens.resolve(brand, Brightness.light).colors;
-        final dark = DsTokens.resolve(brand, Brightness.dark).colors;
+        final light = DsTokens.fromBrand(brand, Brightness.light).colors;
+        final dark = DsTokens.fromBrand(brand, Brightness.dark).colors;
 
         // Then
         expect(light.textOnAction, neutral.shade0);
@@ -99,7 +99,7 @@ void main() {
     test('When the light roles are resolved, '
         'Then the action color is used unchanged and text on it is dark', () {
       // Given / When
-      final colors = DsTokens.resolve(brand, Brightness.light).colors;
+      final colors = DsTokens.fromBrand(brand, Brightness.light).colors;
 
       // Then
       expect(colors.actionPrimary, pale);

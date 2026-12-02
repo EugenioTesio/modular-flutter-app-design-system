@@ -53,28 +53,38 @@ abstract final class DsTheme {
   /// Parameters:
   /// * [brand] - The brand to place. Defaults to [DsBrand.whiteLabel].
   static ThemeData light({DsBrand brand = DsBrand.whiteLabel}) =>
-      forBrightness(brand, Brightness.light);
+      fromBrand(brand, Brightness.light);
 
   /// Returns the dark theme of [brand].
   ///
   /// Parameters:
   /// * [brand] - The brand to place. Defaults to [DsBrand.whiteLabel].
   static ThemeData dark({DsBrand brand = DsBrand.whiteLabel}) =>
-      forBrightness(brand, Brightness.dark);
+      fromBrand(brand, Brightness.dark);
 
   /// Returns the theme of [brand] in [brightness].
   ///
   /// Parameters:
   /// * [brand] - The brand to place.
   /// * [brightness] - The mode to build the theme for.
-  static ThemeData forBrightness(DsBrand brand, Brightness brightness) {
+  @Deprecated('Use DsTheme.fromBrand. Removed in 0.5.0.')
+  static ThemeData forBrightness(DsBrand brand, Brightness brightness) =>
+      fromBrand(brand, brightness);
+
+  /// Returns the theme of [brand] in [brightness], for code that picks the
+  /// mode at runtime.
+  ///
+  /// Parameters:
+  /// * [brand] - The brand to place.
+  /// * [brightness] - The mode to build the theme for.
+  static ThemeData fromBrand(DsBrand brand, Brightness brightness) {
     // Debug builds check each placed brand once; release builds never run
     // the gate.
     DsDebugWarnings.warnOnceIfNeeded((
       'contrast gate',
       brand,
     ), () => DsTheme._contrastWarning(brand));
-    final tokens = DsTokens.resolve(brand, brightness);
+    final tokens = DsTokens.fromBrand(brand, brightness);
     final colors = tokens.colors;
     final typography = tokens.typography;
     final thin = tokens.borderWidths.thin;

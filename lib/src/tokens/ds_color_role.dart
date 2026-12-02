@@ -11,7 +11,7 @@ library;
 ///
 /// Usage:
 /// ```dart
-/// final color = context.dsColors.role(DsColorRole.textSecondary);
+/// final color = context.dsColors[DsColorRole.textSecondary];
 /// ```
 enum DsColorRole {
   /// Background of a page.

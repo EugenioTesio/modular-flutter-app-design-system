@@ -159,8 +159,8 @@ final class _RoleTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final light = DsTokens.resolve(brand, Brightness.light).colors;
-    final dark = DsTokens.resolve(brand, Brightness.dark).colors;
+    final light = DsTokens.fromBrand(brand, Brightness.light).colors;
+    final dark = DsTokens.fromBrand(brand, Brightness.dark).colors;
     final caption = context.dsTypography.caption.copyWith(
       color: context.dsColors.textSecondary,
     );
@@ -170,8 +170,8 @@ final class _RoleTable extends StatelessWidget {
           Row(
             children: [
               Expanded(child: Text(role.name, style: caption)),
-              _Swatch(light.role(role), 'light'),
-              _Swatch(dark.role(role), 'dark'),
+              _Swatch(light[role], 'light'),
+              _Swatch(dark[role], 'dark'),
             ],
           ),
       ],

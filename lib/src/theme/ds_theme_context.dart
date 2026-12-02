@@ -92,12 +92,12 @@ extension DsThemeContext on BuildContext {
 
 /// The white label's tokens, resolved once per mode for the fallback.
 abstract final class _DsWhiteLabelTokens {
-  static final DsTokens light = DsTokens.resolve(
+  static final DsTokens light = DsTokens.fromBrand(
     DsBrand.whiteLabel,
     Brightness.light,
   );
 
-  static final DsTokens dark = DsTokens.resolve(
+  static final DsTokens dark = DsTokens.fromBrand(
     DsBrand.whiteLabel,
     Brightness.dark,
   );

@@ -29,11 +29,11 @@ void main() {
   group('Given a green brand', () {
     final brand = DsTestBrands.variant(brandScale: DsTestBrands.greenScale);
 
-    test('When forBrightness builds a theme, '
+    test('When fromBrand builds a theme, '
         'Then it equals the matching light or dark theme', () {
       // Given / When
-      final light = DsTheme.forBrightness(brand, Brightness.light);
-      final dark = DsTheme.forBrightness(brand, Brightness.dark);
+      final light = DsTheme.fromBrand(brand, Brightness.light);
+      final dark = DsTheme.fromBrand(brand, Brightness.dark);
 
       // Then
       expect(

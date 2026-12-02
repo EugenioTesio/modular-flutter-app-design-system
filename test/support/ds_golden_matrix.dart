@@ -115,7 +115,7 @@ abstract final class DsGoldenMatrix {
 
   /// Returns the theme golden images draw [brand] with in [brightness].
   ///
-  /// It is [DsTheme.forBrightness], except that styles with no font family
+  /// It is [DsTheme.fromBrand], except that styles with no font family
   /// get `Roboto`, the platform font of the Android target that widget
   /// tests emulate.
   ///
@@ -137,7 +137,7 @@ abstract final class DsGoldenMatrix {
         caption: withFamily(type.caption),
       ),
     );
-    return DsTheme.forBrightness(drawn, brightness);
+    return DsTheme.fromBrand(drawn, brightness);
   }
 
   /// Pumps [child] the way golden images draw it, then waits one [tick].

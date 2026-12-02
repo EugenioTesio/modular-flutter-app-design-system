@@ -11,6 +11,10 @@ semantic versioning.
   to build a variant of a brand in code without listing every value.
 - `DsW3cBrandParser.metadataKey` and `DsW3cBrandParser.metadataPath`, the
   metadata key of a brand file and the path its problems report.
+- `DsTokens.fromBrand`, `DsColors.fromBrand`, and `DsTheme.fromBrand`,
+  one verb for deriving tokens, colors, or a theme from a brand and a mode.
+- `DsColors[role]`, which reads a color role the way `DsSpacing[step]`
+  reads a spacing step.
 - `DsSpacing.onlyDirectional`, which returns `EdgeInsetsDirectional`
   insets whose start and end sides follow the reading direction.
 - `DsTextField` takes `focusNode`, `autofillHints`, `inputFormatters`,
@@ -70,6 +74,9 @@ semantic versioning.
   state-layer opacities. `DsBrand.opacities` and `context.dsOpacities` keep
   their names. See Migration.
 
+- `DsTokens.resolve` and `DsTheme.forBrightness` are replaced by
+  `fromBrand`, and `DsColors.role(role)` by `DsColors[role]`. See Migration.
+
 ### Fixed
 
 - `dart analyze` run inside `widgetbook/` or `lints/` found nothing,
@@ -107,6 +114,20 @@ warning where it's used.
   const scale = DsFeedbackScale(shade100: a, shade500: b, shade700: c);
   DsInlineMessage(tone: DsFeedbackTone.error, message: text);
   final DsStateOpacities opacities = context.dsOpacities;
+  ```
+
+- Derive tokens and themes with `fromBrand`, and read a role with `[]`.
+
+  ```dart
+  // Before
+  final tokens = DsTokens.resolve(brand, Brightness.dark);
+  final theme = DsTheme.forBrightness(brand, brightness);
+  final color = context.dsColors.role(DsColorRole.textSecondary);
+
+  // After
+  final tokens = DsTokens.fromBrand(brand, Brightness.dark);
+  final theme = DsTheme.fromBrand(brand, brightness);
+  final color = context.dsColors[DsColorRole.textSecondary];
   ```
 
 ## [0.3.0] - 2026-12-02

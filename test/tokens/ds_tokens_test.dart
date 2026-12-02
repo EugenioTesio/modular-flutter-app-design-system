@@ -29,7 +29,7 @@ void main() {
     test('When tokens are resolved, '
         'Then they carry the brand, the brightness, and its scales', () {
       // Given / When
-      final tokens = DsTokens.resolve(brand, Brightness.dark);
+      final tokens = DsTokens.fromBrand(brand, Brightness.dark);
 
       // Then
       expect(tokens.brand, brand);
@@ -48,33 +48,33 @@ void main() {
       'When the same brand is resolved twice, Then the tokens are equal',
       () {
         // Given / When
-        final a = DsTokens.resolve(brand, Brightness.light);
-        final b = DsTokens.resolve(brand, Brightness.light);
+        final a = DsTokens.fromBrand(brand, Brightness.light);
+        final b = DsTokens.fromBrand(brand, Brightness.light);
 
         // Then
         expect(a, b);
         expect(a.hashCode, b.hashCode);
-        expect(a, isNot(DsTokens.resolve(brand, Brightness.dark)));
+        expect(a, isNot(DsTokens.fromBrand(brand, Brightness.dark)));
       },
     );
 
     test('When copyWith replaces the brand, '
         'Then the tokens are resolved again for that brand and mode', () {
       // Given
-      final tokens = DsTokens.resolve(DsBrand.whiteLabel, Brightness.light);
+      final tokens = DsTokens.fromBrand(DsBrand.whiteLabel, Brightness.light);
 
       // When
       final copy = tokens.copyWith(brand: brand);
 
       // Then
-      expect(copy, DsTokens.resolve(brand, Brightness.light));
+      expect(copy, DsTokens.fromBrand(brand, Brightness.light));
       expect(copy.brightness, Brightness.light);
     });
   });
 
   group('Given tokens for two brands', () {
-    final from = DsTokens.resolve(DsBrand.whiteLabel, Brightness.light);
-    final to = DsTokens.resolve(
+    final from = DsTokens.fromBrand(DsBrand.whiteLabel, Brightness.light);
+    final to = DsTokens.fromBrand(
       DsTestBrands.variant(brandScale: DsTestBrands.greenScale),
       Brightness.light,
     );

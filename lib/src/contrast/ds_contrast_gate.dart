@@ -7,7 +7,7 @@ import 'dart:ui' show Brightness;
 
 import '../brand/ds_brand.dart';
 import '../tokens/ds_color_role.dart';
-import '../tokens/ds_semantic_mapping.dart';
+import '../tokens/ds_colors.dart';
 import 'ds_contrast.dart';
 import 'ds_contrast_report.dart';
 
@@ -104,13 +104,10 @@ abstract final class DsContrastGate {
     DsBrand brand,
     Brightness brightness,
   ) sync* {
-    final colors = DsSemanticMapping.colorsFor(brand, brightness);
+    final colors = DsColors.fromBrand(brand, brightness);
     for (final (foreground, backgrounds, minimum) in _pairs) {
       for (final background in backgrounds) {
-        final ratio = DsContrast.ratio(
-          colors.role(foreground),
-          colors.role(background),
-        );
+        final ratio = DsContrast.ratio(colors[foreground], colors[background]);
         if (ratio < minimum) {
           yield DsContrastViolation(
             brightness: brightness,

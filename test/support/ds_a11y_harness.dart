@@ -13,7 +13,7 @@ abstract final class DsA11yHarness {
       for (final brightness in Brightness.values)
         (
           '${brand.id} ${brightness.name}',
-          DsTheme.forBrightness(brand, brightness),
+          DsTheme.fromBrand(brand, brightness),
         ),
   ];
 

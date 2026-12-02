@@ -14,7 +14,6 @@ import '../brand/ds_spacing.dart';
 import '../brand/ds_state_opacities.dart';
 import '../debug/ds_debug_warnings.dart';
 import 'ds_colors.dart';
-import 'ds_semantic_mapping.dart';
 import 'ds_typography.dart';
 
 /// Value that holds every resolved token of one brand in one mode, carried
@@ -48,7 +47,7 @@ import 'ds_typography.dart';
 @immutable
 final class DsTokens extends ThemeExtension<DsTokens> {
   /// Creates a set of tokens. The design system calls this through
-  /// [DsTokens.resolve].
+  /// [DsTokens.fromBrand].
   ///
   /// Parameters:
   /// * [brand] - The brand the tokens come from.
@@ -78,10 +77,10 @@ final class DsTokens extends ThemeExtension<DsTokens> {
   /// Parameters:
   /// * [brand] - The brand to resolve.
   /// * [brightness] - The mode to resolve the colors for.
-  factory DsTokens.resolve(DsBrand brand, Brightness brightness) => DsTokens(
+  factory DsTokens.fromBrand(DsBrand brand, Brightness brightness) => DsTokens(
     brand: brand,
     brightness: brightness,
-    colors: DsSemanticMapping.colorsFor(brand, brightness),
+    colors: DsColors.fromBrand(brand, brightness),
     typography: DsTypography.fromBrand(brand.typography),
     spacing: brand.spacing,
     radius: brand.radius,
@@ -89,6 +88,15 @@ final class DsTokens extends ThemeExtension<DsTokens> {
     opacities: brand.opacities,
     iconSizes: brand.iconSizes,
   );
+
+  /// Creates the tokens of [brand] in [brightness].
+  ///
+  /// Parameters:
+  /// * [brand] - The brand to resolve.
+  /// * [brightness] - The mode to resolve the colors for.
+  @Deprecated('Use DsTokens.fromBrand. Removed in 0.5.0.')
+  factory DsTokens.resolve(DsBrand brand, Brightness brightness) =
+      DsTokens.fromBrand;
 
   /// The brand the tokens come from.
   final DsBrand brand;
@@ -127,7 +135,7 @@ final class DsTokens extends ThemeExtension<DsTokens> {
   /// they always match each other.
   @override
   DsTokens copyWith({DsBrand? brand, Brightness? brightness}) =>
-      DsTokens.resolve(brand ?? this.brand, brightness ?? this.brightness);
+      DsTokens.fromBrand(brand ?? this.brand, brightness ?? this.brightness);
 
   /// Returns these tokens or [other], without interpolating.
   ///

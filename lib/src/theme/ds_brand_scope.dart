@@ -72,7 +72,7 @@ final class DsBrandScope extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enclosing = Theme.of(context);
-    final branded = DsTheme.forBrightness(brand, enclosing.brightness);
+    final branded = DsTheme.fromBrand(brand, enclosing.brightness);
     return Theme(
       data: branded.copyWith(
         platform: enclosing.platform,
