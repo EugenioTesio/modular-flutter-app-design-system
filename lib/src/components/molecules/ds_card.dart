@@ -7,9 +7,10 @@ import 'package:flutter/material.dart';
 
 import '../../catalog/ds_component_info.dart';
 import '../../guidelines/ds_guidelines_frame.dart';
-import '../../qa/ds_qa_semantics.dart';
-import '../../theme/ds_theme_context.dart';
 import '../../brand/ds_spacing.dart';
+import '../../qa/ds_qa_semantics.dart';
+import '../../theme/ds_component_themes.dart';
+import '../../theme/ds_theme_context.dart';
 
 /// Widget that groups related content on a raised surface.
 ///
@@ -89,13 +90,7 @@ final class DsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.dsColors;
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(context.dsRadius.md),
-      side: BorderSide(
-        color: colors.border,
-        width: context.dsBorderWidths.thin,
-      ),
-    );
+    final shape = DsComponentThemes.cardShape(context.dsTokens);
     final content = Padding(
       padding: padding ?? context.dsSpacing.all(DsSpacingStep.md),
       child: child,

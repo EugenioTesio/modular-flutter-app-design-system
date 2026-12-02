@@ -28,6 +28,10 @@ semantic versioning.
 - An opacity outside 0 to 1 is now reported as "The value must be from 0
   to 1, not …". The required tokens and their ranges now come from one
   internal schema shared by every parser.
+- `DsTheme`, `DsTextField`, `DsCard`, and `DsPageScaffold` now share one
+  definition of the text-field decoration, the app bar, and the card
+  outline, so the theme and the components can't drift apart. Nothing
+  renders differently.
 - Every debug warning now starts with the same `design_system: ` prefix,
   held in one place. One warning used to start with "Design system:".
 

@@ -7,6 +7,7 @@ import '../brand/ds_brand.dart';
 import '../contrast/ds_contrast_gate.dart';
 import '../tokens/ds_tokens.dart';
 import '../debug/ds_debug_warnings.dart';
+import 'ds_component_themes.dart';
 
 /// Factory for the [ThemeData] of a brand in light or dark mode: how an app
 /// places its top-level brand.
@@ -76,13 +77,7 @@ abstract final class DsTheme {
     final tokens = DsTokens.resolve(brand, brightness);
     final colors = tokens.colors;
     final typography = tokens.typography;
-    final radius = BorderRadius.circular(tokens.radius.md);
     final thin = tokens.borderWidths.thin;
-    final thick = tokens.borderWidths.thick;
-    OutlineInputBorder outline(Color color, double width) => OutlineInputBorder(
-      borderRadius: radius,
-      borderSide: BorderSide(color: color, width: width),
-    );
 
     return ThemeData(
       useMaterial3: true,
@@ -130,31 +125,8 @@ abstract final class DsTheme {
         color: colors.textSecondary,
         size: tokens.iconSizes.md,
       ),
-      appBarTheme: AppBarTheme(
-        backgroundColor: colors.background,
-        foregroundColor: colors.textPrimary,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        titleTextStyle: typography.title.copyWith(color: colors.textPrimary),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: colors.surface,
-        labelStyle: typography.body.copyWith(color: colors.textSecondary),
-        floatingLabelStyle: typography.label.copyWith(
-          color: colors.textPrimary,
-        ),
-        hintStyle: typography.body.copyWith(color: colors.textSecondary),
-        helperStyle: typography.caption.copyWith(color: colors.textSecondary),
-        errorStyle: typography.caption.copyWith(color: colors.errorForeground),
-        border: outline(colors.border, thin),
-        enabledBorder: outline(colors.textSecondary, thin),
-        focusedBorder: outline(colors.focus, thick),
-        errorBorder: outline(colors.errorForeground, thin),
-        focusedErrorBorder: outline(colors.errorForeground, thick),
-        disabledBorder: outline(colors.actionDisabled, thin),
-      ),
+      appBarTheme: DsComponentThemes.appBar(tokens),
+      inputDecorationTheme: DsComponentThemes.inputDecoration(tokens),
       listTileTheme: ListTileThemeData(
         textColor: colors.textPrimary,
         iconColor: colors.textSecondary,
@@ -167,10 +139,7 @@ abstract final class DsTheme {
         color: colors.surface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: radius,
-          side: BorderSide(color: colors.border, width: thin),
-        ),
+        shape: DsComponentThemes.cardShape(tokens),
       ),
       dividerTheme: DividerThemeData(
         color: colors.border,

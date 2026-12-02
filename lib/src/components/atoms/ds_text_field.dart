@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../catalog/ds_component_info.dart';
 import '../../guidelines/ds_guidelines_frame.dart';
 import '../../qa/ds_qa_semantics.dart';
+import '../../theme/ds_component_themes.dart';
 import '../../theme/ds_theme_context.dart';
 
 /// Widget that lets the user enter text: the design system's text field.
@@ -129,15 +130,11 @@ final class DsTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.dsColors;
-    final typography = context.dsTypography;
     final textColor = enabled ? colors.textPrimary : colors.textDisabled;
-    final supportColor = enabled ? colors.textSecondary : colors.textDisabled;
-    final radius = BorderRadius.circular(context.dsRadius.md);
-    final thin = context.dsBorderWidths.thin;
-    final thick = context.dsBorderWidths.thick;
-    OutlineInputBorder outline(Color color, double width) => OutlineInputBorder(
-      borderRadius: radius,
-      borderSide: BorderSide(color: color, width: width),
+    final decoration = DsComponentThemes.inputDecoration(
+      context.dsTokens,
+      enabled: enabled,
+      hasError: errorText != null,
     );
 
     final field = TextField(
@@ -149,7 +146,7 @@ final class DsTextField extends StatelessWidget {
       onChanged: onChanged,
       onSubmitted: onSubmitted,
       cursorColor: colors.focus,
-      style: typography.body.copyWith(color: textColor),
+      style: context.dsTypography.body.copyWith(color: textColor),
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
@@ -157,21 +154,7 @@ final class DsTextField extends StatelessWidget {
         errorText: errorText,
         helperMaxLines: 3,
         errorMaxLines: 3,
-        filled: true,
-        fillColor: enabled ? colors.surface : colors.actionDisabled,
-        labelStyle: typography.body.copyWith(color: supportColor),
-        floatingLabelStyle: typography.label.copyWith(
-          color: errorText != null ? colors.errorForeground : textColor,
-        ),
-        hintStyle: typography.body.copyWith(color: supportColor),
-        helperStyle: typography.caption.copyWith(color: supportColor),
-        errorStyle: typography.caption.copyWith(color: colors.errorForeground),
-        enabledBorder: outline(colors.textSecondary, thin),
-        focusedBorder: outline(colors.focus, thick),
-        errorBorder: outline(colors.errorForeground, thin),
-        focusedErrorBorder: outline(colors.errorForeground, thick),
-        disabledBorder: outline(colors.actionDisabled, thin),
-      ),
+      ).applyDefaults(decoration),
     );
     return DsGuidelinesFrame(
       level: DsTextField.info.level,

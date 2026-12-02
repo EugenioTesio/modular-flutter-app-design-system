@@ -6,9 +6,10 @@ import 'package:flutter/material.dart';
 
 import '../../catalog/ds_component_info.dart';
 import '../../guidelines/ds_guidelines_frame.dart';
-import '../../qa/ds_qa_semantics.dart';
-import '../../theme/ds_theme_context.dart';
 import '../../brand/ds_spacing.dart';
+import '../../qa/ds_qa_semantics.dart';
+import '../../theme/ds_component_themes.dart';
+import '../../theme/ds_theme_context.dart';
 import '../atoms/ds_button.dart';
 
 /// Widget that lays out a whole screen: a title bar, a padded body, and an
@@ -97,19 +98,18 @@ final class DsPageScaffold extends StatelessWidget {
     final spacing = context.dsSpacing;
     final onBack = this.onBack;
     final primaryAction = this.primaryAction;
+    final appBar = DsComponentThemes.appBar(context.dsTokens);
     final page = Scaffold(
       backgroundColor: colors.background,
       appBar: AppBar(
         title: Text(title),
         leading: onBack == null ? null : BackButton(onPressed: onBack),
-        backgroundColor: colors.background,
-        foregroundColor: colors.textPrimary,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        titleTextStyle: context.dsTypography.title.copyWith(
-          color: colors.textPrimary,
-        ),
+        backgroundColor: appBar.backgroundColor,
+        foregroundColor: appBar.foregroundColor,
+        surfaceTintColor: appBar.surfaceTintColor,
+        elevation: appBar.elevation,
+        scrolledUnderElevation: appBar.scrolledUnderElevation,
+        titleTextStyle: appBar.titleTextStyle,
       ),
       body: SafeArea(
         child: Padding(padding: spacing.all(DsSpacingStep.md), child: body),
