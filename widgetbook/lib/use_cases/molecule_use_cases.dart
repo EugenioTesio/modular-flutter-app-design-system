@@ -81,7 +81,7 @@ final class _CardUseCase extends StatelessWidget {
     final padding = knobs.object.dropdown(
       label: 'padding',
       options: DsSpacingStep.values,
-      // The card's own default when padding is null.
+      // The card's own default.
       initialOption: DsSpacingStep.md,
       labelBuilder: (step) => step.name,
     );
@@ -96,7 +96,7 @@ final class _CardUseCase extends StatelessWidget {
                     : null,
               )
             : null,
-        padding: context.dsSpacing.all(padding),
+        padding: padding,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,

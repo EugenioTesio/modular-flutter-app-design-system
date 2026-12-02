@@ -88,11 +88,9 @@ final class DsComponentCases {
     states: {
       'spinning': () =>
           const DsLoadingIndicator(semanticsLabel: 'Loading accounts'),
-      'spinning at the large icon size': () => Builder(
-        builder: (context) => DsLoadingIndicator(
-          semanticsLabel: 'Loading accounts',
-          size: context.dsIconSizes.lg,
-        ),
+      'spinning at the large icon size': () => const DsLoadingIndicator(
+        semanticsLabel: 'Loading accounts',
+        size: DsIconSizeStep.lg,
       ),
     },
   );

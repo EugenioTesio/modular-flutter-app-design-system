@@ -11,15 +11,20 @@ void main() {
     DsA11yHarness.describeRules(DsComponentCases.loadingIndicator.states);
 
     testWidgets('When it is built, Then it announces its label, has the '
-        'given size, and uses actionPrimary', (tester) async {
+        "given step's size, and uses actionPrimary", (tester) async {
       // Given
-      final colors = DsTheme.dark().extension<DsTokens>()!.colors;
+      final tokens = DsTheme.dark().extension<DsTokens>()!;
+      final colors = tokens.colors;
+      final large = tokens.iconSizes.lg;
 
       // When
       await DsA11yHarness.pump(
         tester,
         const Center(
-          child: DsLoadingIndicator(semanticsLabel: 'Loading', size: 40),
+          child: DsLoadingIndicator(
+            semanticsLabel: 'Loading',
+            size: DsIconSizeStep.lg,
+          ),
         ),
         theme: DsTheme.dark(),
       );
@@ -28,7 +33,7 @@ void main() {
       expect(find.bySemanticsLabel('Loading'), findsOneWidget);
       expect(
         tester.getSize(find.byType(DsLoadingIndicator)),
-        const Size(40, 40),
+        Size(large, large),
       );
       final spinner = tester.widget<CircularProgressIndicator>(
         find.byType(CircularProgressIndicator),

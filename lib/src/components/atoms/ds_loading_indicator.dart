@@ -1,4 +1,3 @@
-/// @docImport '../../brand/ds_icon_sizes.dart';
 /// @docImport '../../qa/ds_qa_identifiers.dart';
 /// @docImport '../../tokens/ds_colors.dart';
 /// @docImport 'ds_button.dart';
@@ -6,6 +5,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../brand/ds_icon_sizes.dart';
 import '../../catalog/ds_component_info.dart';
 import '../../guidelines/ds_guidelines_frame.dart';
 import '../../qa/ds_qa_semantics.dart';
@@ -38,8 +38,8 @@ final class DsLoadingIndicator extends StatelessWidget {
   /// Parameters:
   /// * [semanticsLabel] - What is loading, announced to screen readers, such
   ///   as "Loading accounts". Localize it.
-  /// * [size] - Optional diameter in logical pixels. Null means the nearest
-  ///   brand's regular icon size, [DsIconSizes.md].
+  /// * [size] - The icon-size step that sets the diameter, from the nearest
+  ///   brand's [DsIconSizes]. Defaults to [DsIconSizeStep.md].
   /// * [qaIdentifier] - Optional identifier that UI automation finds the
   ///   indicator by. It is exposed only in builds made with the QA switch
   ///   ([DsQaIdentifiers.enabled]), and never changes what screen readers
@@ -47,7 +47,7 @@ final class DsLoadingIndicator extends StatelessWidget {
   const DsLoadingIndicator({
     super.key,
     required this.semanticsLabel,
-    this.size,
+    this.size = DsIconSizeStep.md,
     this.qaIdentifier,
   });
 
@@ -62,9 +62,8 @@ final class DsLoadingIndicator extends StatelessWidget {
   /// What is loading, announced to screen readers.
   final String semanticsLabel;
 
-  /// Optional diameter in logical pixels; null means the brand's regular
-  /// icon size.
-  final double? size;
+  /// The icon-size step that sets the diameter.
+  final DsIconSizeStep size;
 
   /// Optional identifier that UI automation finds the indicator by; exposed
   /// only in builds made with the QA switch.
@@ -72,7 +71,7 @@ final class DsLoadingIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final diameter = size ?? context.dsIconSizes.md;
+    final diameter = context.dsIconSizes[size];
     return DsGuidelinesFrame(
       level: DsLoadingIndicator.info.level,
       child: DsQaSemantics(

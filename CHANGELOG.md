@@ -20,6 +20,8 @@ semantic versioning.
   the message's tone colors whatever its variant, so it can carry a
   `qaIdentifier`, shows in the guidelines overlay, and is styled in one
   place.
+- `DsIconSizeStep` and `DsIconSizes[step]`, which name a step of the
+  icon-size scale the way `DsSpacingStep` names a spacing step.
 - `DsSpacing.onlyDirectional`, which returns `EdgeInsetsDirectional`
   insets whose start and end sides follow the reading direction.
 - `DsTextField` takes `focusNode`, `autofillHints`, `inputFormatters`,
@@ -29,6 +31,10 @@ semantic versioning.
 
 ### Changed
 
+- **Breaking**: `DsCard.padding` is a `DsSpacingStep`, applied on every
+  side, and defaults to `DsSpacingStep.md`. `DsLoadingIndicator.size` is a
+  `DsIconSizeStep` and defaults to `DsIconSizeStep.md`. Both used to take
+  raw sizes, which could ignore the brand. See Migration.
 - An inline message's action is now a `DsButton`, so its label sits at the
   button's standard inset, 12 logical pixels further in than before. The
   inline-message golden images with an action are regenerated.
@@ -198,6 +204,21 @@ warning where it's used.
     title: title,
     action: DsButton(label: 'New transfer', onPressed: create),
   )
+  ```
+
+- Pass a step to `DsCard.padding` and `DsLoadingIndicator.size`. A card
+  with uneven padding can wrap its child in `Padding` with
+  `context.dsSpacing.symmetric(...)` and use `DsSpacingStep.xxs` or the
+  step of its smallest side.
+
+  ```dart
+  // Before
+  DsCard(padding: context.dsSpacing.all(DsSpacingStep.lg), child: child)
+  DsLoadingIndicator(semanticsLabel: label, size: context.dsIconSizes.lg)
+
+  // After
+  DsCard(padding: DsSpacingStep.lg, child: child)
+  DsLoadingIndicator(semanticsLabel: label, size: DsIconSizeStep.lg)
   ```
 
 ## [0.3.0] - 2026-12-02

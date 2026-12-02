@@ -74,8 +74,8 @@ abstract final class AtomUseCases {
       builder: (_) => const _LoadingIndicatorUseCase(),
     ),
     WidgetbookUseCase(
-      name: 'Custom size',
-      builder: (_) => const _LoadingIndicatorUseCase(size: 48),
+      name: 'Large size',
+      builder: (_) => const _LoadingIndicatorUseCase(size: DsIconSizeStep.lg),
     ),
   ];
 }
@@ -178,28 +178,25 @@ final class _TextFieldUseCase extends StatelessWidget {
 }
 
 final class _LoadingIndicatorUseCase extends StatelessWidget {
-  const _LoadingIndicatorUseCase({this.size});
+  const _LoadingIndicatorUseCase({this.size = DsIconSizeStep.md});
 
-  final double? size;
+  final DsIconSizeStep size;
 
   @override
   Widget build(BuildContext context) {
     final knobs = context.knobs;
-    final custom = size;
     return UseCaseFrame(
       child: DsLoadingIndicator(
         semanticsLabel: knobs.string(
           label: 'semanticsLabel',
           initialValue: 'Loading accounts',
         ),
-        size: custom == null
-            ? null
-            : knobs.double.slider(
-                label: 'size',
-                initialValue: custom,
-                min: 16,
-                max: 96,
-              ),
+        size: knobs.object.dropdown(
+          label: 'size',
+          options: DsIconSizeStep.values,
+          initialOption: size,
+          labelBuilder: (step) => step.name,
+        ),
       ),
     );
   }

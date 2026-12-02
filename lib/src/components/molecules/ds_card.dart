@@ -47,8 +47,8 @@ final class DsCard extends StatelessWidget {
   /// * [semanticsLabel] - Optional label that replaces the content for
   ///   screen readers. Set it whenever [onTap] is set and the content is not
   ///   a short, clear text. Localize it.
-  /// * [padding] - Optional space around [child]. Null means the nearest
-  ///   brand's medium spacing step on every side.
+  /// * [padding] - The spacing step around [child], on every side, from the
+  ///   nearest brand. Defaults to [DsSpacingStep.md].
   /// * [qaIdentifier] - Optional identifier that UI automation finds the
   ///   card by. It is exposed only in builds made with the QA switch
   ///   ([DsQaIdentifiers.enabled]), and never changes what screen readers
@@ -58,7 +58,7 @@ final class DsCard extends StatelessWidget {
     required this.child,
     this.onTap,
     this.semanticsLabel,
-    this.padding,
+    this.padding = DsSpacingStep.md,
     this.qaIdentifier,
   });
 
@@ -79,9 +79,8 @@ final class DsCard extends StatelessWidget {
   /// Optional label that replaces the content for screen readers.
   final String? semanticsLabel;
 
-  /// Optional space around [child]; null means the brand's medium spacing
-  /// step on every side.
-  final EdgeInsetsGeometry? padding;
+  /// The spacing step around [child], on every side.
+  final DsSpacingStep padding;
 
   /// Optional identifier that UI automation finds the card by; exposed
   /// only in builds made with the QA switch.
@@ -92,7 +91,7 @@ final class DsCard extends StatelessWidget {
     final colors = context.dsColors;
     final shape = DsComponentThemes.cardShape(context.dsTokens);
     final content = Padding(
-      padding: padding ?? context.dsSpacing.all(DsSpacingStep.md),
+      padding: context.dsSpacing.all(padding),
       child: child,
     );
     final tap = onTap;
