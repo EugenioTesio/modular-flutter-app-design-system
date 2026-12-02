@@ -51,6 +51,11 @@ semantic versioning.
   `errorForeground` on `background` and `surface`. The white label and the
   sample Forest brand pass them. A brand that fails one now gets a debug
   warning naming it.
+- The contrast gate checks `focus` at 3:1 on `infoBackground`,
+  `successBackground`, `warningBackground`, and `errorBackground`, because
+  an inline message's action can take focus there. The white label and the
+  sample Forest brand pass them. A brand that fails one now gets a debug
+  warning naming it.
 - `DsGap` takes space on the main axis only when it is a direct child of a
   `Row`, `Column`, or other `Flex`: a gap in a `Column` is as tall as its
   step and has no width, so it never widens the column. Elsewhere it is

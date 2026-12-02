@@ -168,7 +168,8 @@ final class PartnerOffersPage extends StatelessWidget {
 `DsContrastGate.check(brand)` returns a `DsContrastReport` that lists every semantic color pair below its required contrast, in light and dark mode:
 
 - **4.5:1** for text: the text roles on the backgrounds and surfaces, text on the primary action, each status foreground on its background, and the error foreground on the backgrounds and surfaces, where text fields show errors.
-- **3:1** for the `focus` indicator, on the background and surface.
+- **3:1** for the `focus` indicator, on the background, the surface, and each
+  status background.
 
 The repository's tests run the gate on every file in `widgetbook/brands/`. In debug builds, placing a failing brand prints one warning that names the failing pairs. The parser still accepts such a brand, so a designer can see it, but the tests won't.
 

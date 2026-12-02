@@ -31,7 +31,8 @@ import 'ds_contrast_report.dart';
 ///   text, on `background` and `surface`; each status foreground on its
 ///   background; and `errorForeground`, which text fields use for errors,
 ///   also on `background` and `surface`;
-/// * at 3:1: `focus` on `background` and `surface`.
+/// * at 3:1: `focus` on `background`, `surface`, and each status
+///   background, where an inline message's action can take focus.
 ///
 /// `textDisabled` and `actionDisabled` are exempt, as WCAG exempts inactive
 /// components. A release that adds a pair lists it in the changelog.
@@ -82,7 +83,18 @@ abstract final class DsContrastGate {
       ],
       4.5,
     ),
-    (DsColorRole.focus, [DsColorRole.background, DsColorRole.surface], 3.0),
+    (
+      DsColorRole.focus,
+      [
+        DsColorRole.background,
+        DsColorRole.surface,
+        DsColorRole.infoBackground,
+        DsColorRole.successBackground,
+        DsColorRole.warningBackground,
+        DsColorRole.errorBackground,
+      ],
+      3.0,
+    ),
   ];
 
   /// Checks every pair of [brand] in light and dark mode.

@@ -46,7 +46,18 @@ abstract final class _GateFixtures {
       ],
       4.5,
     ),
-    (DsColorRole.focus, [DsColorRole.background, DsColorRole.surface], 3.0),
+    (
+      DsColorRole.focus,
+      [
+        DsColorRole.background,
+        DsColorRole.surface,
+        DsColorRole.infoBackground,
+        DsColorRole.successBackground,
+        DsColorRole.warningBackground,
+        DsColorRole.errorBackground,
+      ],
+      3.0,
+    ),
   ];
 
   /// The pale fixture: the white label with a pale brand 600.
@@ -170,6 +181,20 @@ void main() {
         (Brightness.light, DsColorRole.actionPrimary, DsColorRole.surface, 4.5),
         (Brightness.light, DsColorRole.focus, DsColorRole.background, 3.0),
         (Brightness.light, DsColorRole.focus, DsColorRole.surface, 3.0),
+        (Brightness.light, DsColorRole.focus, DsColorRole.infoBackground, 3.0),
+        (
+          Brightness.light,
+          DsColorRole.focus,
+          DsColorRole.successBackground,
+          3.0,
+        ),
+        (
+          Brightness.light,
+          DsColorRole.focus,
+          DsColorRole.warningBackground,
+          3.0,
+        ),
+        (Brightness.light, DsColorRole.focus, DsColorRole.errorBackground, 3.0),
       ]);
       for (final violation in report.violations) {
         expect(violation.ratio, lessThan(violation.requiredRatio));
