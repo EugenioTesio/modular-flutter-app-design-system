@@ -5,6 +5,15 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- `DsPageScaffold.primaryAction` stays visible above the on-screen
+  keyboard. It used to stay at the bottom of the screen while the keyboard
+  was open, so the keyboard hid it whenever a field had focus. It now sits
+  right above the keyboard, the body ends above the action, and the action
+  goes back to the bottom, inside the safe area, when the keyboard closes.
+  The API and the golden images are unchanged.
+
 ## [0.4.0] - 2026-12-02
 
 Clearer names, shared component styles, and token steps in component APIs.
