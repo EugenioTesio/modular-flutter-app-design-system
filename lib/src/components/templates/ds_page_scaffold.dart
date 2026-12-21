@@ -14,7 +14,7 @@ import '../../theme/ds_theme_context.dart';
 import '../atoms/ds_button.dart';
 
 /// Widget that lays out a whole screen: a title bar, a padded body, and an
-/// optional primary action pinned at the bottom.
+/// optional primary action at the bottom, kept above the on-screen keyboard.
 ///
 /// Use this as the root widget of every app screen, so screens share
 /// one structure, padding, and back behavior.
@@ -27,8 +27,12 @@ import '../atoms/ds_button.dart';
 ///   in [DsColors.textPrimary].
 /// * The [body] sits inside the safe area, padded by [DsSpacing.md] on every
 ///   side. Make it scrollable when it can be taller than the screen.
-/// * The [primaryAction] is pinned at the bottom, inside the safe area, and
+/// * The [primaryAction] sits at the bottom, inside the safe area, and is
 ///   stretched to the full width, whatever its own [DsButton.expand].
+/// * While the on-screen keyboard is open, the [primaryAction] sits right
+///   above it, and the [body] ends above the action, so a focused field can
+///   scroll into view. When the keyboard closes, the action goes back to the
+///   bottom, inside the safe area.
 /// * The title bar is flat, on [DsColors.background], with the title in the
 ///   brand's title type role, the same style [DsTheme] gives every app bar.
 /// * Back: when [onBack] is set, the title bar shows a back button that calls
@@ -54,8 +58,8 @@ final class DsPageScaffold extends StatelessWidget {
   /// Parameters:
   /// * [title] - The title shown in the title bar. Localize it.
   /// * [body] - The content of the page.
-  /// * [primaryAction] - Optional main action, pinned at the bottom and
-  ///   stretched to the full width.
+  /// * [primaryAction] - Optional main action, shown at the bottom, above the
+  ///   on-screen keyboard while it is open, and stretched to the full width.
   /// * [onBack] - Optional callback of the back button. When null, the
   ///   platform back behavior applies.
   /// * [qaIdentifier] - Optional identifier that UI automation finds the
@@ -85,7 +89,7 @@ final class DsPageScaffold extends StatelessWidget {
   /// The content of the page.
   final Widget body;
 
-  /// Optional main action, pinned at the bottom.
+  /// Optional main action, at the bottom and above the on-screen keyboard.
   final DsButton? primaryAction;
 
   /// Optional callback of the back button.
@@ -99,6 +103,12 @@ final class DsPageScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.dsColors;
     final spacing = context.dsSpacing;
+    // The scaffold keeps its bottom bar at the bottom of the screen and only
+    // shrinks the body for the keyboard. Padding the bar by the keyboard's
+    // height lifts the action above it, and the scaffold then ends the body
+    // at the bar's top. The safe area adds nothing while the keyboard is
+    // open, because the bottom padding is zero then.
+    final keyboardHeight = MediaQuery.viewInsetsOf(context).bottom;
     final onBack = this.onBack;
     final primaryAction = this.primaryAction;
     final appBar = DsComponentThemes.appBar(context.dsTokens);
@@ -119,15 +129,18 @@ final class DsPageScaffold extends StatelessWidget {
       ),
       bottomNavigationBar: primaryAction == null
           ? null
-          : SafeArea(
-              top: false,
-              child: Padding(
-                padding: spacing.only(
-                  left: DsSpacingStep.md,
-                  right: DsSpacingStep.md,
-                  bottom: DsSpacingStep.md,
+          : Padding(
+              padding: EdgeInsets.only(bottom: keyboardHeight),
+              child: SafeArea(
+                top: false,
+                child: Padding(
+                  padding: spacing.only(
+                    left: DsSpacingStep.md,
+                    right: DsSpacingStep.md,
+                    bottom: DsSpacingStep.md,
+                  ),
+                  child: SizedBox(width: double.infinity, child: primaryAction),
                 ),
-                child: SizedBox(width: double.infinity, child: primaryAction),
               ),
             ),
     );

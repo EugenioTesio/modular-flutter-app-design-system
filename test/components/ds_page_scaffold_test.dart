@@ -33,9 +33,7 @@ void main() {
     });
 
     testWidgets('When it has a primary action, '
-        'Then the action is pinned at the bottom at full width', (
-      tester,
-    ) async {
+        'Then the action sits at the bottom at full width', (tester) async {
       // Given
       final page = DsPageScaffold(
         title: 'Transfer',
@@ -51,6 +49,65 @@ void main() {
       final action = tester.getRect(find.byType(DsButton));
       expect(action.width, scaffold.width - 2 * DsBrand.whiteLabel.spacing.md);
       expect(scaffold.bottom - action.bottom, DsBrand.whiteLabel.spacing.md);
+    });
+
+    testWidgets('When the keyboard is open, Then the action sits right above '
+        'it and can be tapped, and the body ends above the action', (
+      tester,
+    ) async {
+      // Given
+      _PhoneView.show(tester, keyboardOpen: true);
+      var presses = 0;
+      final page = DsPageScaffold(
+        title: 'Sign in',
+        body: const SizedBox.expand(key: Key('body')),
+        primaryAction: DsButton(label: 'Continue', onPressed: () => presses++),
+      );
+
+      // When
+      await tester.pumpWidget(_PageApp.of(page));
+      await tester.tap(find.byType(DsButton));
+      await tester.pump();
+
+      // Then
+      final md = DsBrand.whiteLabel.spacing.md;
+      final scaffold = tester.getRect(find.byType(DsPageScaffold));
+      final keyboardTop = scaffold.bottom - _PhoneView.keyboardHeight;
+      final action = tester.getRect(find.byType(DsButton));
+      expect(action.bottom, keyboardTop - md);
+      expect(find.byType(DsButton).hitTestable(), findsOneWidget);
+      expect(presses, 1);
+      final body = tester.getRect(find.byKey(const Key('body')));
+      expect(action.top - body.bottom, md);
+    });
+
+    testWidgets('When the keyboard closes, Then the action goes back to the '
+        'bottom, inside the safe area, and the body ends above it', (
+      tester,
+    ) async {
+      // Given
+      _PhoneView.show(tester, keyboardOpen: true);
+      final page = DsPageScaffold(
+        title: 'Sign in',
+        body: const SizedBox.expand(key: Key('body')),
+        primaryAction: DsButton(label: 'Continue', onPressed: () {}),
+      );
+      await tester.pumpWidget(_PageApp.of(page));
+
+      // When
+      _PhoneView.setKeyboard(tester, open: false);
+      await tester.pump();
+
+      // Then
+      final md = DsBrand.whiteLabel.spacing.md;
+      final scaffold = tester.getRect(find.byType(DsPageScaffold));
+      final action = tester.getRect(find.byType(DsButton));
+      expect(
+        scaffold.bottom - action.bottom,
+        _PhoneView.homeIndicatorHeight + md,
+      );
+      final body = tester.getRect(find.byKey(const Key('body')));
+      expect(action.top - body.bottom, md);
     });
 
     testWidgets('When onBack is set and back is tapped, Then onBack runs', (
@@ -134,4 +191,42 @@ abstract final class _PageApp {
   /// Returns an app with the white label in light mode, showing [home].
   static Widget of(Widget home) =>
       MaterialApp(theme: DsTheme.light(), home: home);
+}
+
+/// Test view shaped like a phone with a home indicator and an on-screen
+/// keyboard.
+abstract final class _PhoneView {
+  /// Height of the on-screen keyboard, in logical pixels.
+  static const double keyboardHeight = 300;
+
+  /// Height of the home indicator at the bottom of the screen, in logical
+  /// pixels.
+  static const double homeIndicatorHeight = 34;
+
+  /// Sizes the test view like a phone, opens or closes the keyboard, and
+  /// resets the view when the test ends.
+  ///
+  /// Parameters:
+  /// * [tester] - The tester whose view changes.
+  /// * [keyboardOpen] - Whether the keyboard starts open.
+  static void show(WidgetTester tester, {required bool keyboardOpen}) {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(390, 844)
+      ..viewPadding = const FakeViewPadding(bottom: homeIndicatorHeight);
+    addTearDown(tester.view.reset);
+    setKeyboard(tester, open: keyboardOpen);
+  }
+
+  /// Opens or closes the keyboard. As on a device, the keyboard covers the
+  /// home indicator, so the bottom padding is zero while it is open.
+  ///
+  /// Parameters:
+  /// * [tester] - The tester whose view changes.
+  /// * [open] - Whether the keyboard is open.
+  static void setKeyboard(WidgetTester tester, {required bool open}) {
+    tester.view
+      ..viewInsets = FakeViewPadding(bottom: open ? keyboardHeight : 0)
+      ..padding = FakeViewPadding(bottom: open ? 0 : homeIndicatorHeight);
+  }
 }
