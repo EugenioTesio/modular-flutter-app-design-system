@@ -5,6 +5,13 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-21
+
+Compatible with 0.4.0.
+
+**Brand-schema versions accepted: 1**
+(`DsW3cBrandParser.supportedSchemaVersions`), unchanged from 0.4.0.
+
 ### Fixed
 
 - `DsPageScaffold.primaryAction` stays visible above the on-screen
